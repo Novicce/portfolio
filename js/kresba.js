@@ -104,4 +104,31 @@
     const pozorovatel = new ResizeObserver(znovu);
     pozorovatel.observe(document.querySelector("main"));
   }
+
+  /* ---------- 4) Kruh kolem kurzoru s rozpixelovaným pozadím ---------- */
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const kruh = document.createElement("div");
+    kruh.className = "kurzor";
+    kruh.setAttribute("aria-hidden", "true");
+    // Pixelový filtr na pozadí umí jen prohlížeče postavené na Chromiu (Chrome, Edge, Opera, Brave).
+    const chromium = !!(navigator.userAgentData && navigator.userAgentData.brands.some(b => b.brand === "Chromium"));
+    kruh.classList.add(chromium ? "px" : "nahrada");
+    document.body.append(kruh);
+
+    let mx = -100, my = -100, kx = -100, ky = -100, jede = false;
+    const posun = () => {
+      kx += (mx - kx) * (klid ? 1 : 0.3);
+      ky += (my - ky) * (klid ? 1 : 0.3);
+      kruh.style.transform = `translate(${kx.toFixed(1)}px, ${ky.toFixed(1)}px)`;
+      if (Math.abs(mx - kx) > 0.2 || Math.abs(my - ky) > 0.2) requestAnimationFrame(posun); else jede = false;
+    };
+    addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse") return;
+      if (!kruh.classList.contains("on")) { kx = e.clientX; ky = e.clientY; kruh.classList.add("on"); }
+      mx = e.clientX; my = e.clientY;
+      kruh.classList.toggle("velky", !!(e.target.closest && e.target.closest("a, button")));
+      if (!jede) { jede = true; requestAnimationFrame(posun); }
+    }, { passive: true });
+    document.documentElement.addEventListener("mouseleave", () => kruh.classList.remove("on"));
+  }
 }
