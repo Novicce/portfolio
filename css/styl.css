@@ -1,7 +1,7 @@
 /*
   VOICE: klidné, minimalistické studio; málo slov, hodně vzduchu
   IDEA: skicák designéra – vše začíná tahem tužky na papíře
-  PICTURE: v úvodu čtyři skici na papírech, které se samy nakreslí; v pozadí celé stránky jemná skica webu kreslená tužkou; výrazná linka pokračuje přes stránku podle scrollu
+  PICTURE: v úvodu čtyři skici na papírech, které se samy nakreslí; výrazná linka pokračuje přes stránku podle scrollu
   COLOUR + TYPE: kamenný papír, grafit, olivová jako hlavní plocha, hlína jako akcent; Manrope + Caveat pro poznámky
   LAYOUT: široké pásy přes celou šířku, obsah max. 1240 px, na mobilu vše pod sebou
 */
@@ -92,24 +92,6 @@ a{color:inherit}
 .sketch .bb{font:800 34px Manrope,sans-serif;letter-spacing:.12em}
 .sketch .bbs{font:600 12px Manrope,sans-serif;letter-spacing:.2em;fill:var(--clay)}
 
-/* Pozadí celé stránky: skica webu kreslená tužkou, jen jemně viditelná.
-   Je pevně za obsahem (z-index -1), takže prosvítá všude, kde pás nemá plnou barvu. */
-.ws{position:fixed;z-index:-1;left:50%;top:50%;translate:-50% -50%;height:68vh;width:auto;max-width:none;opacity:.07;pointer-events:none;overflow:visible}
-.ws .ink path{fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
-.ws .ink .thick{stroke-width:2.6}
-.ws .ink .faint{stroke-width:.9;opacity:.55}
-.ws .ink .accent{stroke:var(--clay);stroke-width:1.8}
-.ws .ink .hatch{stroke:var(--olive);stroke-width:.9;opacity:.7}
-.ws .note{font:500 23px Caveat,cursive;fill:var(--soft);opacity:0;transition:opacity .9s}
-.ws .note.on{opacity:1}
-.ws .note,.ws .pen{display:none}
-.pen{opacity:0;transition:opacity .4s;pointer-events:none}
-.pen.on{opacity:1}
-.pen-body{fill:var(--sand);stroke:var(--ink);stroke-width:1}
-.pen-wood{fill:light-dark(#e8cfa6,#b99a6a);stroke:var(--ink);stroke-width:1}
-.pen-tip{fill:var(--ink)}
-.pen-end{fill:var(--clay);stroke:var(--ink);stroke-width:1}
-
 /* Linka, která se kreslí při scrollování přes celou stránku */
 .scroll-line{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:5;overflow:visible}
 .scroll-line path{fill:none;stroke:var(--clay);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
@@ -130,7 +112,6 @@ a{color:inherit}
   html{scroll-behavior:auto}
   .bg-lines,.bg-lines path{animation:none}
   .bg-lines path{stroke-dasharray:none;opacity:.6}
-  .ws .note{opacity:1;transition:none}
   .sheet-g,.sketch text{animation:none;opacity:1}
   .sketch .ink [pathLength]{animation:none;stroke-dashoffset:0}
 }
@@ -207,7 +188,6 @@ dialog::backdrop{background:rgba(27,26,23,.55)}
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;min-height:0}
   .sketch{max-width:560px;margin-inline:auto}
-  .ws{display:none}
   .about-cols{grid-template-columns:1fr}
 }
 @media (max-width:600px){

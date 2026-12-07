@@ -1,6 +1,4 @@
-// Kreslicí animace: 1) tužka postupně kreslí skicu webu v úvodu,
-// 2) linka pokračuje přes celou stránku podle scrollování,
-// 3) přepínač světlého a tmavého režimu.
+// Linka, která se kreslí přes celou stránku podle scrollování, a přepínač světlého a tmavého režimu.
 {
   const klid = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const NS = "http://www.w3.org/2000/svg";
@@ -17,57 +15,6 @@
       root.dataset.theme = novy;
       try { localStorage.setItem("motiv", novy); } catch (e) {}
     });
-  }
-
-  /* ---------- 1) Skica webu, kterou kreslí tužka ---------- */
-  const ws = document.querySelector(".ws");
-  if (ws) {
-    const tahy = [...ws.querySelectorAll(".ink path")];
-    const delky = tahy.map(p => p.getTotalLength());
-    const celkem = delky.reduce((a, b) => a + b, 0);
-    const poznamky = [...ws.querySelectorAll(".note")];
-    const pero = ws.querySelector(".pen");
-
-    if (klid) {
-      poznamky.forEach(n => n.classList.add("on"));
-    } else {
-      tahy.forEach((p, i) => { p.style.strokeDasharray = `${delky[i]} ${delky[i]}`; p.style.strokeDashoffset = delky[i]; });
-
-      // Rovnoměrné, pomalé kreslení.
-      const DOBA = 180;           // sekund do úplného dokončení (pomalu, ať neruší)
-      const krivka = t => Math.min(t / DOBA, 1);
-
-      // ?cas=30 přeskočí na 30. sekundu kreslení (pro kontrolu vzhledu)
-      const ZRYCHLENI = 1;
-      let cas = +(new URLSearchParams(location.search).get("cas") || 0), posledni = null, aktivni = 0, hotovo = 0;
-      pero.classList.add("on");
-
-      const krok = ts => {
-        const dt = (posledni == null ? 0 : Math.min((ts - posledni) / 1000, 0.1)) * ZRYCHLENI;
-        posledni = ts;
-        cas += dt;
-        const cil = celkem * krivka(cas);
-
-        // dokresli všechny tahy až po aktuální délku
-        while (aktivni < tahy.length && hotovo + delky[aktivni] <= cil) {
-          tahy[aktivni].style.strokeDashoffset = 0;
-          hotovo += delky[aktivni];
-          aktivni++;
-        }
-        if (aktivni < tahy.length) {
-          const uvnitr = cil - hotovo;
-          const p = tahy[aktivni];
-          p.style.strokeDashoffset = delky[aktivni] - uvnitr;
-          const bod = p.getPointAtLength(uvnitr);
-          pero.setAttribute("transform", `translate(${bod.x.toFixed(1)} ${bod.y.toFixed(1)})`);
-        }
-        poznamky.forEach(n => { if (+n.dataset.at < aktivni) n.classList.add("on"); });
-
-        if (aktivni >= tahy.length) { pero.classList.remove("on"); return; }
-        requestAnimationFrame(krok);
-      };
-      requestAnimationFrame(krok);
-    }
   }
 
   /* ---------- 2) Linka, která se kreslí při scrollování ---------- */
