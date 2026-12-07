@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styl.css?v=20261207d">
+<link rel="stylesheet" href="css/styl.css?v=20261207e">
 <script>try{var t=localStorage.getItem("motiv");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -27,14 +27,6 @@
     <pattern id="hatch-c" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
       <line x1="0" y1="0" x2="0" y2="5" stroke="#a8573a" stroke-width="1"/>
     </pattern>
-    <!-- rozpixelování pod kurzorem: bod každých 6 px roztažený na čtverec 6×6 -->
-    <filter id="pixely" x="0" y="0" width="100%" height="100%">
-      <feFlood x="3" y="3" width="1" height="1"/>
-      <feComposite width="6" height="6"/>
-      <feTile result="mrizka"/>
-      <feComposite in="SourceGraphic" in2="mrizka" operator="in"/>
-      <feMorphology operator="dilate" radius="3"/>
-    </filter>
   </defs>
 </svg>
 
@@ -273,8 +265,8 @@
   <div id="detail-body"></div>
 </dialog>
 
-<script src="data/projekty.js?v=20261207d"></script>
-<script src="js/portfolio.js?v=20261207d"></script>
-<script src="js/kresba.js?v=20261207d"></script>
+<script src="data/projekty.js?v=20261207e"></script>
+<script src="js/portfolio.js?v=20261207e"></script>
+<script src="js/kresba.js?v=20261207e"></script>
 </body>
 </html>

@@ -98,16 +98,9 @@ a{color:inherit}
 .scroll-line circle{fill:var(--clay)}
 @media (max-width:700px){.scroll-line path{stroke-width:1.2;opacity:.5}}
 
-/* Kruh kolem kurzoru s rozpixelovaným pozadím (jen myš, ne dotyk) */
-.kurzor{position:fixed;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;pointer-events:none;z-index:60;
-  border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);opacity:0;transition:opacity .25s,width .25s,height .25s,margin .25s;will-change:transform}
-.kurzor.on{opacity:1}
-.kurzor.px{-webkit-backdrop-filter:url(#pixely);backdrop-filter:url(#pixely)}
-/* náhrada pro prohlížeče bez pixelového filtru: rozmazání + jemná pixelová mřížka */
-.kurzor.nahrada{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
-  background-image:linear-gradient(90deg,color-mix(in srgb,var(--bg) 35%,transparent) 1px,transparent 1px),linear-gradient(color-mix(in srgb,var(--bg) 35%,transparent) 1px,transparent 1px);background-size:6px 6px}
-.kurzor.velky{width:96px;height:96px;margin:-48px 0 0 -48px}
-@media (hover:none),(pointer:coarse){.kurzor{display:none}}
+/* Pixely sypané pohybem myši, v pozadí za obsahem (jen myš, ne dotyk) */
+.pixely{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+@media (hover:none),(pointer:coarse){.pixely{display:none}}
 
 /* Přepínač světlý / tmavý */
 .theme{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}

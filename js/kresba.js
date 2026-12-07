@@ -105,30 +105,78 @@
     pozorovatel.observe(document.querySelector("main"));
   }
 
-  /* ---------- 4) Kruh kolem kurzoru s rozpixelovaným pozadím ---------- */
-  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    const kruh = document.createElement("div");
-    kruh.className = "kurzor";
-    kruh.setAttribute("aria-hidden", "true");
-    // Pixelový filtr na pozadí umí jen prohlížeče postavené na Chromiu (Chrome, Edge, Opera, Brave).
-    const chromium = !!(navigator.userAgentData && navigator.userAgentData.brands.some(b => b.brand === "Chromium"));
-    kruh.classList.add(chromium ? "px" : "nahrada");
-    document.body.append(kruh);
-
-    let mx = -100, my = -100, kx = -100, ky = -100, jede = false;
-    const posun = () => {
-      kx += (mx - kx) * (klid ? 1 : 0.3);
-      ky += (my - ky) * (klid ? 1 : 0.3);
-      kruh.style.transform = `translate(${kx.toFixed(1)}px, ${ky.toFixed(1)}px)`;
-      if (Math.abs(mx - kx) > 0.2 || Math.abs(my - ky) > 0.2) requestAnimationFrame(posun); else jede = false;
+  /* ---------- 4) Pixely sypané pohybem myši (v pozadí za obsahem) ---------- */
+  if (!klid && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const platno = document.createElement("canvas");
+    platno.className = "pixely";
+    platno.setAttribute("aria-hidden", "true");
+    document.body.prepend(platno);
+    const ctx = platno.getContext("2d");
+    let dpr = 1;
+    const velikost = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      platno.width = innerWidth * dpr;
+      platno.height = innerHeight * dpr;
     };
+    velikost();
+    addEventListener("resize", velikost);
+
+    // barvy z palety webu (hlína, olivová, písek, grafit)
+    // (proměnné používají light-dark(), proto barvu zjistíme přes skrytý prvek)
+    const sonda = document.createElement("span");
+    sonda.style.display = "none";
+    document.body.append(sonda);
+    const barvy = () => ["--clay", "--olive", "--sand", "--ink"].map(v => {
+      sonda.style.color = `var(${v})`;
+      return getComputedStyle(sonda).color || "#a8573a";
+    });
+    let paleta = barvy();
+    new MutationObserver(() => { paleta = barvy(); }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { paleta = barvy(); });
+
+    const castice = [];
+    let px = null, py = null, bezi2 = false, posl = 0;
     addEventListener("pointermove", e => {
       if (e.pointerType !== "mouse") return;
-      if (!kruh.classList.contains("on")) { kx = e.clientX; ky = e.clientY; kruh.classList.add("on"); }
-      mx = e.clientX; my = e.clientY;
-      kruh.classList.toggle("velky", !!(e.target.closest && e.target.closest("a, button")));
-      if (!jede) { jede = true; requestAnimationFrame(posun); }
+      const x = e.clientX, y = e.clientY;
+      if (px !== null) {
+        const draha = Math.hypot(x - px, y - py);
+        const pocet = Math.min(4, Math.floor(draha / 9));   // víc pixelů při rychlejším pohybu
+        for (let i = 0; i < pocet && castice.length < 260; i++) {
+          const t = Math.random();
+          const s = [4, 5, 6, 8][Math.floor(Math.random() * 4)];
+          castice.push({
+            x: px + (x - px) * t, y: py + (y - py) * t,
+            vx: (Math.random() - 0.5) * 0.6, vy: Math.random() * 0.4,
+            s, b: paleta[Math.floor(Math.random() * paleta.length)],
+            zivot: 0, delka: 900 + Math.random() * 900
+          });
+        }
+      }
+      px = x; py = y;
+      if (!bezi2 && castice.length) { bezi2 = true; posl = performance.now(); requestAnimationFrame(sypej); }
     }, { passive: true });
-    document.documentElement.addEventListener("mouseleave", () => kruh.classList.remove("on"));
+
+    const sypej = ts => {
+      const dt = Math.min(ts - posl, 50); posl = ts;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (let i = castice.length - 1; i >= 0; i--) {
+        const c = castice[i];
+        c.zivot += dt;
+        if (c.zivot >= c.delka) { castice.splice(i, 1); continue; }
+        c.vy += 0.0009 * dt;              // jemná gravitace
+        c.x += c.vx * dt * 0.06;
+        c.y += c.vy * dt * 0.06;
+        const k = 1 - c.zivot / c.delka;
+        ctx.globalAlpha = 0.55 * k;
+        ctx.fillStyle = c.b;
+        // zarovnání na mřížku 4 px, ať to působí jako pixely
+        ctx.fillRect(Math.round(c.x / 4) * 4, Math.round(c.y / 4) * 4, c.s, c.s);
+      }
+      ctx.globalAlpha = 1;
+      if (castice.length) requestAnimationFrame(sypej);
+      else { ctx.clearRect(0, 0, innerWidth, innerHeight); bezi2 = false; }
+    };
   }
 }
