@@ -180,3 +180,14 @@
     };
   }
 }
+
+// 5) Otáčení skic v úvodu: na dotykových zařízeních klepnutím (myš to řeší CSS :hover)
+{
+  const listy = document.querySelectorAll(".sketch .sheet-g");
+  listy.forEach(l => l.addEventListener("click", () => {
+    if (matchMedia("(hover: hover)").matches) return;
+    const bylo = l.classList.contains("otoceno");
+    listy.forEach(x => x.classList.remove("otoceno"));
+    if (!bylo) l.classList.add("otoceno");
+  }));
+}
