@@ -33,9 +33,9 @@
     } else {
       tahy.forEach((p, i) => { p.style.strokeDasharray = `${delky[i]} ${delky[i]}`; p.style.strokeDashoffset = delky[i]; });
 
-      // Křivka času: začátek kreslí rychle (kostra stránky), detaily přibývají pomaleji.
-      const DOBA = 70;            // sekund do úplného dokončení
-      const krivka = t => 1 - Math.pow(1 - Math.min(t / DOBA, 1), 1.7);
+      // Rovnoměrné, pomalé kreslení.
+      const DOBA = 180;           // sekund do úplného dokončení (pomalu, ať neruší)
+      const krivka = t => Math.min(t / DOBA, 1);
 
       // ?cas=30 přeskočí na 30. sekundu kreslení (pro kontrolu vzhledu)
       const ZRYCHLENI = 1;
