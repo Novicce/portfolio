@@ -57,18 +57,19 @@
           <text x="80" y="246">logo · barvy · písmo</text>`
   };
   const nahled = p => `<div class="thumb" style="--c:${esc(p.barva || "#a8573a")}">${
-    p.obrazek ? `<img src="${esc(p.obrazek)}" alt="${esc(p.nazev)}" loading="lazy">`
+    p.obrazek ? `<img src="${esc(p.obrazek)}" alt="${esc(p.nazev)} – ${esc(NAZVY[p.kategorie] || p.kategorie)}, náhled" loading="lazy">`
               : `<svg viewBox="0 0 400 300" aria-hidden="true"><g filter="url(#pencil)">${SKICY[p.kategorie] || SKICY.web}</g></svg>`
   }</div>`;
 
   const vykresli = filtr => {
     const vyber = projekty.map((p, i) => ({ p, i })).filter(({ p }) => filtr === "vse" || p.kategorie === filtr);
     grid.innerHTML = vyber.map(({ p, i }) => `
-      <button class="card" data-i="${i}">
-        ${nahled(p)}
+      <article class="card" data-i="${i}">
+        <button class="card-btn" aria-label="Otevřít detail: ${esc(p.nazev)}">${nahled(p)}</button>
         <h3>${esc(p.nazev)}</h3>
-        <span class="meta">${esc(NAZVY[p.kategorie] || p.kategorie)} · ${esc(p.rok)}</span>
-      </button>`).join("");
+        <p class="meta">${esc(NAZVY[p.kategorie] || p.kategorie)} · ${esc(p.rok)}</p>
+        <p class="card-popis">${esc(p.popis)}</p>
+      </article>`).join("");
     empty.hidden = vyber.length > 0;
   };
 
