@@ -22,7 +22,7 @@ a{color:#1F2A22}a:hover{color:#000}
 <div style="position: sticky; top: 0; height: 100vh; overflow: hidden; background: #2F4A3A">
 
 <div id="scene" style="position: absolute; inset: 0; transform: none; filter: none; transform-origin: 50% 50%; will-change: transform, filter">
-<video id="video" src="media/dum.mp4" poster="media/dum-poster.jpg" muted="" playsinline="" preload="auto" aria-label="Moderní dřevostavba se světlými lamelami, borovicový les, zahrada a bazén" style="width: 100%; height: 100%; object-fit: cover; display: block"></video>
+<img src="media/dum-poster.jpg" alt="Moderní dřevostavba se světlými lamelami, borovicový les, zahrada a bazén" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><canvas id="seq" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
 </div>
 <div style="position: absolute; inset: 0; background: radial-gradient(ellipse 60% 45% at 50% 50%, rgba(244, 239, 230, 0.78) 0%, rgba(244, 239, 230, 0.45) 55%, rgba(244, 239, 230, 0) 100%); pointer-events: none; opacity: 1" data-fade></div>
 
@@ -127,45 +127,54 @@ bez cihel</h1>
 </div>
 <script>
 (function(){
-  var video=document.getElementById('video'), scene=document.getElementById('scene'), img=document.getElementById('interior');
-  var sec=document.getElementById('dalsi');
+  var N=73, canvas=document.getElementById('seq'), ctx=canvas.getContext('2d');
+  var scene=document.getElementById('scene'), img=document.getElementById('interior'), sec=document.getElementById('dalsi');
   var fades=[].slice.call(document.querySelectorAll('[data-fade]'));
-  var intro=false, rewinding=false, ticking=false;
+  var frames=[], loaded=[], cur=-1, want=0, intro=false, raf=0, ticking=false;
   function clamp(x){return Math.min(1,Math.max(0,x));}
+  function src(i){var n=String(i+1); while(n.length<3) n='0'+n; return 'media/snimky/f'+n+'.webp';}
+  function size(){var d=Math.min(window.devicePixelRatio||1,2); canvas.width=Math.round(canvas.clientWidth*d); canvas.height=Math.round(canvas.clientHeight*d); cur=-1; draw(want);}
+  function draw(i){
+    i=Math.max(0,Math.min(N-1,Math.round(i))); want=i;
+    var k=i; while(k>=0 && !loaded[k]) k--; if(k<0) return; if(k===cur) return;
+    var im=frames[k], cw=canvas.width, ch=canvas.height, s=Math.max(cw/im.naturalWidth, ch/im.naturalHeight);
+    var w=im.naturalWidth*s, h=im.naturalHeight*s; ctx.drawImage(im,(cw-w)/2,(ch-h)/2,w,h); cur=k;
+  }
+  for(var i=0;i<N;i++){(function(i){var im=new Image(); im.decoding='async'; im.onload=function(){loaded[i]=true; if(i<=want) draw(want);}; im.src=src(i); frames[i]=im;})(i);}
   function update(){
     ticking=false;
     var vh=window.innerHeight||900, y=window.scrollY||document.documentElement.scrollTop||0;
     var p=clamp(y/(vh*1.2));
-    if(intro && y>2){intro=false;rewinding=false;video.pause();}
-    if(video.duration && !intro){var t=p*(video.duration-0.05); if(Math.abs(video.currentTime-t)>0.01) video.currentTime=t;}
+    if(intro && y>2){intro=false; cancelAnimationFrame(raf);}
+    if(!intro) draw(p*(N-1));
     var b=clamp((y/vh-0.9)/0.6);
     scene.style.transform='scale('+(1+0.05*b).toFixed(4)+')';
-    scene.style.filter='blur('+(14*b).toFixed(2)+'px)';
+    scene.style.filter=b>0?'blur('+(14*b).toFixed(2)+'px)':'none';
     var o=Math.max(0,1-p*2.4);
     fades.forEach(function(el){el.style.opacity=o; if(el.hasAttribute('data-shift')) el.style.transform='translateY('+Math.round(-p*380)+'px)';});
     var r=sec.getBoundingClientRect();
     var q=clamp((vh-r.top)/Math.max(1,r.height)), e=clamp((vh-r.top)/vh);
     img.style.transform='scale('+(1.18-0.18*q).toFixed(4)+')';
-    img.style.filter='blur('+(14*(1-Math.min(1,e/0.85))).toFixed(2)+'px)';
+    var bl=14*(1-Math.min(1,e/0.85)); img.style.filter=bl>0.05?'blur('+bl.toFixed(2)+'px)':'none';
   }
   function onScroll(){ if(!ticking){ticking=true;requestAnimationFrame(update);} }
   window.addEventListener('scroll',onScroll,{passive:true});
-  window.addEventListener('resize',onScroll);
-  function rewind(){
-    rewinding=true; var from=video.duration||3, t0=performance.now(), dur=1400;
-    function step(now){ if(!rewinding) return; var k=Math.min(1,(now-t0)/dur); var ease=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
-      video.currentTime=from*(1-ease); if(k<1) requestAnimationFrame(step); else {rewinding=false;intro=false;} }
-    requestAnimationFrame(step);
-  }
+  window.addEventListener('resize',size);
   function playIntro(){
     if((window.scrollY||0)>2) return;
     if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    intro=true; video.currentTime=0; video.onended=function(){ if(intro) rewind(); };
-    var pr=video.play(); if(pr&&pr.catch) pr.catch(function(){intro=false;});
+    intro=true; var t0=performance.now(), fwd=3000, back=1400;
+    function step(now){
+      if(!intro) return;
+      var t=now-t0, f;
+      if(t<fwd) f=(t/fwd)*(N-1);
+      else { var k=Math.min(1,(t-fwd)/back); var ease=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; f=(N-1)*(1-ease); if(k>=1){intro=false; draw(0); return;} }
+      draw(f); raf=requestAnimationFrame(step);
+    }
+    raf=requestAnimationFrame(step);
   }
-  video.pause();
-  if(video.readyState>=3) setTimeout(playIntro,400); else video.addEventListener('canplaythrough',function(){setTimeout(playIntro,400);},{once:true});
-  update();
+  size(); update();
+  window.addEventListener('load',function(){ setTimeout(playIntro,300); });
 })();
 </script>
 </body>
