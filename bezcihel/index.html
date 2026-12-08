@@ -154,7 +154,7 @@ bez cihel</h1>
     fades.forEach(function(el){el.style.opacity=o; if(el.hasAttribute('data-shift')) el.style.transform='translateY('+Math.round(-p*380)+'px)';});
     var r=sec.getBoundingClientRect();
     var q=clamp((vh-r.top)/Math.max(1,r.height)), e=clamp((vh-r.top)/vh);
-    img.style.transform='scale('+(1.18-0.18*q).toFixed(4)+')';
+    img.style.transform='scale('+(1.18-0.18*clamp(q/0.45)).toFixed(4)+')';
     var bl=14*(1-Math.min(1,e/0.85)); img.style.filter=bl>0.05?'blur('+bl.toFixed(2)+'px)':'none';
   }
   function onScroll(){ if(!ticking){ticking=true;requestAnimationFrame(update);} }
