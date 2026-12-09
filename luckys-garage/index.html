@@ -48,7 +48,8 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 .nav a::after{content:"";position:absolute;left:-15px;right:-15px;top:-18px;bottom:-18px}
 .nav a:hover{color:var(--a)!important;opacity:1}
 #lista > a:first-child{position:relative}#lista > a:first-child::after{content:"";position:absolute;inset:-14px -14px -24px -14px}
-.hero-tag{align-self:flex-start;transition:color .25s,filter .25s}
+.hero-tag{align-self:flex-start;padding:0 .12em .3em 0;margin-bottom:calc(-62px - .3em)!important;user-select:none;transform-origin:left calc(100% - .3em)!important;-webkit-user-select:none;transition:color .25s,filter .25s}
+@media (max-width:900px){.hero-tag{margin-bottom:calc(-34px - .3em)!important}}
 .hero-tag.spina{color:#7A6447!important;filter:saturate(.6) contrast(.9)}
 .hero-tag.lesk{background:linear-gradient(100deg,var(--a) 0 40%,#fff 48%,var(--a) 56% 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;animation:lesk 1.1s ease-out 2}
 @keyframes lesk{from{background-position:100% 0}to{background-position:0 0}}
@@ -282,7 +283,7 @@ section[id]{scroll-margin-top:80px}
   lt.addEventListener('mousemove',function(e){if(hotovo)return;if(lx!==null)drh+=Math.hypot(e.clientX-lx,e.clientY-ly);lx=e.clientX;ly=e.clientY;
    if(drh>700&&drh<1800){lt.classList.add('spina');}
    else if(drh>=1800){lt.classList.remove('spina');hotovo=true;blysk();}});
-  lt.addEventListener('mouseleave',function(){lx=ly=null;});
+  lt.addEventListener('mousedown',function(e){e.preventDefault();});lt.addEventListener('mouseleave',function(){lx=ly=null;});
  }
  function blysk(){lt.classList.add('lesk');
   [[.15,.1],[.55,-.05],[.9,.35]].forEach(function(p,i){var j=document.createElementNS('http://www.w3.org/2000/svg','svg');j.setAttribute('viewBox','0 0 24 24');j.setAttribute('class','jiskra');j.setAttribute('aria-hidden','true');j.innerHTML='<path d="M12 0l2.5 9.5L24 12l-9.5 2.5L12 24l-2.5-9.5L0 12l9.5-2.5z" fill="#fff"/>';j.style.left=(p[0]*100)+'%';j.style.top=(p[1]*100)+'%';j.style.animationDelay=(i*.18)+'s';lt.appendChild(j);setTimeout(function(){j.remove();},1600);});
