@@ -7,6 +7,11 @@
 <title>BEZCIHEL – neoficiální koncept webu · MN design</title>
 <meta name="description" content="Neoficiální koncept webu pro BEZCIHEL s.r.o. Ukázka z portfolia MN design, nejde o oficiální stránky firmy.">
 <script>(function(){try{var m=localStorage.getItem('bezcihel-motiv');}catch(e){}if(m!=='tmavy'&&m!=='svetly'){m=matchMedia('(prefers-color-scheme: dark)').matches?'tmavy':'svetly';}document.documentElement.setAttribute('data-motiv',m);})();</script>
+<!-- PŘIPRAVENO PRO SPUŠTĚNÍ (zatím vypnuto, web je neoficiální koncept):
+  1) smazat meta robots noindex, 2) změnit type="text/plain" na "application/ld+json" a doplnit adresu, telefon, e-mail,
+  3) analytika: změnit type="text/plain" na "text/javascript" a doplnit kód účtu klienta. Viz SPUSTENI.md -->
+<script type="text/plain" id="pripraveno-ld-json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"BEZCIHEL s.r.o.","description":"Zprostředkování dřevostaveb na klíč od nápadu po klíče.","url":"https://DOPLNIT-DOMENU/","areaServed":"Olomoucký kraj","address":{"@type":"PostalAddress","addressLocality":"Olomouc","streetAddress":"DOPLNIT","postalCode":"DOPLNIT","addressCountry":"CZ"},"telephone":"DOPLNIT","email":"DOPLNIT","foundingDate":"2023","sameAs":["https://www.instagram.com/bezcihel/"]}</script>
+<script type="text/plain" id="pripraveno-analytika" data-goatcounter="https://DOPLNIT.goatcounter.com/count" data-src="//gc.zgo.at/count.js"></script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="BEZCIHEL – koncept webu · MN design">
@@ -67,6 +72,7 @@ header .motiv-tl{margin-left:12px}
 [data-motiv=tmavy] #poptavka{background:#1F2A22!important;color:#F4EFE6!important}
 [data-motiv=tmavy] #poptavka input,[data-motiv=tmavy] #poptavka select,[data-motiv=tmavy] #poptavka textarea{background:#141A16!important;color:#F4EFE6!important;border-color:#4A5249!important}
 [data-motiv=tmavy] #poptavka button{background:#F4EFE6!important;color:#1F2A22!important}
+[data-motiv=tmavy] .poptavka-gdpr{color:rgba(244,239,230,.7)!important}
 [data-motiv=tmavy] #poptavka-zprava{color:#E9C9A0!important}
 [data-motiv=tmavy] .chyba{border-color:#E08A6E!important;background:#2A1C18!important}
 [data-motiv=tmavy] .paticka{background:#141A16;color:rgba(244,239,230,.7)!important;border-top-color:#2F3A33!important}
@@ -237,6 +243,7 @@ bez cihel</h1>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; text-align: left">Kdy byste chtěli bydlet?<select name="kdy" style="height: 50px; border: 1.5px solid #D8CDBB; border-radius: 12px; padding: 0 16px; background: #FFFFFF; font: inherit; font-size: 16px; color: #1F2A22"><option>Do roka</option><option>Do 2 let</option><option>Zatím nevím</option></select></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; text-align: left; grid-column: 1 / -1">Vaše představa<textarea name="zprava" rows="4" style="height: 50px; border: 1.5px solid #D8CDBB; border-radius: 12px; padding: 0 16px; background: #FFFFFF; font: inherit; font-size: 16px; color: #1F2A22; height: auto; padding: 14px 16px; resize: vertical"></textarea></label>
 <button type="submit" class="s-hodinami" style="grid-column: 1 / -1; height: 56px; border: 0; border-radius: 999px; background: #1F2A22; color: #F4EFE6; font: inherit; font-size: 16px; font-weight: 500; cursor: pointer">Odeslat poptávku</button>
+<p class="poptavka-gdpr" style="grid-column: 1 / -1; margin: -4px 0 0; font-size: 13px; line-height: 1.5; color: #4A5249; text-align: center">Odesláním poptávky berete na vědomí <a href="ochrana-udaju.html" style="color: inherit">zpracování osobních údajů</a>.</p>
 <p id="poptavka-zprava" role="status" style="grid-column: 1 / -1; margin: 0; font-size: 14px; line-height: 1.5; color: #8A5526; min-height: 1px"></p>
 </form>
 </div>
@@ -245,7 +252,7 @@ bez cihel</h1>
 
 
 <footer class="paticka" style="padding: 28px 6%; border-top: 1px solid #DDD3C2; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #4A5249">
-<span>BEZCIHEL s.r.o.</span>
+<span>BEZCIHEL s.r.o. · <a href="ochrana-udaju.html" style="color: inherit">Ochrana osobních údajů</a></span>
 <span>Neoficiální koncept, nejde o oficiální web firmy · návrh <a href="https://mn-design.cz/" style="color: inherit">MN design</a> 2026</span>
 </footer>
 
