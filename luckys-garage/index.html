@@ -43,6 +43,10 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
  footer .disp{font-size:clamp(60px,20vw,150px)!important}
  .predel-knob{width:52px!important;height:52px!important}
 }
+#lista{transition:background .25s,padding .25s,backdrop-filter .25s}
+#lista.pevna{background:rgba(20,20,20,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding-top:14px!important;padding-bottom:14px!important}
+.s-houbou .porovnani,.s-houbou .porovnani *{cursor:ew-resize!important}
+section[id]{scroll-margin-top:80px}
 .s-houbou,.s-houbou *{cursor:none!important}
 .s-houbou input,.s-houbou textarea,.s-houbou select{cursor:text!important}
 .s-houbou select{cursor:pointer!important}
@@ -65,7 +69,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 <img src="media/hero-poster.jpg?v=20261209i" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
 <canvas id="hero-c" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
 <div style="position: absolute; inset: 0; background: rgba(20,20,20,.35)"></div>
-<header style="position: relative; padding: 28px 5%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
+<header id="lista" style="position: fixed; top: 0; left: 0; right: 0; z-index: 90; padding: 28px 5%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
 <a href="#" style="text-decoration: none; display: flex; align-items: baseline; gap: 6px"><span class="tag" style="font-size: 44px; color: var(--a)">Lucky's</span><span class="disp" style="font-size: 26px">garage</span></a>
 <nav class="nav" aria-label="Hlavní menu" style="display: flex; flex-wrap: wrap; gap: 32px">
 <a href="#sluzby" class="k" style="text-decoration: none">Služby</a>
@@ -150,7 +154,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 <span class="tag" style="font-size: 80px; color: var(--a); transform: rotate(-6deg)">vs.</span>
 <h2 class="disp" style="margin: 0; font-size: 96px; line-height: .92">po</h2>
 </div>
-<div style="position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #0A0A0A">
+<div class="porovnani" style="position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #0A0A0A">
 <img src="media/po.webp" alt="Po: zrcadlový lesk" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
 <img src="media/pred.webp" alt="Před: zašpiněný lak se škrábanci" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 30% 0 0)" id="pred">
 <span class="k" style="position: absolute; left: 24px; top: 24px; background: #141414; color: #F4F1EC; padding: 9px 14px">Před</span>
@@ -210,6 +214,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
  var c=document.querySelector('.predel-cara'),k=document.querySelector('.predel-knob');
  function set(v){p.style.clipPath='inset(0 '+(100-v)+'% 0 0)';c.style.left=v+'%';k.style.left=v+'%';}
  r.addEventListener('input',function(){set(+r.value);});
+ var lista=document.getElementById('lista');function lp(){lista.classList.toggle('pevna',scrollY>40);}addEventListener('scroll',lp,{passive:true});lp();
  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  // HERO: snímky na canvasu – jednou přehrát, pak ovládat pohybem myši
  var cv=document.getElementById('hero-c'),cx=cv.getContext('2d'),N=73,mob=matchMedia('(max-width:700px)').matches;
@@ -245,7 +250,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
  if(jemysi){
   var hb=document.getElementById('houba');document.documentElement.classList.add('s-houbou');
   var hx=-200,hy=-200;
-  addEventListener('mousemove',function(e){hx=e.clientX;hy=e.clientY;hb.style.transform='translate('+hx+'px,'+hy+'px)';hb.classList.add('vidim');var z=e.target.closest&&e.target.closest('input,textarea,select');hb.classList.toggle('skryt',!!z);});
+  addEventListener('mousemove',function(e){hx=e.clientX;hy=e.clientY;hb.style.transform='translate('+hx+'px,'+hy+'px)';hb.classList.add('vidim');var z=e.target.closest&&e.target.closest('input:not(#posuvnik),textarea,select,.porovnani');hb.classList.toggle('skryt',!!z);});
   document.addEventListener('mouseleave',function(){hb.classList.remove('vidim');});
   addEventListener('mousedown',function(){hb.classList.add('zmackni');if(reduce)return;var ccx=hx+4+32*Math.cos(0.907)-22*Math.sin(0.907),ccy=hy+2+32*Math.sin(0.907)+22*Math.cos(0.907);for(var i=0;i<6;i++){var d=document.createElement('span');d.className='bublina';var sz=5+Math.random()*9;d.style.cssText='left:'+(ccx+(Math.random()-.5)*26-sz/2)+'px;top:'+(ccy+(Math.random()-.5)*14-sz/2)+'px;width:'+sz+'px;height:'+sz+'px;--dx:'+((Math.random()-.5)*50)+'px;--dy:'+(-30-Math.random()*60)+'px;animation-duration:'+(900+Math.random()*700)+'ms;animation-delay:'+(Math.random()*120)+'ms';document.body.appendChild(d);d.addEventListener('animationend',function(){this.remove();});}});
   addEventListener('mouseup',function(){hb.classList.remove('zmackni');});
