@@ -116,14 +116,11 @@ bez cihel</h1>
 </ol>
 <a href="#kontakt" style="margin-top: 16px; text-decoration: none; background: #F4EFE6; color: #1F2A22; padding: 15px 30px; font-size: 15px; font-weight: 500; border-radius: 999px">Domluvit konzultaci</a>
 </div>
-</div>
-</section>
-
-<section id="kontakt" style="position: relative; z-index: 3; background: #F4EFE6; padding: 110px 6%; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px">
-<span style="font-size: 12px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: #8A5526">Nezávazná konzultace</span>
-<h2 style="margin: 0; font-weight: 300; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.1; letter-spacing: -0.02em; max-width: 760px">Pojďme probrat váš dům</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #4A5249; max-width: 560px">Napište nám pár řádků o tom, co si představujete. Ozveme se a domluvíme si schůzku. Konzultace je zdarma a k ničemu nezavazuje.</p>
-<form id="poptavka" novalidate style="margin-top: 18px; width: 100%; max-width: 620px; background: #FFFFFF; border-radius: 24px; padding: 36px; box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px">
+<div id="kontakt" style="min-height: 100vh; padding: 100px 6% 80px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 18px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: #E9C9A0">Nezávazná konzultace</span>
+<h2 style="margin: 0; font-weight: 300; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.1; letter-spacing: -0.02em; max-width: 760px; color: #FFFFFF">Pojďme probrat váš dům</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: rgba(255, 255, 255, 0.88); max-width: 560px">Napište nám pár řádků o tom, co si představujete. Ozveme se a domluvíme si schůzku. Konzultace je zdarma a k ničemu nezavazuje.</p>
+<form id="poptavka" novalidate style="margin-top: 18px; color: #1F2A22; width: 100%; max-width: 620px; background: #FFFFFF; border-radius: 24px; padding: 36px; box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; text-align: left">Jméno a příjmení<input name="jmeno" type="text" autocomplete="name" style="height: 50px; border: 1.5px solid #D8CDBB; border-radius: 12px; padding: 0 16px; background: #FFFFFF; font: inherit; font-size: 16px; color: #1F2A22"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; text-align: left">Telefon nebo e-mail<input name="kontakt" type="text" autocomplete="email" style="height: 50px; border: 1.5px solid #D8CDBB; border-radius: 12px; padding: 0 16px; background: #FFFFFF; font: inherit; font-size: 16px; color: #1F2A22"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; text-align: left">Máte už pozemek?<select name="pozemek" style="height: 50px; border: 1.5px solid #D8CDBB; border-radius: 12px; padding: 0 16px; background: #FFFFFF; font: inherit; font-size: 16px; color: #1F2A22"><option>Ano</option><option>Zatím hledám</option><option>Ne</option></select></label>
@@ -132,7 +129,10 @@ bez cihel</h1>
 <button type="submit" style="grid-column: 1 / -1; height: 56px; border: 0; border-radius: 999px; background: #1F2A22; color: #F4EFE6; font: inherit; font-size: 16px; font-weight: 500; cursor: pointer">Odeslat poptávku</button>
 <p id="poptavka-zprava" role="status" style="grid-column: 1 / -1; margin: 0; font-size: 14px; line-height: 1.5; color: #8A5526; min-height: 1px"></p>
 </form>
+</div>
+</div>
 </section>
+
 
 <footer style="padding: 28px 6%; border-top: 1px solid #DDD3C2; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #4A5249">
 <span>BEZCIHEL s.r.o.</span>
@@ -169,7 +169,7 @@ bez cihel</h1>
     fades.forEach(function(el){el.style.opacity=o; if(el.hasAttribute('data-shift')) el.style.transform='translateY('+Math.round(-p*380)+'px)';});
     var r=sec.getBoundingClientRect();
     var q=clamp((vh-r.top)/Math.max(1,r.height)), e=clamp((vh-r.top)/vh);
-    img.style.transform='scale('+(1.18-0.18*clamp(q/0.45)).toFixed(4)+')';
+    img.style.transform='scale('+(1.24-0.24*q).toFixed(4)+')';
     var bl=14*(1-Math.min(1,e/0.85)); img.style.filter=bl>0.05?'blur('+bl.toFixed(2)+'px)':'none';
   }
   function onScroll(){ if(!ticking){ticking=true;requestAnimationFrame(update);} }
