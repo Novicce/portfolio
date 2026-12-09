@@ -221,9 +221,15 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
  for(var m=0;m<N;m++){var q=new Image();q.onload=function(){if(pk<0)pkresl(0);};q.src='media/pena-snimky/'+pad(m)+'.webp'+V;pi.push(q);}
  function psize(){var r=pc.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);pc.width=Math.round(r.width*d);pc.height=Math.round(r.height*d);pk=-1;pkresl(Math.round(pcur));}
  function pkresl(k){var im=pi[k];if(!im||!im.complete||!im.naturalWidth)return;var W=pc.width,H=pc.height,sc=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*sc,h=im.naturalHeight*sc;px.drawImage(im,(W-w)/2,(H-h)/2,w,h);pk=k;}
- function pposun(){var r=pc.parentNode.getBoundingClientRect(),p=(innerHeight-r.top)/(innerHeight+r.height*0.4);ptgt=Math.max(0,Math.min(1,p))*(N-1);}
- (function ploop(){pcur+=(ptgt-pcur)*0.15;var k=Math.round(pcur);if(k!==pk)pkresl(k);requestAnimationFrame(ploop);})();
- psize();addEventListener('resize',psize);addEventListener('scroll',pposun,{passive:true});pposun();
+ // jakmile je sekce vidět: přehrát jednou, vrátit na start, pak řídit scrollem (od místa, kde stojíš)
+ var pfaze=0,pbase=0;
+ function pposun(){if(pfaze!==2)return;ptgt=Math.max(0,Math.min(1,(scrollY-pbase)/(innerHeight*0.7)))*(N-1);}
+ function pintro(){pfaze=1;var t0=performance.now();(function h(t){var k=Math.min(N-1,Math.floor((t-t0)/1000*24));pkresl(k);if(k<N-1){requestAnimationFrame(h);}else{pcur=ptgt=0;pkresl(0);pbase=scrollY;pfaze=2;ploop();}})(t0);}
+ function ploop(){pcur+=(ptgt-pcur)*0.15;var k=Math.round(pcur);if(k!==pk)pkresl(k);requestAnimationFrame(ploop);}
+ psize();addEventListener('resize',psize);addEventListener('scroll',pposun,{passive:true});
+ if(reduce){pfaze=2;pbase=scrollY;ploop();}
+ else if('IntersectionObserver' in window){new IntersectionObserver(function(en,o){en.forEach(function(x){if(x.isIntersecting){o.disconnect();pintro();}});},{threshold:.5}).observe(pc.parentNode);}
+ else{pintro();}
  var f=document.getElementById('rezervace-form');
  f.addEventListener('submit',function(e){
   e.preventDefault();
