@@ -20,14 +20,14 @@ a{color:#1F2A22}
 .nadpisek{font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:#8A5526}
 .uvod h1{margin:0;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(34px,4.4vw,56px);line-height:1.1}
 .uvod p{margin:0;font-size:18px;line-height:1.7;color:#4A5249;max-width:640px}
-.mrizka{padding:20px 6% 100px;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px;max-width:1300px;margin:0 auto}
+.mrizka{padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px;max-width:1300px;margin:0 auto}
 .dum{background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(31,42,34,.06)}
 .dum-foto{position:relative;aspect-ratio:4/3;overflow:hidden;background:#2F4A3A}
 .dum-foto img{width:100%;height:100%;object-fit:cover;display:block}
 .stitek{position:absolute;left:14px;top:14px;background:rgba(31,42,34,.75);color:#F4EFE6;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
 .dum-text{padding:24px 26px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
 .dum-typ{margin:0;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#7E9A85}
-.dum h2{margin:0;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:28px}
+.dum h3{margin:0;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:28px}
 .dum p{margin:0;font-size:15px;line-height:1.6;color:#4A5249}
 .dum ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .dum li{font-size:13px;font-weight:600;background:#F4EFE6;border-radius:999px;padding:6px 12px}
@@ -44,6 +44,18 @@ footer{padding:28px 6%;border-top:1px solid #DDD3C2;display:flex;flex-wrap:wrap;
 .hlava{background:rgba(31,42,34,.55)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 footer{color:rgba(255,255,255,.8)!important;border-top-color:rgba(255,255,255,.2)!important}footer a{color:inherit}
 body{background:#2F4A3A!important}
+html{scroll-behavior:smooth}
+.firmy-nav{position:sticky;top:0;z-index:4;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:14px 6%;background:rgba(31,42,34,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.firmy-nav a{color:#F4EFE6;text-decoration:none;font-size:14px;font-weight:600;padding:9px 18px;border-radius:999px;border:1px solid rgba(244,239,230,.4)}
+.firmy-nav a:hover,.firmy-nav a.aktivni{background:#F4EFE6;color:#1F2A22}
+.firma{max-width:1300px;margin:0 auto;padding:70px 6% 30px;scroll-margin-top:60px}
+.firma-hlava{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:26px;color:#fff}
+.firma-hlava h2{margin:0;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(28px,3.4vw,42px)}
+.firma-hlava p{margin:6px 0 0;color:rgba(255,255,255,.85);font-size:16px}
+.web{color:#E9C9A0!important;text-decoration:none;font-weight:600;font-size:14px;border:1px solid rgba(233,201,160,.6);border-radius:999px;padding:10px 18px}
+.web:hover{background:rgba(233,201,160,.15)}
+main{padding-bottom:80px}
+.uvod{padding-bottom:30px!important}
 </style>
 </head>
 <body>
@@ -51,7 +63,7 @@ body{background:#2F4A3A!important}
 <header class="hlava">
 <a class="znacka" href="index.html">BEZCIHEL<small>koncept</small></a>
 <nav style="display:flex;flex-wrap:wrap;gap:28px">
-<a href="index.html#katalog">← Zpět na katalog</a>
+<a href="index.html#katalog">← Zpět na web</a>
 <a href="index.html#kontakt">Kontakt</a>
 </nav>
 </header>
@@ -59,69 +71,148 @@ body{background:#2F4A3A!important}
 <section class="uvod">
 <span class="nadpisek">Katalog domů BEZCIHEL</span>
 <h1>Domy, které u nás pořídíte</h1>
-<p>Vyberte si typ domu jako výchozí bod. Každý upravíme podle vašeho pozemku, rodiny i rozpočtu a celou stavbu zařídíme za vás.</p>
+<p>Domy ověřených výrobců, které u nás pořídíte na klíč. Vyberte si výchozí model, upravíme ho podle vašeho pozemku, rodiny i rozpočtu a celou stavbu zařídíme za vás.</p>
 </section>
-<section class="mrizka" aria-label="Seznam domů">
+<nav class="firmy-nav" aria-label="Výrobci"><a class="s-hodinami" href="#qhouse">QHOUSE</a><a class="s-hodinami" href="#rd-rymarov">RD Rýmařov</a><a class="s-hodinami" href="#flexidomy">FlexiDomy</a><a class="s-hodinami" href="#hp-domy">HP DOMY</a></nav>
+<section class="firma" id="qhouse">
+<div class="firma-hlava"><div><h2>QHOUSE</h2><p>Dřevostavby na klíč z Olomouce, stavějí i na Brněnsku.</p></div><a class="s-hodinami web" href="https://qhouse.cz/" target="_blank" rel="noopener">Web výrobce qhouse.cz ↗</a></div>
+<div class="mrizka">
 <article class="dum">
 <div class="dum-foto"><img src="media/dum-poster.jpg" alt="" loading="lazy"><span class="stitek">Vzorová položka</span></div>
 <div class="dum-text">
 <p class="dum-typ">Bungalov</p>
-<h2>Borovice</h2>
-<p>Přízemní dům s krytou terasou a velkými okny do zahrady.</p>
-<ul><li>4+kk</li><li>98 m²</li><li>Dřevostavba na klíč</li></ul>
-<a class="s-hodinami tl" href="index.html#kontakt">Mám zájem o dům Borovice</a>
+<h3>Vzorový dům 1</h3>
+<p>Místo pro dům z katalogu QHOUSE. Skutečné modely doplníme.</p>
+<ul><li>4+kk</li><li>~100 m²</li><li>Dřevostavba na klíč</li></ul>
+<a class="s-hodinami tl" href="index.html#kontakt">Mám zájem</a>
 </div>
 </article>
 <article class="dum">
 <div class="dum-foto"><img src="media/interier.jpg" alt="" loading="lazy"><span class="stitek">Vzorová položka</span></div>
 <div class="dum-text">
 <p class="dum-typ">Patrový dům</p>
-<h2>Jehličí</h2>
-<p>Rodinný dům s obytným přízemím a ložnicemi v patře.</p>
-<ul><li>5+kk</li><li>136 m²</li><li>Dřevostavba na klíč</li></ul>
-<a class="s-hodinami tl" href="index.html#kontakt">Mám zájem o dům Jehličí</a>
+<h3>Vzorový dům 2</h3>
+<p>Místo pro dům z katalogu QHOUSE. Skutečné modely doplníme.</p>
+<ul><li>5+kk</li><li>~130 m²</li><li>Dřevostavba na klíč</li></ul>
+<a class="s-hodinami tl" href="index.html#kontakt">Mám zájem</a>
 </div>
 </article>
 <article class="dum">
 <div class="dum-foto"><img src="media/dum-poster.jpg" alt="" loading="lazy"><span class="stitek">Vzorová položka</span></div>
 <div class="dum-text">
+<p class="dum-typ">Menší dům</p>
+<h3>Vzorový dům 3</h3>
+<p>Místo pro dům z katalogu QHOUSE. Skutečné modely doplníme.</p>
+<ul><li>3+kk</li><li>~80 m²</li><li>Dřevostavba na klíč</li></ul>
+<a class="s-hodinami tl" href="index.html#kontakt">Mám zájem</a>
+</div>
+</article>
+</div>
+</section>
+<section class="firma" id="rd-rymarov">
+<div class="firma-hlava"><div><h2>RD Rýmařov</h2><p>Zavedený výrobce montovaných rodinných domů na klíč.</p></div><a class="s-hodinami web" href="https://www.rdrymarov.cz/" target="_blank" rel="noopener">Web výrobce rdrymarov.cz ↗</a></div>
+<div class="mrizka">
+<article class="dum">
+<div class="dum-foto"><img src="media/interier.jpg" alt="" loading="lazy"><span class="stitek">Vzorová položka</span></div>
+<div class="dum-text">
 <p class="dum-typ">Bungalov</p>
-<h2>Lamela</h2>
-<p>Kompaktní dům pro pár nebo malou rodinu, fasáda ze světlých lamel.</p>
-<ul><li>3+kk</li><li>78 m²</li><li>Dřevostavba na klíč</li></ul>
-<a class="s-hodinami tl" href="index.html#kontakt">Mám zájem o dům Lamela</a>
+<h3>Vzorový dům 1</h3>
+<p>Místo pro dům z katalogu RD Rýmařov. Skutečné modely doplníme.</p>
+<ul><li>4+kk</li><li>~100 m²</li><li>Dřevostavba na klíč</li></ul>
+<a class="s-hodinami tl" href="index.html#kontakt">Mám zájem</a>
+</div>
+</article>
+<article class="dum">
+<div class="dum-foto"><img src="media/dum-poster.jpg" alt="" loading="lazy"><span class="stitek">Vzorová položka</span></div>
+<div class="dum-text">
+<p class="dum-typ">Patrový dům</p>
+<h3>Vzorový dům 2</h3>
+<p>Místo pro dům z katalogu RD Rýmařov. Skutečné modely doplníme.</p>
+<ul><li>5+kk</li><li>~130 m²</li><li>Dřevostavba na klíč</li></ul>
+<a class="s-hodinami tl" href="index.html#kontakt">Mám zájem</a>
+</div>
+</article>
+<article class="dum">
+<div class="dum-foto"><img src="media/interier.jpg" alt="" loading="lazy"><span class="stitek">Vzorová položka</span></div>
+<div class="dum-text">
+<p class="dum-typ">Menší dům</p>
+<h3>Vzorový dům 3</h3>
+<p>Místo pro dům z katalogu RD Rýmařov. Skutečné modely doplníme.</p>
+<ul><li>3+kk</li><li>~80 m²</li><li>Dřevostavba na klíč</li></ul>
+<a class="s-hodinami tl" href="index.html#kontakt">Mám zájem</a>
+</div>
+</article>
+</div>
+</section>
+<section class="firma" id="flexidomy">
+<div class="firma-hlava"><div><h2>FlexiDomy</h2><p>Rodinná firma z Olomouce. Bungalovy i patrové dřevostavby.</p></div><a class="s-hodinami web" href="https://www.drevostavby-flexidomy.cz/" target="_blank" rel="noopener">Web výrobce drevostavby-flexidomy.cz ↗</a></div>
+<div class="mrizka">
+<article class="dum">
+<div class="dum-foto"><img src="media/dum-poster.jpg" alt="" loading="lazy"><span class="stitek">Vzorová položka</span></div>
+<div class="dum-text">
+<p class="dum-typ">Bungalov</p>
+<h3>Vzorový dům 1</h3>
+<p>Místo pro dům z katalogu FlexiDomy. Skutečné modely doplníme.</p>
+<ul><li>4+kk</li><li>~100 m²</li><li>Dřevostavba na klíč</li></ul>
+<a class="s-hodinami tl" href="index.html#kontakt">Mám zájem</a>
 </div>
 </article>
 <article class="dum">
 <div class="dum-foto"><img src="media/interier.jpg" alt="" loading="lazy"><span class="stitek">Vzorová položka</span></div>
 <div class="dum-text">
 <p class="dum-typ">Patrový dům</p>
-<h2>Mýtina</h2>
-<p>Sedlová střecha, galerie nad obývákem a pracovna.</p>
-<ul><li>4+kk</li><li>118 m²</li><li>Dřevostavba na klíč</li></ul>
-<a class="s-hodinami tl" href="index.html#kontakt">Mám zájem o dům Mýtina</a>
+<h3>Vzorový dům 2</h3>
+<p>Místo pro dům z katalogu FlexiDomy. Skutečné modely doplníme.</p>
+<ul><li>5+kk</li><li>~130 m²</li><li>Dřevostavba na klíč</li></ul>
+<a class="s-hodinami tl" href="index.html#kontakt">Mám zájem</a>
 </div>
 </article>
 <article class="dum">
 <div class="dum-foto"><img src="media/dum-poster.jpg" alt="" loading="lazy"><span class="stitek">Vzorová položka</span></div>
 <div class="dum-text">
-<p class="dum-typ">Bungalov ve tvaru L</p>
-<h2>Paseka</h2>
-<p>Dvě křídla kolem terasy, oddělená denní a noční část.</p>
-<ul><li>5+kk</li><li>142 m²</li><li>Dřevostavba na klíč</li></ul>
-<a class="s-hodinami tl" href="index.html#kontakt">Mám zájem o dům Paseka</a>
+<p class="dum-typ">Menší dům</p>
+<h3>Vzorový dům 3</h3>
+<p>Místo pro dům z katalogu FlexiDomy. Skutečné modely doplníme.</p>
+<ul><li>3+kk</li><li>~80 m²</li><li>Dřevostavba na klíč</li></ul>
+<a class="s-hodinami tl" href="index.html#kontakt">Mám zájem</a>
+</div>
+</article>
+</div>
+</section>
+<section class="firma" id="hp-domy">
+<div class="firma-hlava"><div><h2>HP DOMY</h2><p>Typové i individuální domy, pobočky v Olomouci a Mladé Boleslavi.</p></div><a class="s-hodinami web" href="https://www.hpdomy.cz/" target="_blank" rel="noopener">Web výrobce hpdomy.cz ↗</a></div>
+<div class="mrizka">
+<article class="dum">
+<div class="dum-foto"><img src="media/interier.jpg" alt="" loading="lazy"><span class="stitek">Vzorová položka</span></div>
+<div class="dum-text">
+<p class="dum-typ">Bungalov</p>
+<h3>Vzorový dům 1</h3>
+<p>Místo pro dům z katalogu HP DOMY. Skutečné modely doplníme.</p>
+<ul><li>4+kk</li><li>~100 m²</li><li>Dřevostavba na klíč</li></ul>
+<a class="s-hodinami tl" href="index.html#kontakt">Mám zájem</a>
+</div>
+</article>
+<article class="dum">
+<div class="dum-foto"><img src="media/dum-poster.jpg" alt="" loading="lazy"><span class="stitek">Vzorová položka</span></div>
+<div class="dum-text">
+<p class="dum-typ">Patrový dům</p>
+<h3>Vzorový dům 2</h3>
+<p>Místo pro dům z katalogu HP DOMY. Skutečné modely doplníme.</p>
+<ul><li>5+kk</li><li>~130 m²</li><li>Dřevostavba na klíč</li></ul>
+<a class="s-hodinami tl" href="index.html#kontakt">Mám zájem</a>
 </div>
 </article>
 <article class="dum">
 <div class="dum-foto"><img src="media/interier.jpg" alt="" loading="lazy"><span class="stitek">Vzorová položka</span></div>
 <div class="dum-text">
-<p class="dum-typ">Malý dům</p>
-<h2>Srub</h2>
-<p>Menší dům na chatu nebo první bydlení, rychlá montáž.</p>
-<ul><li>2+kk</li><li>52 m²</li><li>Dřevostavba na klíč</li></ul>
-<a class="s-hodinami tl" href="index.html#kontakt">Mám zájem o dům Srub</a>
+<p class="dum-typ">Menší dům</p>
+<h3>Vzorový dům 3</h3>
+<p>Místo pro dům z katalogu HP DOMY. Skutečné modely doplníme.</p>
+<ul><li>3+kk</li><li>~80 m²</li><li>Dřevostavba na klíč</li></ul>
+<a class="s-hodinami tl" href="index.html#kontakt">Mám zájem</a>
 </div>
 </article>
+</div>
 </section>
 </main>
 <footer>
@@ -157,6 +248,10 @@ body{background:#2F4A3A!important}
     k.addEventListener('pointerleave',function(){h.classList.remove('vidim'); if(!klid)h.pauseAnimations();});
   });
 })();
+</script>
+<script>
+(function(){function oznac(){var h=location.hash;document.querySelectorAll('.firmy-nav a').forEach(function(a){a.classList.toggle('aktivni',a.getAttribute('href')===h)});}
+addEventListener('hashchange',oznac);oznac();})();
 </script>
 </body>
 </html>
