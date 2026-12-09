@@ -43,6 +43,15 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
  footer .disp{font-size:clamp(60px,20vw,150px)!important}
  .predel-knob{width:52px!important;height:52px!important}
 }
+.s-houbou,.s-houbou *{cursor:none!important}
+.s-houbou input,.s-houbou textarea,.s-houbou select{cursor:text!important}
+.s-houbou select{cursor:pointer!important}
+#houba{position:fixed;left:0;top:0;z-index:100;pointer-events:none;opacity:0;transition:opacity .15s;will-change:transform}
+#houba svg{display:block;margin:-22px 0 0 -32px;transform:rotate(-12deg);transform-origin:50% 50%;transition:transform .12s ease-out;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+#houba.vidim{opacity:1}#houba.skryt{opacity:0}
+#houba.zmackni svg{transform:rotate(-12deg) scale(1.18,.62)}
+.kapka{position:fixed;z-index:99;pointer-events:none;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:rgba(150,210,255,.85);box-shadow:inset -1px -2px 0 rgba(255,255,255,.6);animation:kapka ease-in forwards}
+@keyframes kapka{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -51,7 +60,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 
 <!-- HERO: celoplošné video -->
 <section style="position: relative; min-height: 900px; display: flex; flex-direction: column">
-<img src="media/hero-poster.jpg?v=20261209h" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<img src="media/hero-poster.jpg?v=20261209i" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
 <canvas id="hero-c" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
 <div style="position: absolute; inset: 0; background: rgba(20,20,20,.35)"></div>
 <header style="position: relative; padding: 28px 5%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
@@ -158,7 +167,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 <img src="media/sedacka.webp" alt="Čištění kožené sedačky" loading="lazy" style="aspect-ratio: 1 / 1; background: #45433F; width: 100%; height: 100%; object-fit: cover; display: block">
 <img src="media/lesteni.webp" alt="Strojní leštění" loading="lazy" style="aspect-ratio: 1 / 1; background: #3A3936; width: 100%; height: 100%; object-fit: cover; display: block">
 <img src="media/pred.webp" alt="Lak před detailingem" loading="lazy" style="aspect-ratio: 1 / 1; background: #3A3936; width: 100%; height: 100%; object-fit: cover; display: block">
-<img src="media/hero-poster.jpg?v=20261209h" alt="Auto v garáži s graffiti" loading="lazy" style="aspect-ratio: 1 / 1; background: #45433F; width: 100%; height: 100%; object-fit: cover; display: block">
+<img src="media/hero-poster.jpg?v=20261209i" alt="Auto v garáži s graffiti" loading="lazy" style="aspect-ratio: 1 / 1; background: #45433F; width: 100%; height: 100%; object-fit: cover; display: block">
 </div>
 </section>
 
@@ -191,6 +200,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 
 </div>
 
+<div id="houba" aria-hidden="true"><svg viewBox="0 0 64 44" width="64" height="44"><rect x="2" y="6" width="60" height="34" rx="10" fill="#D93A7E"/><rect x="2" y="2" width="60" height="34" rx="10" fill="#FF5FA2"/><g fill="#C9306F" opacity=".55"><circle cx="13" cy="12" r="2.6"/><circle cx="24" cy="20" r="1.8"/><circle cx="35" cy="10" r="2.2"/><circle cx="47" cy="17" r="2.8"/><circle cx="17" cy="27" r="2"/><circle cx="30" cy="29" r="2.6"/><circle cx="52" cy="28" r="1.8"/><circle cx="41" cy="25" r="1.6"/><circle cx="9" cy="20" r="1.4"/></g><rect x="8" y="5" width="30" height="4" rx="2" fill="#FFFFFF" opacity=".35"/></svg></div>
 <script>
 (function(){
  var r=document.getElementById('posuvnik'),p=document.getElementById('pred');
@@ -204,7 +214,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
  function pad(n){return ('00'+n).slice(-3);}
  function size(){var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);shown=-1;}
  function draw(k){var im=img[k];if(!im||!im.complete||!im.naturalWidth){shown=k;return;}var W=cv.width,H=cv.height,s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h);shown=k;}
- var V='?v=20261209h',started=false;function hotovo(){loaded++;if(loaded===N&&!started){started=true;start();}}
+ var V='?v=20261209i',started=false;function hotovo(){loaded++;if(loaded===N&&!started){started=true;start();}}
  for(var n=0;n<N;n++){var im=new Image();im.onload=hotovo;im.onerror=hotovo;im.src=dir+pad(n)+'.webp'+V;img.push(im);}
  setTimeout(function(){if(!started){started=true;start();}},6000);
  size();addEventListener('resize',size);
@@ -221,15 +231,22 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
  for(var m=0;m<N;m++){var q=new Image();q.onload=function(){if(pk<0)pkresl(0);};q.src='media/pena-snimky/'+pad(m)+'.webp'+V;pi.push(q);}
  function psize(){var r=pc.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);pc.width=Math.round(r.width*d);pc.height=Math.round(r.height*d);pk=-1;pkresl(Math.round(pcur));}
  function pkresl(k){var im=pi[k];if(!im||!im.complete||!im.naturalWidth)return;var W=pc.width,H=pc.height,sc=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*sc,h=im.naturalHeight*sc;px.drawImage(im,(W-w)/2,(H-h)/2,w,h);pk=k;}
- // jakmile je sekce vidět: přehrát jednou, vrátit na start, pak řídit scrollem (od místa, kde stojíš)
- var pfaze=0,pbase=0;
- function pposun(){if(pfaze!==2)return;ptgt=Math.max(0,Math.min(1,(scrollY-pbase)/(innerHeight*0.7)))*(N-1);}
- function pintro(){pfaze=1;var t0=performance.now();(function h(t){var k=Math.min(N-1,Math.floor((t-t0)/1000*24));pkresl(k);if(k<N-1){requestAnimationFrame(h);}else{pcur=ptgt=0;pkresl(0);pbase=scrollY;pfaze=2;ploop();}})(t0);}
- function ploop(){pcur+=(ptgt-pcur)*0.15;var k=Math.round(pcur);if(k!==pk)pkresl(k);requestAnimationFrame(ploop);}
- psize();addEventListener('resize',psize);addEventListener('scroll',pposun,{passive:true});
- if(reduce){pfaze=2;pbase=scrollY;ploop();}
- else if('IntersectionObserver' in window){new IntersectionObserver(function(en,o){en.forEach(function(x){if(x.isIntersecting){o.disconnect();pintro();}});},{threshold:.5}).observe(pc.parentNode);}
- else{pintro();}
+ // pěna: přehraje se pokaždé, když na ni najede myš (na dotyku jednou při zobrazení)
+ var phraje=false;
+ function pplay(){if(phraje||reduce)return;phraje=true;var t0=performance.now();(function h(t){var k=Math.min(N-1,Math.floor((t-t0)/1000*24));pkresl(k);if(k<N-1){requestAnimationFrame(h);}else{phraje=false;}})(t0);}
+ psize();addEventListener('resize',psize);
+ var jemysi=matchMedia('(hover: hover) and (pointer: fine)').matches;
+ if(jemysi){pc.parentNode.addEventListener('mouseenter',pplay);}
+ else if('IntersectionObserver' in window){new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting)pplay();});},{threshold:.5}).observe(pc.parentNode);}
+ // HOUBA místo kurzoru
+ if(jemysi){
+  var hb=document.getElementById('houba');document.documentElement.classList.add('s-houbou');
+  var hx=-200,hy=-200;
+  addEventListener('mousemove',function(e){hx=e.clientX;hy=e.clientY;hb.style.transform='translate('+hx+'px,'+hy+'px)';hb.classList.add('vidim');var z=e.target.closest&&e.target.closest('input,textarea,select');hb.classList.toggle('skryt',!!z);});
+  document.addEventListener('mouseleave',function(){hb.classList.remove('vidim');});
+  addEventListener('mousedown',function(){hb.classList.add('zmackni');if(reduce)return;for(var i=0;i<14;i++){var d=document.createElement('span');d.className='kapka';var dx=(Math.random()-.5)*90,dy=60+Math.random()*120,sz=5+Math.random()*7;d.style.cssText='left:'+(hx+(Math.random()-.5)*36)+'px;top:'+(hy+14)+'px;width:'+sz+'px;height:'+(sz*1.3)+'px;--dx:'+dx+'px;--dy:'+dy+'px;animation-duration:'+(500+Math.random()*450)+'ms';document.body.appendChild(d);d.addEventListener('animationend',function(){this.remove();});}});
+  addEventListener('mouseup',function(){hb.classList.remove('zmackni');});
+ }
  var f=document.getElementById('rezervace-form');
  f.addEventListener('submit',function(e){
   e.preventDefault();
