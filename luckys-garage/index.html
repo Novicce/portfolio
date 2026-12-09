@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lucky's garage – neoficiální koncept webu · MN design</title>
+<meta name="description" content="Neoficiální koncept webu pro detailing Lucky's garage. Ukázka z portfolia MN design, nejde o oficiální stránky firmy.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lucky's garage – koncept webu · MN design">
+<meta property="og:description" content="Neoficiální koncept webu pro detailing prémiových vozů Lucky's garage. Ukázka z portfolia MN design.">
+<meta property="og:image" content="https://mn-design.cz/luckys-garage/media/og.jpg">
+<meta property="og:url" content="https://mn-design.cz/luckys-garage/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Archivo:wght@400;500;600;700&amp;family=Sedgwick+Ave+Display&amp;display=swap" rel="stylesheet">
+<style>
+:root{--a:#FF4D00}
+html{scroll-behavior:smooth}
+body{margin:0;background:#141414}
+a{color:#F4F1EC}a:hover{opacity:.85}
+.disp{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+.tag{font-family:'Sedgwick Ave Display',cursive;font-weight:400;line-height:1}
+.k{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.slot{display:flex;align-items:flex-end;padding:20px;box-sizing:border-box;font-size:13px;color:#8C8780}
+.slot{font-size:0}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+#posuvnik:focus-visible + *{outline:none}
+.chyba{border-bottom-color:var(--a)!important}
+@media (max-width:900px){
+ .nav{display:none!important}
+ .h1{font-size:clamp(56px,15vw,120px)!important}
+ .hero-tag{font-size:clamp(70px,22vw,140px)!important;margin-bottom:-20px!important}
+ .nolimits{font-size:clamp(80px,24vw,180px)!important}
+ h2.disp{font-size:clamp(48px,13vw,96px)!important}
+ section,footer{padding-left:20px!important;padding-right:20px!important}
+ #galerie > div:last-child{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #rezervace-form{grid-template-columns:1fr!important;padding:24px!important}
+ #rezervace-form label{grid-column:auto!important}
+ #rezervace h2{font-size:clamp(56px,15vw,104px)!important}
+ footer .tag{font-size:clamp(80px,26vw,190px)!important}
+ footer .disp{font-size:clamp(60px,20vw,150px)!important}
+ .predel-knob{width:52px!important;height:52px!important}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div style="font-family: Archivo, system-ui, sans-serif; color: #F4F1EC; background: #141414; max-width: 1440px; margin: 0 auto; overflow: hidden">
+
+<!-- HERO: celoplošné video -->
+<section style="position: relative; min-height: 900px; display: flex; flex-direction: column">
+<video id="hero-video" src="media/hero.mp4" poster="media/hero-poster.jpg" autoplay" muted" loop" playsinline" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+<div style="position: absolute; inset: 0; background: rgba(20,20,20,.35)"></div>
+<header style="position: relative; padding: 28px 5%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
+<a href="#" style="text-decoration: none; display: flex; align-items: baseline; gap: 6px"><span class="tag" style="font-size: 44px; color: var(--a)">Lucky's</span><span class="disp" style="font-size: 26px">garage</span></a>
+<nav class="nav" aria-label="Hlavní menu" style="display: flex; flex-wrap: wrap; gap: 32px">
+<a href="#sluzby" class="k" style="text-decoration: none">Služby</a>
+<a href="#vysledky" class="k" style="text-decoration: none">Před / po</a>
+<a href="#galerie" class="k" style="text-decoration: none">Galerie</a>
+<a href="#kontakt" class="k" style="text-decoration: none">Kontakt</a>
+</nav>
+<a href="#rezervace" class="k" style="text-decoration: none; background: var(--a); color: #141414; padding: 15px 22px">Rezervovat</a>
+</header>
+<div style="position: relative; margin-top: auto; padding: 0 5% 72px; display: flex; flex-direction: column; gap: 8px">
+<span class="tag hero-tag" style="font-size: 150px; color: var(--a); transform: rotate(-6deg); transform-origin: left bottom; margin: 0 0 -40px -8px; text-shadow: 0 6px 0 rgba(0,0,0,.35)">Lucky's</span>
+<h1 class="disp h1" style="margin: 0; font-size: 156px; line-height: .88; max-width: 1150px">Žádná myčka.<br>Čistá posedlost.</h1>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px; margin-top: 24px">
+<p style="margin: 0; font-size: 19px; line-height: 1.6; max-width: 520px; text-shadow: 0 1px 12px rgba(0,0,0,.6)">Ruční detailing, leštění laku a keramika pro auta, na kterých záleží. Prémiové značky jsou u nás doma.</p>
+<a href="#rezervace" class="k" style="text-decoration: none; background: var(--a); color: #141414; padding: 22px 32px">Rezervovat termín</a>
+</div>
+</div>
+</section>
+
+<!-- PRUH SE STÉKÁNÍM -->
+<section style="position: relative; background: var(--a); color: #141414; padding: 22px 5%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px">
+<span class="disp" style="font-size: 30px">Porsche</span><span class="disp" style="font-size: 30px">✕</span>
+<span class="disp" style="font-size: 30px">BMW M</span><span class="disp" style="font-size: 30px">✕</span>
+<span class="disp" style="font-size: 30px">Mercedes-AMG</span><span class="disp" style="font-size: 30px">✕</span>
+<span class="disp" style="font-size: 30px">Audi RS</span><span class="disp" style="font-size: 30px">✕</span>
+<span class="disp" style="font-size: 30px">[Další značka]</span>
+<svg style="position: absolute; left: 0; top: 100%; width: 100%; height: 90px" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--a)" d="M0 0h1440v6c-20 0-22 10-24 30s-4 26-9 26-6-12-7-30-6-26-30-26H1150c-14 0-16 8-17 44s-3 40-8 40-7-6-8-40-4-44-16-44H860c-10 0-12 6-13 20s-3 18-6 18-5-6-6-18-3-20-14-20H520c-12 0-14 10-15 34s-3 30-7 30-6-8-7-30-4-34-18-34H230c-10 0-12 8-13 24s-2 20-6 20-5-6-6-20-3-24-15-24H0z"></path></svg>
+</section>
+
+<!-- SLUŽBY S FOTKAMI -->
+<section id="sluzby" style="padding: 160px 5% 120px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px">
+<h2 class="disp" style="margin: 0; font-size: 96px; line-height: .92">Vyber si<br><span style="color: var(--a)">level</span></h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #B5B0A8; max-width: 380px">Cena podle velikosti a stavu vozu. Přesnou částku potvrdíme při převzetí.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+<div style="background: #1F1F1E; display: flex; flex-direction: column">
+<img loading="lazy" src="media/sedacka.webp" alt="Čištění červené kožené sedačky" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 55% 50%; display: block">
+<div style="padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<span class="k" style="color: #B5B0A8">Interiér</span>
+<div class="disp" style="font-size: 52px; line-height: 1">od [CENA] Kč</div>
+<a href="#rezervace" class="k" style="text-decoration: none; border: 2px solid #F4F1EC; padding: 15px; text-align: center">Rezervovat</a>
+</div>
+</div>
+<div style="position: relative; background: #1F1F1E; display: flex; flex-direction: column; outline: 4px solid var(--a)">
+<img src="media/po.webp" alt="Černý sporťák se zrcadlovým leskem" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 60% 50%; display: block">
+<span class="tag" style="position: absolute; right: -10px; top: -26px; font-size: 46px; color: var(--a); transform: rotate(-8deg)">Top!</span>
+<div style="padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<span class="k" style="color: var(--a)">Kompletní detailing</span>
+<div class="disp" style="font-size: 52px; line-height: 1">od [CENA] Kč</div>
+<a href="#rezervace" class="k" style="text-decoration: none; background: var(--a); color: #141414; padding: 17px; text-align: center">Rezervovat</a>
+</div>
+</div>
+<div style="background: #1F1F1E; display: flex; flex-direction: column">
+<img src="media/pena-foto.webp" alt="Aktivní pěna stéká po laku" loading="lazy" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
+<div style="padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<span class="k" style="color: #B5B0A8">Leštění a keramika</span>
+<div class="disp" style="font-size: 52px; line-height: 1">od [CENA] Kč</div>
+<a href="#rezervace" class="k" style="text-decoration: none; border: 2px solid #F4F1EC; padding: 15px; text-align: center">Rezervovat</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- VIDEO PŘEDĚL S GRAFFITI -->
+<section style="position: relative; height: 640px; display: flex; align-items: center; justify-content: center">
+<video src="media/pena.mp4" autoplay" muted" loop" playsinline" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+<div style="position: absolute; inset: 0; background: rgba(20,20,20,.3)"></div>
+<div style="position: relative; text-align: center">
+<span class="tag nolimits" style="display: block; font-size: 210px; color: var(--a); transform: rotate(-4deg); text-shadow: 0 8px 0 rgba(0,0,0,.4)">No limits</span>
+<span class="disp" style="font-size: 34px; letter-spacing: .08em">Každý detail. Každé auto.</span>
+</div>
+</section>
+
+<!-- PŘED / PO -->
+
+
+<!-- GALERIE -->
+<section id="vysledky" style="background: #D8D3CB; color: #141414; padding: 120px 5%; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 24px">
+<h2 class="disp" style="margin: 0; font-size: 96px; line-height: .92">Před</h2>
+<span class="tag" style="font-size: 80px; color: var(--a); transform: rotate(-6deg)">vs.</span>
+<h2 class="disp" style="margin: 0; font-size: 96px; line-height: .92">po</h2>
+</div>
+<div style="position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #0A0A0A">
+<img src="media/po.webp" alt="Po: zrcadlový lesk" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<img src="media/pred.webp" alt="Před: zašpiněný lak se škrábanci" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 30% 0 0)" id="pred">
+<span class="k" style="position: absolute; left: 24px; top: 24px; background: #141414; color: #F4F1EC; padding: 9px 14px">Před</span>
+<span class="k" style="position: absolute; right: 24px; top: 24px; background: var(--a); color: #141414; padding: 9px 14px">Po</span>
+<div class="predel-cara" style="position: absolute; top: 0; bottom: 0; left: 70%; width: 4px; background: var(--a); transform: translateX(-50%); pointer-events: none"></div>
+<div class="predel-knob" style="position: absolute; top: 50%; left: 70%; width: 72px; height: 72px; border-radius: 50%; background: var(--a); transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; pointer-events: none"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5"></path></svg></div>
+<input type="range" min="0" max="100" value="70" id="posuvnik" aria-label="Posunout předěl před a po" style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize">
+</div>
+</section><section id="galerie" style="padding: 120px 5%; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px">
+<h2 class="disp" style="margin: 0; font-size: 96px; line-height: .92">Z <span style="color: var(--a)">garáže</span></h2>
+<a href="https://www.instagram.com/luckyhogaraz/" class="k" style="text-decoration: none; border-bottom: 3px solid var(--a); padding-bottom: 6px">@luckyhogaraz na Instagramu</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<img src="media/po.webp" alt="Černý sporťák se zrcadlovým leskem" loading="lazy" style="grid-column: span 2; grid-row: span 2; background: #3A3936; width: 100%; height: 100%; object-fit: cover; display: block">
+<img src="media/sedacka.webp" alt="Čištění kožené sedačky" loading="lazy" style="aspect-ratio: 1 / 1; background: #45433F; width: 100%; height: 100%; object-fit: cover; display: block">
+<img src="media/pena-foto.webp" alt="Aktivní pěna na laku" loading="lazy" style="aspect-ratio: 1 / 1; background: #3A3936; width: 100%; height: 100%; object-fit: cover; display: block">
+<img src="media/pred.webp" alt="Lak před detailingem" loading="lazy" style="aspect-ratio: 1 / 1; background: #3A3936; width: 100%; height: 100%; object-fit: cover; display: block">
+<img src="media/hero-poster.jpg" alt="Auto v garáži s graffiti" loading="lazy" style="aspect-ratio: 1 / 1; background: #45433F; width: 100%; height: 100%; object-fit: cover; display: block">
+</div>
+</section>
+
+<!-- REZERVACE -->
+<section id="rezervace" style="position: relative; background: var(--a); color: #141414; padding: 120px 5%; display: flex; flex-wrap: wrap; gap: 64px">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 20px">
+<h2 class="disp" style="margin: 0; font-size: 104px; line-height: .9">Přistav.<br>Zbytek je<br>na nás.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6">Termín i cenu potvrdíme do [24 hodin]. Nebo rovnou volej: <strong>[TELEFON]</strong></p>
+</div>
+<form id="rezervace-form" novalidate style="flex: 1 1 520px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; background: #141414; color: #F4F1EC; padding: 40px">
+<label class="k" style="display: flex; flex-direction: column; gap: 8px">Jméno<input type="text" style="height: 50px; border: 0; border-bottom: 2px solid #F4F1EC; background: transparent; color: #F4F1EC; font: 16px Archivo, sans-serif"></label>
+<label class="k" style="display: flex; flex-direction: column; gap: 8px">Telefon<input type="tel" style="height: 50px; border: 0; border-bottom: 2px solid #F4F1EC; background: transparent; color: #F4F1EC; font: 16px Archivo, sans-serif"></label>
+<label class="k" style="display: flex; flex-direction: column; gap: 8px">Auto<input type="text" placeholder="např. Porsche 911" style="height: 50px; border: 0; border-bottom: 2px solid #F4F1EC; background: transparent; color: #F4F1EC; font: 16px Archivo, sans-serif"></label>
+<label class="k" style="display: flex; flex-direction: column; gap: 8px">Balíček<select style="height: 50px; border: 0; border-bottom: 2px solid #F4F1EC; background: #141414; color: #F4F1EC; font: 16px Archivo, sans-serif"><option>Kompletní detailing</option><option>Interiér</option><option>Leštění a keramika</option><option>Poraďte mi</option></select></label>
+<label class="k" style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px">Termín<input type="date" style="height: 50px; border: 0; border-bottom: 2px solid #F4F1EC; background: transparent; color: #F4F1EC; font: 16px Archivo, sans-serif"></label>
+<button type="submit" class="k" style="grid-column: 1 / -1; margin-top: 12px; height: 64px; background: var(--a); color: #141414; border: 0; font-family: Archivo, sans-serif; cursor: pointer">Odeslat rezervaci</button>
+</form>
+</section>
+
+<!-- KONTAKT + PATIČKA -->
+<footer id="kontakt" style="padding: 100px 5% 48px; display: flex; flex-direction: column; gap: 64px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px"><span class="k" style="color: var(--a)">Garáž</span><span style="font-size: 18px; line-height: 1.6">[ADRESA]<br>[MĚSTO]</span></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><span class="k" style="color: var(--a)">Kontakt</span><span style="font-size: 18px; line-height: 1.6">[TELEFON]<br>[E-MAIL]</span></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><span class="k" style="color: var(--a)">Otevřeno</span><span style="font-size: 18px; line-height: 1.6">Po–Pá [8–17]<br>So po domluvě</span></div>
+</div>
+<div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 16px"><span class="tag" style="font-size: 190px; color: var(--a); transform: rotate(-5deg)">Lucky's</span><span class="disp" style="font-size: 150px; line-height: .85; color: #2E2E2C">garage</span></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 13px; color: #8C8780"><span>© Lucky's garage · [IČO]</span><span>Neoficiální koncept, nejde o oficiální web firmy · návrh <a href="https://mn-design.cz/" style="color: inherit">MN design</a> 2026</span></div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+ var r=document.getElementById('posuvnik'),p=document.getElementById('pred');
+ var c=document.querySelector('.predel-cara'),k=document.querySelector('.predel-knob');
+ function set(v){p.style.clipPath='inset(0 '+(100-v)+'% 0 0)';c.style.left=v+'%';k.style.left=v+'%';}
+ r.addEventListener('input',function(){set(+r.value);});
+ var hv=document.getElementById('hero-video');
+ if(matchMedia('(max-width:700px)').matches){hv.src='media/hero-m.mp4';}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('video').forEach(function(v){v.removeAttribute('autoplay');v.pause();});}
+ var f=document.getElementById('rezervace-form');
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var ok=true,jm=f.querySelector('input[type=text]'),tel=f.querySelector('input[type=tel]');
+  [jm,tel].forEach(function(i){i.classList.remove('chyba');});
+  if(!jm.value.trim()){jm.classList.add('chyba');ok=false;}
+  if(!/^[+0-9 ]{9,}$/.test(tel.value.trim())){tel.classList.add('chyba');ok=false;}
+  var z=document.getElementById('zprava');
+  if(!z){z=document.createElement('p');z.id='zprava';z.setAttribute('role','status');z.style.cssText='grid-column:1/-1;margin:0;font-size:15px;line-height:1.5';f.appendChild(z);}
+  z.textContent=ok?'Díky! Tohle je ale neoficiální koncept webu, formulář nic neodesílá. Na skutečném webu by rezervace odešla do garáže.':'Vyplň prosím jméno a telefon.';
+ });
+})();
+</script>
+</body>
+</html>
