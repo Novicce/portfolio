@@ -50,7 +50,7 @@ a{color:#1F2A22}a:hover{color:#000}
 <div style="position: sticky; top: 0; height: 100vh; overflow: hidden; background: #2F4A3A">
 
 <div id="scene" style="position: absolute; inset: 0; transform: none; filter: none; transform-origin: 50% 50%; will-change: transform, filter">
-<img src="media/dum-poster.jpg" alt="Moderní dřevostavba se světlými lamelami, borovicový les, zahrada a bazén" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><canvas id="seq" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas><video id="smycka" muted playsinline loop preload="auto" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity .6s ease"></video>
+<img src="media/dum-poster.jpg" alt="Moderní dřevostavba se světlými lamelami, borovicový les, zahrada a bazén" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><canvas id="seq" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas><video id="smycka" muted playsinline loop autoplay preload="auto" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.2)"></video>
 </div>
 <div style="position: absolute; inset: 0; background: radial-gradient(ellipse 60% 45% at 50% 50%, rgba(244, 239, 230, 0.78) 0%, rgba(244, 239, 230, 0.45) 55%, rgba(244, 239, 230, 0) 100%); pointer-events: none; opacity: 1" data-fade></div>
 
@@ -236,13 +236,13 @@ bez cihel</h1>
     var im=frames[k], cw=canvas.width, ch=canvas.height, s=Math.max(cw/im.naturalWidth, ch/im.naturalHeight);
     var w=im.naturalWidth*s, h=im.naturalHeight*s; ctx.drawImage(im,(cw-w)/2,(ch-h)/2,w,h); cur=k;
   }
-  for(var i=0;i<N;i++){(function(i){var im=new Image(); im.decoding='async'; im.onload=function(){loaded[i]=true; if(i<=want) draw(want);}; im.src=src(i); frames[i]=im;})(i);}
+  var smv=document.getElementById('smycka'), ZOOM0=1.2; /* smyčka se při scrollu oddaluje 1.2 → 1.0 (sekvence snímků už se nenačítá) */
   function update(){
     ticking=false;
     var vh=window.innerHeight||900, y=window.scrollY||document.documentElement.scrollTop||0;
     var p=clamp(y/(vh*1.2));
     if(intro && y>2){intro=false; cancelAnimationFrame(raf);}
-    if(!intro) draw(p*(N-1));
+    if(smv) smv.style.transform='scale('+(ZOOM0-(ZOOM0-1)*p).toFixed(4)+')';
     var b=clamp((y/vh-0.9)/0.6);
     scene.style.transform='scale('+(1+0.05*b).toFixed(4)+')';
     scene.style.filter=b>0?'blur('+(14*b).toFixed(2)+'px)':'none';
@@ -283,22 +283,18 @@ bez cihel</h1>
     });
   }
   size(); update();
-  /* klidová smyčka: běží, dokud stránka stojí nahoře; při scrollu se postupně prolne do videa se zoomem */
-  var sm=document.getElementById('smycka'), smOk=!!sm&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches), smHraje=false;
-  var SM_POSUN=20/720; /* smyčka je proti 1. snímku posunutá o 20 px dolů (na 720 px výšky) */
-  if(smOk){ sm.src=MOBIL?'media/smycka/smycka-m.mp4':'media/smycka/smycka.mp4'; sm.style.transition='none'; }
-  function smZarovnej(){ if(!smOk) return; var vw=innerWidth, vh=innerHeight, ar=MOBIL?480/720:1280/720; var ch=Math.max(vh, vw/ar); sm.style.transform='translateY('+(-ch*SM_POSUN).toFixed(1)+'px)'; }
+  /* klidová smyčka je jediné video úvodu: běží, dokud je úvod vidět; oddálení při scrollu řeší update() */
+  var sm=smv, smOk=!!sm&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches), smHraje=false;
+  if(sm){ sm.src=MOBIL?'media/smycka/smycka-m.mp4':'media/smycka/smycka.mp4'; sm.style.transition='none'; sm.style.opacity='1'; sm.style.transformOrigin='50% 50%'; }
   function smUprav(){
     if(!smOk) return;
-    var y=window.scrollY||0, o=Math.max(0,1-y/(innerHeight*0.35)); o=o*o*(3-2*o);
-    sm.style.opacity=o.toFixed(3);
-    if(o>0&&!smHraje){ smHraje=true; var pr=sm.play(); if(pr&&pr.catch) pr.catch(function(){smHraje=false; sm.style.opacity='0'; smOk=false;}); }
-    else if(o===0&&smHraje){ smHraje=false; sm.pause(); }
+    var vidim=(window.scrollY||0)<innerHeight*1.6;
+    if(vidim&&!smHraje){ smHraje=true; var pr=sm.play(); if(pr&&pr.catch) pr.catch(function(){smHraje=false;}); }
+    else if(!vidim&&smHraje){ smHraje=false; sm.pause(); }
   }
   window.addEventListener('scroll',smUprav,{passive:true});
-  window.addEventListener('resize',smZarovnej);
-  smZarovnej();
-  window.addEventListener('load',function(){ setTimeout(smUprav,150); });
+  window.addEventListener('load',function(){ setTimeout(smUprav,100); });
+  update();
 })();
 </script>
 <button class="menu-tl" type="button" aria-label="Otevřít menu" aria-expanded="false" aria-controls="mobil-menu"><span></span></button>
