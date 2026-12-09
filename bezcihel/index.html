@@ -250,14 +250,14 @@ bez cihel</h1>
 </div>
 <script>
 (function(){
-  var N=73, canvas=document.getElementById('seq'), ctx=canvas.getContext('2d');
+  var N=73, canvas=document.getElementById('seq'), ctx=canvas.getContext('2d'); ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
   var scene=document.getElementById('scene'), img=document.getElementById('interior'), sec=document.getElementById('dalsi');
   var fades=[].slice.call(document.querySelectorAll('[data-fade]'));
   var frames=[], loaded=[], cur=-1, want=0, intro=false, raf=0, ticking=false;
   function clamp(x){return Math.min(1,Math.max(0,x));}
   function src(i){var n=String(i+1); while(n.length<3) n='0'+n; var tm=document.documentElement.getAttribute('data-motiv')==='tmavy'; return 'media/snimky'+(tm?'-tmava':'')+(MOBIL?'-m':'')+'/f'+n+'.webp';}
   var MOBIL=window.innerWidth<=700 && window.innerHeight>window.innerWidth;
-  function size(){var d=Math.min(window.devicePixelRatio||1,2); canvas.width=Math.round(canvas.clientWidth*d); canvas.height=Math.round(canvas.clientHeight*d); cur=-1; draw(want);}
+  function size(){var d=Math.min(window.devicePixelRatio||1,2); canvas.width=Math.round(canvas.clientWidth*d); canvas.height=Math.round(canvas.clientHeight*d); ctx.imageSmoothingQuality='high'; cur=-1; draw(want);}
   function draw(i){
     i=Math.max(0,Math.min(N-1,Math.round(i))); want=i;
     var k=i; while(k>=0 && !loaded[k]) k--; if(k<0) return; if(k===cur) return;
@@ -266,8 +266,10 @@ bez cihel</h1>
   }
   var poster=document.querySelector('#scene img'), gen=0;
   var nactenyMotiv=null;
-  function nacti(){ var tm=document.documentElement.getAttribute('data-motiv')==='tmavy'; if(nactenyMotiv===tm) return; nactenyMotiv=tm; var g=++gen; var nf=[], nl=[];
+  function nacti(){ var tm=document.documentElement.getAttribute('data-motiv')==='tmavy'; if(nactenyMotiv===tm) return; nactenyMotiv=tm; N=tm?121:73; want=Math.min(want,N-1); var g=++gen; var nf=[], nl=[];
     if(poster) poster.src=tm?'media/dum-poster-tmave.jpg':'media/dum-poster.jpg';
+    var isrc=document.querySelector('#dalsi picture source'); if(isrc) isrc.srcset=tm?'media/interier-tmavy-vyska.webp':'media/interier-vyska.webp';
+    if(img) img.src=tm?'media/interier-tmavy.webp':'media/interier.webp';
     for(var i=0;i<N;i++){(function(i){var im=new Image(); im.decoding='async'; im.onload=function(){ if(g!==gen) return; nl[i]=true; if(i===0||i<=want){ frames=nf; loaded=nl; cur=-1; draw(want);} }; im.src=src(i); nf[i]=im;})(i);}
   }
   nacti();
@@ -385,7 +387,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(e)
 /* plynulý přechod: dlaždice firmy se rozroste přes obrazovku do rozmazaného interiéru katalogu */
 (function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var pre=new Image(); pre.src=innerWidth<=700?'media/nahledy/interier-vyska.webp':'media/nahledy/interier.webp';
+  var pre=new Image(); pre.src=((document.documentElement.getAttribute('data-motiv')==='tmavy')?(innerWidth<=700?'media/nahledy/interier-tmavy-vyska.webp':'media/nahledy/interier-tmavy.webp'):(innerWidth<=700?'media/nahledy/interier-vyska.webp':'media/nahledy/interier.webp'));
   document.querySelectorAll('a.katalog-karta[href^="katalog-"]').forEach(function(k){
     k.addEventListener('click',function(e){
       if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0) return;
@@ -395,7 +397,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(e)
       var o=document.createElement('div'); o.className='prechod';
       o.style.cssText='position:fixed;z-index:60;overflow:hidden;pointer-events:none;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;border-radius:20px;background:rgba(31,42,34,.5);border:1px solid rgba(255,255,255,.28)';
       var f=document.createElement('div');
-      f.style.cssText='position:fixed;inset:-60px;background:#2F4A3A url('+(innerWidth<=700?'media/nahledy/interier-vyska.webp':'media/nahledy/interier.webp')+') center/cover no-repeat;filter:blur(22px) brightness(.62);opacity:0';
+      f.style.cssText='position:fixed;inset:-60px;background:#2F4A3A url('+((document.documentElement.getAttribute('data-motiv')==='tmavy')?(innerWidth<=700?'media/nahledy/interier-tmavy-vyska.webp':'media/nahledy/interier-tmavy.webp'):(innerWidth<=700?'media/nahledy/interier-vyska.webp':'media/nahledy/interier.webp'))+') center/cover no-repeat;filter:blur(22px) brightness(.62);opacity:0';
       var t=document.createElement('div'); t.textContent=jmeno;
       t.style.cssText="position:fixed;left:"+(r.left+28)+"px;top:"+(r.top+28)+"px;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:26px;line-height:1.1;color:#fff;white-space:nowrap;transform-origin:0 0";
       o.appendChild(f); o.appendChild(t); document.body.appendChild(o);

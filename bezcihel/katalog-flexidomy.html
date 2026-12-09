@@ -78,7 +78,8 @@ main{animation:kat-in .55s ease-out both}
 .motiv-tl:focus-visible{outline:2px solid #E9C9A0;outline-offset:3px}
 .motiv-tl .ik-slunce{display:none}
 [data-motiv=tmavy] .motiv-tl .ik-slunce{display:block}[data-motiv=tmavy] .motiv-tl .ik-mesic{display:none}
-[data-motiv=tmavy] .pozadi{filter:blur(22px) brightness(.38) saturate(.9)}
+[data-motiv=tmavy] .pozadi{background-image:url(media/nahledy/interier-tmavy.webp);filter:blur(22px) brightness(.62) saturate(1.05)}
+@media (max-width:700px){[data-motiv=tmavy] .pozadi{background-image:url(media/nahledy/interier-tmavy-vyska.webp)}}
 [data-motiv=tmavy] body{background:#141A16!important}
 [data-motiv=tmavy] .dum{background:#1F2A22;color:#F4EFE6}
 [data-motiv=tmavy] .dum p{color:rgba(244,239,230,.75)}
@@ -160,6 +161,10 @@ document.querySelectorAll('.motiv-tl').forEach(function(b){b.addEventListener('c
 nastav(r.getAttribute('data-motiv')||'svetly');
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(e){var u;try{u=localStorage.getItem('bezcihel-motiv');}catch(x){}if(!u)nastav(e.matches?'tmavy':'svetly');});
 })();
+</script>
+<script>
+(function(){function f(){var tm=document.documentElement.getAttribute('data-motiv')==='tmavy';document.querySelectorAll('.dum-foto img').forEach(function(i){var s=i.getAttribute('src');var n=s.replace('-tmavy.webp','.webp');if(tm)n=n.replace('.webp','-tmavy.webp');if(n!==s)i.setAttribute('src',n);});}
+document.addEventListener('motiv',f);f();})();
 </script>
 <svg id="hodiny" viewBox="-5 -1 34 34" overflow="visible" aria-hidden="true">
 <defs>
