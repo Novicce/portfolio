@@ -51,7 +51,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 
 <!-- HERO: celoplošné video -->
 <section style="position: relative; min-height: 900px; display: flex; flex-direction: column">
-<img src="media/hero-poster.jpg?v=20261209g" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<img src="media/hero-poster.jpg?v=20261209h" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
 <canvas id="hero-c" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
 <div style="position: absolute; inset: 0; background: rgba(20,20,20,.35)"></div>
 <header style="position: relative; padding: 28px 5%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
@@ -158,7 +158,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 <img src="media/sedacka.webp" alt="Čištění kožené sedačky" loading="lazy" style="aspect-ratio: 1 / 1; background: #45433F; width: 100%; height: 100%; object-fit: cover; display: block">
 <img src="media/lesteni.webp" alt="Strojní leštění" loading="lazy" style="aspect-ratio: 1 / 1; background: #3A3936; width: 100%; height: 100%; object-fit: cover; display: block">
 <img src="media/pred.webp" alt="Lak před detailingem" loading="lazy" style="aspect-ratio: 1 / 1; background: #3A3936; width: 100%; height: 100%; object-fit: cover; display: block">
-<img src="media/hero-poster.jpg?v=20261209g" alt="Auto v garáži s graffiti" loading="lazy" style="aspect-ratio: 1 / 1; background: #45433F; width: 100%; height: 100%; object-fit: cover; display: block">
+<img src="media/hero-poster.jpg?v=20261209h" alt="Auto v garáži s graffiti" loading="lazy" style="aspect-ratio: 1 / 1; background: #45433F; width: 100%; height: 100%; object-fit: cover; display: block">
 </div>
 </section>
 
@@ -204,18 +204,18 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
  function pad(n){return ('00'+n).slice(-3);}
  function size(){var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);shown=-1;}
  function draw(k){var im=img[k];if(!im||!im.complete||!im.naturalWidth){shown=k;return;}var W=cv.width,H=cv.height,s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h);shown=k;}
- var V='?v=20261209g',started=false;function hotovo(){loaded++;if(loaded===N&&!started){started=true;start();}}
+ var V='?v=20261209h',started=false;function hotovo(){loaded++;if(loaded===N&&!started){started=true;start();}}
  for(var n=0;n<N;n++){var im=new Image();im.onload=hotovo;im.onerror=hotovo;im.src=dir+pad(n)+'.webp'+V;img.push(im);}
  setTimeout(function(){if(!started){started=true;start();}},6000);
- size();addEventListener('resize',function(){size();draw(Math.round(cur));});
+ size();addEventListener('resize',size);
+ // smyčka tam a zpět ve zpomaleném tempu (0,4×), mezi snímky se plynule prolíná
+ var RYCHLOST=24*0.4;
+ function kresli2(f){var a=Math.floor(f),b=Math.min(N-1,a+1),t=f-a;cx.globalAlpha=1;draw(a);if(t>0.02&&img[b]&&img[b].naturalWidth){cx.globalAlpha=t;draw(b);cx.globalAlpha=1;}}
  function start(){
-  if(reduce){intro=false;cur=tgt=0;draw(0);return;}
-  var t0=performance.now();
-  (function hraj(t){var k=Math.min(N-1,Math.floor((t-t0)/1000*24));draw(k);if(k<N-1){requestAnimationFrame(hraj);}else{intro=false;cur=0;posun();draw(Math.round(cur));smycka();}})(t0);
+  if(reduce){draw(0);return;}
+  var t0=performance.now(),per=(N-1)*2;
+  (function hraj(t){var x=((t-t0)/1000*RYCHLOST)%per;var f=x<=N-1?x:per-x;kresli2(f);requestAnimationFrame(hraj);})(t0);
  }
- function smycka(){cur+= (tgt-cur)*0.12;var k=Math.round(cur);if(k!==shown)draw(k);requestAnimationFrame(smycka);}
- function posun(){if(intro)return;var h=cv.parentNode.offsetHeight||innerHeight;tgt=Math.max(0,Math.min(1,scrollY/(h*0.9)))*(N-1);}
- addEventListener('scroll',posun,{passive:true});
  // PĚNA: snímky řízené scrollem přes průjezd sekcí
  var pc=document.getElementById('pena-c'),px=pc.getContext('2d'),pi=[],pk=-1,pcur=0,ptgt=0;
  for(var m=0;m<N;m++){var q=new Image();q.onload=function(){if(pk<0)pkresl(0);};q.src='media/pena-snimky/'+pad(m)+'.webp'+V;pi.push(q);}
