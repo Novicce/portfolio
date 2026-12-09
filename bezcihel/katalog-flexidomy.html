@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Katalog FlexiDomy – BEZCIHEL neoficiální koncept · MN design</title>
+<meta name="description" content="Neoficiální koncept webu pro BEZCIHEL s.r.o. Ukázka z portfolia MN design, nejde o oficiální stránky firmy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&amp;family=Manrope:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4EFE6;font-family:Manrope,system-ui,sans-serif;color:#1F2A22}
+a{color:#1F2A22}
+.hlava{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:24px 5%;background:#1F2A22;color:#F4EFE6}
+.hlava a{color:inherit;text-decoration:none;font-size:14px;font-weight:500}
+.hlava a:hover{color:#E9C9A0}
+.hlava .znacka{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:20px}
+.znacka small{font-family:Manrope,sans-serif;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#E9C9A0;margin-left:8px}
+.uvod{padding:80px 6% 40px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.nadpisek{font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:#8A5526}
+.uvod h1{margin:0;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(34px,4.4vw,56px);line-height:1.1}
+.uvod p{margin:0;font-size:18px;line-height:1.7;color:#4A5249;max-width:640px}
+.mrizka{padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px;max-width:1300px;margin:0 auto}
+.dum{background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(31,42,34,.06)}
+.dum-foto{position:relative;aspect-ratio:4/3;overflow:hidden;background:#2F4A3A}
+.dum-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.stitek{position:absolute;left:14px;top:14px;background:rgba(31,42,34,.75);color:#F4EFE6;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.dum-text{padding:24px 26px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.dum-typ{margin:0;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#7E9A85}
+.dum h3{margin:0;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:28px}
+.dum p{margin:0;font-size:15px;line-height:1.6;color:#4A5249}
+.dum ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.dum li{font-size:13px;font-weight:600;background:#F4EFE6;border-radius:999px;padding:6px 12px}
+.tl{margin-top:auto;align-self:flex-start;text-decoration:none;background:#1F2A22;color:#F4EFE6!important;padding:13px 24px;font-size:14px;font-weight:500;border-radius:999px}
+.dum .tl{margin-top:14px}
+.tl:hover{background:#2F4A3A}
+footer{padding:28px 6%;border-top:1px solid #DDD3C2;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:#4A5249}
+@media (hover: hover) and (pointer: fine){.s-hodinami,.s-hodinami *{cursor:none!important}}
+#hodiny{position:fixed;left:0;top:0;width:42px;height:42px;margin:-21px 0 0 -21px;overflow:visible;pointer-events:none;z-index:50;opacity:0;transition:opacity .15s;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
+#hodiny.vidim{opacity:1}
+.pozadi{position:fixed;inset:-60px;z-index:-1;background:#2F4A3A url(media/interier.jpg) center/cover no-repeat;filter:blur(22px) brightness(.62) saturate(1.05)}
+@media (max-width:700px){.pozadi{background-image:url(media/interier-vyska.jpg)}}
+.uvod h1{color:#FFFFFF}.uvod p{color:rgba(255,255,255,.88)!important}.nadpisek{color:#E9C9A0!important}
+.hlava{background:rgba(31,42,34,.55)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+footer{color:rgba(255,255,255,.8)!important;border-top-color:rgba(255,255,255,.2)!important}footer a{color:inherit}
+body{background:#2F4A3A!important}
+html{scroll-behavior:smooth}
+.firmy-nav{position:sticky;top:0;z-index:4;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:14px 6%;background:rgba(31,42,34,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.firmy-nav a{color:#F4EFE6;text-decoration:none;font-size:14px;font-weight:600;padding:9px 18px;border-radius:999px;border:1px solid rgba(244,239,230,.4)}
+.firmy-nav a:hover,.firmy-nav a.aktivni{background:#F4EFE6;color:#1F2A22}
+.firma{max-width:1300px;margin:0 auto;padding:30px 6% 30px;scroll-margin-top:60px}
+.firma-hlava{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:26px;color:#fff}
+.firma-hlava h2{margin:0;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(28px,3.4vw,42px)}
+.firma-hlava p{margin:6px 0 0;color:rgba(255,255,255,.85);font-size:16px}
+.web{color:#E9C9A0!important;text-decoration:none;font-weight:600;font-size:14px;border:1px solid rgba(233,201,160,.6);border-radius:999px;padding:10px 18px}
+.web:hover{background:rgba(233,201,160,.15)}
+main{padding-bottom:80px}
+.uvod{padding-bottom:30px!important}
+</style>
+</head>
+<body>
+<div class="pozadi" aria-hidden="true"></div>
+<header class="hlava">
+<a class="znacka" href="index.html">BEZCIHEL<small>koncept</small></a>
+<nav style="display:flex;flex-wrap:wrap;gap:28px">
+<a href="index.html#katalog">← Zpět na web</a>
+<a href="index.html#kontakt">Kontakt</a>
+</nav>
+</header>
+<main>
+<nav class="firmy-nav" aria-label="Katalogy výrobců"><a class="s-hodinami" href="katalog-qhouse.html">QHOUSE</a><a class="s-hodinami" href="katalog-rd-rymarov.html">RD Rýmařov</a><a class="s-hodinami aktivni" href="katalog-flexidomy.html" aria-current="page">FlexiDomy</a><a class="s-hodinami" href="katalog-hp-domy.html">HP DOMY</a></nav>
+<section class="uvod">
+<span class="nadpisek">Katalog domů</span>
+<h1>FlexiDomy</h1>
+<p>Rodinná firma z Olomouce. Bungalovy i patrové dřevostavby. Domy z jejich nabídky vám rádi zprostředkujeme. Vyberte si výchozí model, upravíme ho podle vašeho pozemku, rodiny i rozpočtu a stavbu zařídíme za vás.</p>
+<a class="s-hodinami web" href="https://www.drevostavby-flexidomy.cz/" target="_blank" rel="noopener">Web výrobce drevostavby-flexidomy.cz ↗</a>
+</section>
+<section class="firma" aria-label="Domy FlexiDomy">
+<div class="mrizka">
+<article class="dum">
+<div class="dum-foto"><img src="media/dum-poster.jpg" alt="" loading="lazy"><span class="stitek">Vzorová položka</span></div>
+<div class="dum-text">
+<p class="dum-typ">Bungalov</p>
+<h3>Vzorový dům 1</h3>
+<p>Místo pro dům z katalogu FlexiDomy. Skutečné modely doplníme.</p>
+<ul><li>4+kk</li><li>~100 m²</li><li>Dřevostavba na klíč</li></ul>
+<a class="s-hodinami tl" href="index.html#kontakt">Mám zájem</a>
+</div>
+</article>
+<article class="dum">
+<div class="dum-foto"><img src="media/interier.jpg" alt="" loading="lazy"><span class="stitek">Vzorová položka</span></div>
+<div class="dum-text">
+<p class="dum-typ">Patrový dům</p>
+<h3>Vzorový dům 2</h3>
+<p>Místo pro dům z katalogu FlexiDomy. Skutečné modely doplníme.</p>
+<ul><li>5+kk</li><li>~130 m²</li><li>Dřevostavba na klíč</li></ul>
+<a class="s-hodinami tl" href="index.html#kontakt">Mám zájem</a>
+</div>
+</article>
+<article class="dum">
+<div class="dum-foto"><img src="media/dum-poster.jpg" alt="" loading="lazy"><span class="stitek">Vzorová položka</span></div>
+<div class="dum-text">
+<p class="dum-typ">Menší dům</p>
+<h3>Vzorový dům 3</h3>
+<p>Místo pro dům z katalogu FlexiDomy. Skutečné modely doplníme.</p>
+<ul><li>3+kk</li><li>~80 m²</li><li>Dřevostavba na klíč</li></ul>
+<a class="s-hodinami tl" href="index.html#kontakt">Mám zájem</a>
+</div>
+</article>
+</div>
+</section>
+</main>
+<footer>
+<span>BEZCIHEL s.r.o.</span>
+<span>Neoficiální koncept, nejde o oficiální web firmy. Domy jsou vzorové položky. · návrh <a href="https://mn-design.cz/" style="color: inherit">MN design</a> 2026</span>
+</footer>
+<svg id="hodiny" viewBox="-5 -1 34 34" overflow="visible" aria-hidden="true">
+<defs>
+<clipPath id="hod-sklo"><path d="M6 4C6 10 11 13 11 16C11 19 6 22 6 28H18C18 22 13 19 13 16C13 13 18 10 18 4Z"/></clipPath>
+</defs>
+<g>
+<g clip-path="url(#hod-sklo)" fill="#E9C9A0">
+<rect x="0" y="4" width="24" height="8"><animate attributeName="y" values="4;15.6;15.6" keyTimes="0;0.58;1" dur="2.4s" repeatCount="indefinite"/><animate attributeName="height" values="8;0.4;0.4" keyTimes="0;0.58;1" dur="2.4s" repeatCount="indefinite"/></rect>
+<rect x="0" y="28" width="24" height="0"><animate attributeName="y" values="28;20;20" keyTimes="0;0.58;1" dur="2.4s" repeatCount="indefinite"/><animate attributeName="height" values="0;8;8" keyTimes="0;0.58;1" dur="2.4s" repeatCount="indefinite"/></rect>
+<rect x="11.55" y="15.5" width="0.9" height="12.5"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.56;0.59;1" dur="2.4s" repeatCount="indefinite"/></rect>
+</g>
+<path d="M6 4C6 10 11 13 11 16C11 19 6 22 6 28H18C18 22 13 19 13 16C13 13 18 10 18 4Z" fill="none" stroke="#1F2A22" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M4 3H20M4 29H20" stroke="#1F2A22" stroke-width="3.8" stroke-linecap="round"/>
+<path d="M6 4C6 10 11 13 11 16C11 19 6 22 6 28H18C18 22 13 19 13 16C13 13 18 10 18 4Z" fill="none" stroke="#F4EFE6" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M4 3H20M4 29H20" stroke="#F4EFE6" stroke-width="2" stroke-linecap="round"/>
+<animateTransform attributeName="transform" type="rotate" values="0 12 16;0 12 16;180 12 16;180 12 16" keyTimes="0;0.66;0.92;1" calcMode="spline" keySplines="0 0 1 1;0.6 0 0.4 1;0 0 1 1" dur="2.4s" repeatCount="indefinite"/>
+</g>
+</svg>
+<script>
+(function(){
+  var h=document.getElementById('hodiny');
+  if(!matchMedia('(hover: hover) and (pointer: fine)').matches){h.remove();return;}
+  var klid=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  h.pauseAnimations(); if(klid) h.setCurrentTime(0.5);
+  document.addEventListener('pointermove',function(e){h.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';},{passive:true});
+  document.querySelectorAll('.s-hodinami').forEach(function(k){
+    k.addEventListener('pointerenter',function(){h.classList.add('vidim'); if(!klid){h.setCurrentTime(0);h.unpauseAnimations();}});
+    k.addEventListener('pointerleave',function(){h.classList.remove('vidim'); if(!klid)h.pauseAnimations();});
+  });
+})();
+</script>
+</body>
+</html>
