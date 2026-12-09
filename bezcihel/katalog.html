@@ -38,9 +38,16 @@ footer{padding:28px 6%;border-top:1px solid #DDD3C2;display:flex;flex-wrap:wrap;
 @media (hover: hover) and (pointer: fine){.s-hodinami,.s-hodinami *{cursor:none!important}}
 #hodiny{position:fixed;left:0;top:0;width:42px;height:42px;margin:-21px 0 0 -21px;overflow:visible;pointer-events:none;z-index:50;opacity:0;transition:opacity .15s;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
 #hodiny.vidim{opacity:1}
+.pozadi{position:fixed;inset:-60px;z-index:-1;background:#2F4A3A url(media/interier.jpg) center/cover no-repeat;filter:blur(22px) brightness(.62) saturate(1.05)}
+@media (max-width:700px){.pozadi{background-image:url(media/interier-vyska.jpg)}}
+.uvod h1{color:#FFFFFF}.uvod p{color:rgba(255,255,255,.88)!important}.nadpisek{color:#E9C9A0!important}
+.hlava{background:rgba(31,42,34,.55)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+footer{color:rgba(255,255,255,.8)!important;border-top-color:rgba(255,255,255,.2)!important}footer a{color:inherit}
+body{background:#2F4A3A!important}
 </style>
 </head>
 <body>
+<div class="pozadi" aria-hidden="true"></div>
 <header class="hlava">
 <a class="znacka" href="index.html">BEZCIHEL<small>koncept</small></a>
 <nav style="display:flex;flex-wrap:wrap;gap:28px">
