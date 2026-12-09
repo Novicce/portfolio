@@ -44,7 +44,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
  .predel-knob{width:52px!important;height:52px!important}
 }
 .nav a{position:relative;transition:color .15s}
-.nav a::after{content:"";position:absolute;left:-24px;right:-8px;top:-34px;bottom:-12px}
+.nav a::after{content:"";position:absolute;left:-15px;right:-15px;top:-18px;bottom:-18px}
 .nav a:hover{color:var(--a)!important;opacity:1}
 #lista > a:first-child{position:relative}#lista > a:first-child::after{content:"";position:absolute;inset:-14px -14px -24px -14px}
 #lista{transition:background .25s,padding .25s,backdrop-filter .25s}
@@ -55,7 +55,7 @@ section[id]{scroll-margin-top:80px}
 .s-houbou input,.s-houbou textarea,.s-houbou select{cursor:text!important}
 .s-houbou select{cursor:pointer!important}
 #houba{position:fixed;left:0;top:0;z-index:100;pointer-events:none;opacity:0;transition:opacity .15s;will-change:transform}
-#houba .hb-in{position:relative;width:64px;height:44px;transform:rotate(52deg);transform-origin:0 0;margin:2px 0 0 4px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4))}
+#houba .hb-in{position:relative;width:64px;height:44px;transform:rotate(52deg);transform-origin:50% 50%;margin:-22px 0 0 -32px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4))}
 #houba svg{position:absolute;left:0;top:0;display:block;transition:opacity .09s}
 #houba .hb-b{opacity:0}
 #houba.zmackni .hb-a{opacity:0}#houba.zmackni .hb-b{opacity:1}
@@ -256,7 +256,7 @@ section[id]{scroll-margin-top:80px}
   var hx=-200,hy=-200;
   addEventListener('mousemove',function(e){hx=e.clientX;hy=e.clientY;hb.style.transform='translate('+hx+'px,'+hy+'px)';hb.classList.add('vidim');var z=e.target.closest&&e.target.closest('input:not(#posuvnik),textarea,select,.porovnani');hb.classList.toggle('skryt',!!z);});
   document.addEventListener('mouseleave',function(){hb.classList.remove('vidim');});
-  addEventListener('mousedown',function(){hb.classList.add('zmackni');if(reduce)return;var ccx=hx+4+32*Math.cos(0.907)-22*Math.sin(0.907),ccy=hy+2+32*Math.sin(0.907)+22*Math.cos(0.907);for(var i=0;i<6;i++){var d=document.createElement('span');d.className='bublina';var sz=5+Math.random()*9;d.style.cssText='left:'+(ccx+(Math.random()-.5)*26-sz/2)+'px;top:'+(ccy+(Math.random()-.5)*14-sz/2)+'px;width:'+sz+'px;height:'+sz+'px;--dx:'+((Math.random()-.5)*50)+'px;--dy:'+(-30-Math.random()*60)+'px;animation-duration:'+(900+Math.random()*700)+'ms;animation-delay:'+(Math.random()*120)+'ms';document.body.appendChild(d);d.addEventListener('animationend',function(){this.remove();});}});
+  addEventListener('mousedown',function(){hb.classList.add('zmackni');if(reduce)return;var ccx=hx,ccy=hy;for(var i=0;i<6;i++){var d=document.createElement('span');d.className='bublina';var sz=5+Math.random()*9;d.style.cssText='left:'+(ccx+(Math.random()-.5)*26-sz/2)+'px;top:'+(ccy+(Math.random()-.5)*14-sz/2)+'px;width:'+sz+'px;height:'+sz+'px;--dx:'+((Math.random()-.5)*50)+'px;--dy:'+(-30-Math.random()*60)+'px;animation-duration:'+(900+Math.random()*700)+'ms;animation-delay:'+(Math.random()*120)+'ms';document.body.appendChild(d);d.addEventListener('animationend',function(){this.remove();});}});
   addEventListener('mouseup',function(){hb.classList.remove('zmackni');});
  }
  var f=document.getElementById('rezervace-form');
