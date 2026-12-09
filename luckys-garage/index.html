@@ -209,14 +209,13 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
  setTimeout(function(){if(!started){started=true;start();}},6000);
  size();addEventListener('resize',function(){size();draw(Math.round(cur));});
  function start(){
-  if(reduce){intro=false;cur=tgt=N-1;draw(N-1);return;}
+  if(reduce){intro=false;cur=tgt=0;draw(0);return;}
   var t0=performance.now();
-  (function hraj(t){var k=Math.min(N-1,Math.floor((t-t0)/1000*24));draw(k);if(k<N-1){requestAnimationFrame(hraj);}else{intro=false;cur=tgt=N-1;smycka();}})(t0);
+  (function hraj(t){var k=Math.min(N-1,Math.floor((t-t0)/1000*24));draw(k);if(k<N-1){requestAnimationFrame(hraj);}else{intro=false;cur=0;posun();draw(Math.round(cur));smycka();}})(t0);
  }
  function smycka(){cur+= (tgt-cur)*0.12;var k=Math.round(cur);if(k!==shown)draw(k);requestAnimationFrame(smycka);}
- function natoc(x){if(intro)return;tgt=Math.max(0,Math.min(1,x/innerWidth))*(N-1);}
- addEventListener('mousemove',function(e){natoc(e.clientX);});
- var hero=cv.parentNode;hero.addEventListener('touchmove',function(e){natoc(e.touches[0].clientX);},{passive:true});
+ function posun(){if(intro)return;var h=cv.parentNode.offsetHeight||innerHeight;tgt=Math.max(0,Math.min(1,scrollY/(h*0.9)))*(N-1);}
+ addEventListener('scroll',posun,{passive:true});
  // PĚNA: přehrát jednou, až se sekce objeví
  var pv=document.getElementById('pena-video');
  if(reduce){pv.currentTime=pv.duration||0;}else if('IntersectionObserver' in window){new IntersectionObserver(function(en,o){en.forEach(function(x){if(x.isIntersecting){pv.play();o.disconnect();}});},{threshold:.45}).observe(pv.parentNode);}else{pv.play();}
