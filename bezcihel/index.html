@@ -283,16 +283,22 @@ bez cihel</h1>
     });
   }
   size(); update();
-  /* klidová smyčka: běží, dokud stránka stojí nahoře; scroll ji plynule předá videu se zoomem */
-  var sm=document.getElementById('smycka'), smOk=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches), smVidet=false, smTimer;
-  if(sm&&smOk){ sm.src=MOBIL?'media/smycka/smycka-m.mp4':'media/smycka/smycka.mp4'; }
-  function smycka(ukaz){
-    if(!sm||!smOk||ukaz===smVidet) return; smVidet=ukaz; clearTimeout(smTimer);
-    if(ukaz){ var pr=sm.play(); if(pr&&pr.catch) pr.catch(function(){smVidet=false;}); sm.style.opacity='1'; }
-    else { sm.style.opacity='0'; smTimer=setTimeout(function(){ if(!smVidet) sm.pause(); },650); }
+  /* klidová smyčka: běží, dokud stránka stojí nahoře; při scrollu se postupně prolne do videa se zoomem */
+  var sm=document.getElementById('smycka'), smOk=!!sm&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches), smHraje=false;
+  var SM_POSUN=20/720; /* smyčka je proti 1. snímku posunutá o 20 px dolů (na 720 px výšky) */
+  if(smOk){ sm.src=MOBIL?'media/smycka/smycka-m.mp4':'media/smycka/smycka.mp4'; sm.style.transition='none'; }
+  function smZarovnej(){ if(!smOk) return; var vw=innerWidth, vh=innerHeight, ar=MOBIL?480/720:1280/720; var ch=Math.max(vh, vw/ar); sm.style.transform='translateY('+(-ch*SM_POSUN).toFixed(1)+'px)'; }
+  function smUprav(){
+    if(!smOk) return;
+    var y=window.scrollY||0, o=Math.max(0,1-y/(innerHeight*0.35)); o=o*o*(3-2*o);
+    sm.style.opacity=o.toFixed(3);
+    if(o>0&&!smHraje){ smHraje=true; var pr=sm.play(); if(pr&&pr.catch) pr.catch(function(){smHraje=false; sm.style.opacity='0'; smOk=false;}); }
+    else if(o===0&&smHraje){ smHraje=false; sm.pause(); }
   }
-  window.addEventListener('scroll',function(){ smycka((window.scrollY||0)<=2); },{passive:true});
-  window.addEventListener('load',function(){ setTimeout(function(){ smycka((window.scrollY||0)<=2); },200); });
+  window.addEventListener('scroll',smUprav,{passive:true});
+  window.addEventListener('resize',smZarovnej);
+  smZarovnej();
+  window.addEventListener('load',function(){ setTimeout(smUprav,150); });
 })();
 </script>
 <button class="menu-tl" type="button" aria-label="Otevřít menu" aria-expanded="false" aria-controls="mobil-menu"><span></span></button>
