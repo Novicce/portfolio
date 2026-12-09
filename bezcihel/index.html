@@ -14,7 +14,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:#F4EFE6}
 a{color:#1F2A22}a:hover{color:#000}
 .nav a:hover{color:#E9C9A0!important}
-.katalog-karta{transition:background .25s,border-color .25s,transform .25s}.katalog-karta:hover{color:#FFFFFF;background:rgba(31,42,34,.62)!important;border-color:rgba(233,201,160,.7)!important;transform:translateY(-3px)}
+.katalog-karta{transition:background .25s,border-color .25s,transform .25s}.katalog-karta:not([href="katalog.html"]):hover{color:#FFFFFF;background:rgba(31,42,34,.62)!important;}.katalog-karta:hover{border-color:rgba(233,201,160,.7)!important;transform:translateY(-3px)}
 @media (prefers-reduced-motion: reduce){.katalog-karta{transition:none}.katalog-karta:hover{transform:none}}
 @media (hover: hover) and (pointer: fine){.s-hodinami,.s-hodinami *{cursor:none!important}}
 #hodiny{position:fixed;left:0;top:0;width:42px;height:42px;margin:-21px 0 0 -21px;overflow:visible;pointer-events:none;z-index:50;opacity:0;transition:opacity .15s;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
@@ -126,7 +126,13 @@ bez cihel</h1>
 <span style="font-size: 12px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: #E9C9A0">Katalog domů</span>
 <h2 style="margin: 0; font-weight: 300; font-size: clamp(32px, 4.2vw, 56px); line-height: 1.1; letter-spacing: -0.02em; max-width: 860px; color: #FFFFFF">Vyberte si dům u ověřených výrobců</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.7; color: rgba(255, 255, 255, 0.88); max-width: 620px">Prohlédněte si katalogy výrobců, se kterými spolupracujeme. Až vás něco zaujme, probereme to spolu.</p>
-<div style="margin-top: 16px; width: 100%; max-width: 1200px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<div style="margin-top: 16px; width: 100%; max-width: 1240px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px">
+<a class="katalog-karta s-hodinami" href="katalog.html" style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px; text-align: left; text-decoration: none; color: #1F2A22; padding: 28px; border-radius: 20px; border: 1px solid rgba(233, 201, 160, 0.9); background: rgba(244, 239, 230, 0.92)">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #8A5526">Naše nabídka</span>
+<span style="font-family: 'Fraunces', serif; font-weight: 700; font-size: 26px; line-height: 1.1">Domy BEZCIHEL</span>
+<span style="font-size: 15px; line-height: 1.6; color: #4A5249">Katalog domů, které u nás pořídíte na klíč.</span>
+<span style="margin-top: auto; font-size: 14px; font-weight: 600; color: #8A5526">Otevřít katalog →</span>
+</a>
 <a class="katalog-karta s-hodinami" href="https://qhouse.cz/" target="_blank" rel="noopener" style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px; text-align: left; text-decoration: none; color: #FFFFFF; padding: 28px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(31, 42, 34, 0.42); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px)">
 <span style="font-family: 'Fraunces', serif; font-weight: 700; font-size: 26px; line-height: 1.1">QHOUSE</span>
 <span style="font-size: 15px; line-height: 1.6; color: rgba(255, 255, 255, 0.85)">Dřevostavby na klíč z Olomouce, stavějí i na Brněnsku.</span>
