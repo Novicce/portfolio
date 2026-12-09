@@ -51,7 +51,8 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 
 <!-- HERO: celoplošné video -->
 <section style="position: relative; min-height: 900px; display: flex; flex-direction: column">
-<video id="hero-video" src="media/hero.mp4" poster="media/hero-poster.jpg" autoplay muted loop playsinline aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+<img src="media/hero-poster.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<canvas id="hero-c" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
 <div style="position: absolute; inset: 0; background: rgba(20,20,20,.35)"></div>
 <header style="position: relative; padding: 28px 5%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
 <a href="#" style="text-decoration: none; display: flex; align-items: baseline; gap: 6px"><span class="tag" style="font-size: 44px; color: var(--a)">Lucky's</span><span class="disp" style="font-size: 26px">garage</span></a>
@@ -120,7 +121,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 
 <!-- VIDEO PŘEDĚL S GRAFFITI -->
 <section style="position: relative; height: 640px; display: flex; align-items: center; justify-content: center">
-<video src="media/pena.mp4" autoplay muted loop playsinline aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+<video id="pena-video" src="media/pena.mp4" muted playsinline preload="auto" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
 <div style="position: absolute; inset: 0; background: rgba(20,20,20,.3)"></div>
 <div style="position: relative; text-align: center">
 <span class="tag nolimits" style="display: block; font-size: 210px; color: var(--a); transform: rotate(-4deg); text-shadow: 0 8px 0 rgba(0,0,0,.4)">No limits</span>
@@ -196,9 +197,27 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
  var c=document.querySelector('.predel-cara'),k=document.querySelector('.predel-knob');
  function set(v){p.style.clipPath='inset(0 '+(100-v)+'% 0 0)';c.style.left=v+'%';k.style.left=v+'%';}
  r.addEventListener('input',function(){set(+r.value);});
- var hv=document.getElementById('hero-video');
- if(matchMedia('(max-width:700px)').matches){hv.src='media/hero-m.mp4';}
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('video').forEach(function(v){v.removeAttribute('autoplay');v.pause();});}
+ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // HERO: snímky na canvasu – jednou přehrát, pak ovládat pohybem myši
+ var cv=document.getElementById('hero-c'),cx=cv.getContext('2d'),N=73,mob=matchMedia('(max-width:700px)').matches;
+ var dir=mob?'media/snimky-m/':'media/snimky/',img=[],loaded=0,cur=0,tgt=0,shown=-1,intro=true;
+ function pad(n){return ('00'+n).slice(-3);}
+ function size(){var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);shown=-1;}
+ function draw(k){var im=img[k];if(!im||!im.complete||!im.naturalWidth)return;var W=cv.width,H=cv.height,s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h);shown=k;}
+ for(var n=0;n<N;n++){var im=new Image();im.onload=function(){loaded++;if(loaded===N)start();};im.src=dir+pad(n)+'.webp';img.push(im);}
+ size();addEventListener('resize',function(){size();draw(Math.round(cur));});
+ function start(){
+  if(reduce){intro=false;cur=tgt=N-1;draw(N-1);return;}
+  var t0=performance.now();
+  (function hraj(t){var k=Math.min(N-1,Math.floor((t-t0)/1000*24));draw(k);if(k<N-1){requestAnimationFrame(hraj);}else{intro=false;cur=tgt=N-1;smycka();}})(t0);
+ }
+ function smycka(){cur+= (tgt-cur)*0.12;var k=Math.round(cur);if(k!==shown)draw(k);requestAnimationFrame(smycka);}
+ function natoc(x){if(intro)return;tgt=Math.max(0,Math.min(1,x/innerWidth))*(N-1);}
+ addEventListener('mousemove',function(e){natoc(e.clientX);});
+ var hero=cv.parentNode;hero.addEventListener('touchmove',function(e){natoc(e.touches[0].clientX);},{passive:true});
+ // PĚNA: přehrát jednou, až se sekce objeví
+ var pv=document.getElementById('pena-video');
+ if(reduce){pv.currentTime=pv.duration||0;}else if('IntersectionObserver' in window){new IntersectionObserver(function(en,o){en.forEach(function(x){if(x.isIntersecting){pv.play();o.disconnect();}});},{threshold:.45}).observe(pv.parentNode);}else{pv.play();}
  var f=document.getElementById('rezervace-form');
  f.addEventListener('submit',function(e){
   e.preventDefault();
