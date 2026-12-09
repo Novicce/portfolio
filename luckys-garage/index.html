@@ -43,6 +43,10 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
  footer .disp{font-size:clamp(60px,20vw,150px)!important}
  .predel-knob{width:52px!important;height:52px!important}
 }
+.nav a{position:relative;transition:color .15s}
+.nav a::after{content:"";position:absolute;left:-24px;right:-8px;top:-34px;bottom:-12px}
+.nav a:hover{color:var(--a)!important;opacity:1}
+#lista > a:first-child{position:relative}#lista > a:first-child::after{content:"";position:absolute;inset:-14px -14px -24px -14px}
 #lista{transition:background .25s,padding .25s,backdrop-filter .25s}
 #lista.pevna{background:rgba(20,20,20,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding-top:8px!important;padding-bottom:8px!important}
 .s-houbou .porovnani,.s-houbou .porovnani *{cursor:ew-resize!important}
