@@ -6,6 +6,13 @@
 <meta name="robots" content="noindex, nofollow">
 <title>BEZCIHEL – neoficiální koncept webu · MN design</title>
 <meta name="description" content="Neoficiální koncept webu pro BEZCIHEL s.r.o. Ukázka z portfolia MN design, nejde o oficiální stránky firmy.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BEZCIHEL – koncept webu · MN design">
+<meta property="og:description" content="Neoficiální koncept webu pro BEZCIHEL s.r.o. – dřevostavby na klíč. Ukázka z portfolia MN design.">
+<meta property="og:image" content="https://mn-design.cz/bezcihel/media/og.jpg">
+<meta property="og:url" content="https://mn-design.cz/bezcihel/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&amp;family=Manrope:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
 <style>
@@ -19,6 +26,21 @@ a{color:#1F2A22}a:hover{color:#000}
 @media (hover: hover) and (pointer: fine){.s-hodinami,.s-hodinami *{cursor:none!important}}
 #hodiny{position:fixed;left:0;top:0;width:42px;height:42px;margin:-21px 0 0 -21px;overflow:visible;pointer-events:none;z-index:50;opacity:0;transition:opacity .15s;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
 #hodiny.vidim{opacity:1}
+.menu-tl{display:none}
+@media (max-width:700px){
+.menu-tl{display:flex;position:fixed;top:18px;right:18px;z-index:70;width:48px;height:48px;border:0;border-radius:50%;background:rgba(31,42,34,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:0;cursor:pointer}
+.menu-tl span,.menu-tl span::before,.menu-tl span::after{display:block;width:20px;height:2px;background:#F4EFE6;border-radius:2px;position:relative;transition:transform .25s,background .25s}
+.menu-tl span::before,.menu-tl span::after{content:"";position:absolute;left:0}
+.menu-tl span::before{top:-6px}.menu-tl span::after{top:6px}
+.menu-otevrene .menu-tl span{background:transparent}
+.menu-otevrene .menu-tl span::before{transform:translateY(6px) rotate(45deg)}
+.menu-otevrene .menu-tl span::after{transform:translateY(-6px) rotate(-45deg)}
+}
+#mobil-menu{position:fixed;inset:0;z-index:65;background:rgba(31,42,34,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.menu-otevrene #mobil-menu{opacity:1;visibility:visible}
+#mobil-menu a{color:#F4EFE6;text-decoration:none;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:30px}
+#mobil-menu a:hover{color:#E9C9A0}
+.chyba{border-color:#B5523B!important;background:#FBF1EE!important}
 </style>
 </head>
 <body>
@@ -34,7 +56,7 @@ a{color:#1F2A22}a:hover{color:#000}
 
 
 <header style="position: absolute; z-index: 5; top: 0; left: 0; right: 0; padding: 24px 5%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
-<div style="display: flex; align-items: baseline; gap: 10px; padding: 8px 14px; background: rgba(255, 255, 255, 0.55); border-radius: 8px"><span style="font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 20px; color: #1F2A22">BEZCIHEL</span><span style="font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #8A5526">koncept</span></div>
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 8px 14px; background: rgba(255, 255, 255, 0.55); border-radius: 8px; color: #1F2A22"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A5526" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="align-self:center;flex:none"><path d="M6 2h12M6 22h12M7 2c0 5 10 6 10 10S7 17 7 22M17 2c0 5-10 6-10 10s10 5 10 10"/></svg><span style="font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 20px; color: #1F2A22">BEZCIHEL</span><span style="font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #8A5526">koncept</span></div>
 <nav class="nav" aria-label="Hlavní menu" style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px; font-weight: 500; color: #F4EFE6; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55); ">
 <a href="#dalsi" style="text-decoration: none; color: inherit">Proč bez cihel</a>
 <a href="#postup" style="text-decoration: none; color: inherit">Jak to probíhá</a>
@@ -62,7 +84,7 @@ bez cihel</h1>
 
 <section id="dalsi" style="position: relative; z-index: 2; margin-top: -100vh">
 <div style="position: sticky; top: 0; height: 100vh; overflow: hidden; background: #2B2F2A">
-<picture><source media="(max-width: 700px)" srcset="media/interier-vyska.jpg"><img id="interior" src="media/interier.jpg" alt="Interiér dřevostavby: obývák s dřevěným stropem a prosklenou stěnou do borovicového lesa" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; transform: scale(1.18); filter: blur(14px)"></picture>
+<picture><source media="(max-width: 700px)" srcset="media/interier-vyska.webp"><img id="interior" src="media/interier.webp" alt="Interiér dřevostavby: obývák s dřevěným stropem a prosklenou stěnou do borovicového lesa" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; transform: scale(1.18); filter: blur(14px)"></picture>
 <div style="position: absolute; inset: 0; background: rgba(20, 24, 20, 0.5)"></div>
 </div>
 <div style="position: relative; margin-top: -100vh">
@@ -205,7 +227,8 @@ bez cihel</h1>
   var fades=[].slice.call(document.querySelectorAll('[data-fade]'));
   var frames=[], loaded=[], cur=-1, want=0, intro=false, raf=0, ticking=false;
   function clamp(x){return Math.min(1,Math.max(0,x));}
-  function src(i){var n=String(i+1); while(n.length<3) n='0'+n; return 'media/snimky/f'+n+'.webp';}
+  function src(i){var n=String(i+1); while(n.length<3) n='0'+n; return (MOBIL?'media/snimky-m/f':'media/snimky/f')+n+'.webp';}
+  var MOBIL=window.innerWidth<=700 && window.innerHeight>window.innerWidth;
   function size(){var d=Math.min(window.devicePixelRatio||1,2); canvas.width=Math.round(canvas.clientWidth*d); canvas.height=Math.round(canvas.clientHeight*d); cur=-1; draw(want);}
   function draw(i){
     i=Math.max(0,Math.min(N-1,Math.round(i))); want=i;
@@ -247,10 +270,36 @@ bez cihel</h1>
     raf=requestAnimationFrame(step);
   }
   var f=document.getElementById('poptavka');
-  if(f) f.addEventListener('submit',function(ev){ev.preventDefault(); document.getElementById('poptavka-zprava').textContent='Toto je neoficiální koncept webu, formulář nic neodesílá. Na skutečném webu by poptávka odešla firmě.';});
+  if(f){
+    var zpr=document.getElementById('poptavka-zprava');
+    f.querySelectorAll('[name=jmeno],[name=kontakt]').forEach(function(i){i.setAttribute('aria-required','true');i.addEventListener('input',function(){i.classList.remove('chyba');i.removeAttribute('aria-invalid');});});
+    f.addEventListener('submit',function(ev){ev.preventDefault();
+      var j=f.elements.jmeno, k=f.elements.kontakt, chyby=[];
+      if(!j.value.trim()) chyby.push(j);
+      var kv=k.value.trim(); if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(kv) && !/^\+?[\d\s]{9,}$/.test(kv)) chyby.push(k);
+      [j,k].forEach(function(i){var c=chyby.indexOf(i)>=0;i.classList.toggle('chyba',c);if(c)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid');});
+      if(chyby.length){zpr.style.color='#B5523B';zpr.textContent=chyby.indexOf(j)>=0&&chyby.length===1?'Vyplňte prosím jméno.':(chyby.length===2?'Vyplňte prosím jméno a telefon nebo e-mail.':'Zadejte prosím platný telefon nebo e-mail.');chyby[0].focus();return;}
+      zpr.style.color='#8A5526';zpr.textContent='Děkujeme! Toto je ale neoficiální koncept webu, formulář nic neodesílá. Na skutečném webu by poptávka odešla firmě.';
+    });
+  }
   size(); update();
   window.addEventListener('load',function(){ setTimeout(playIntro,300); });
 })();
+</script>
+<button class="menu-tl" type="button" aria-label="Otevřít menu" aria-expanded="false" aria-controls="mobil-menu"><span></span></button>
+<nav id="mobil-menu" aria-label="Menu">
+<a href="#dalsi">Proč bez cihel</a>
+<a href="#postup">Jak to probíhá</a>
+<a href="#katalog">Katalog domů</a>
+<a href="#onas">O nás</a>
+<a href="#kontakt">Kontakt</a>
+</nav>
+<script>
+(function(){var t=document.querySelector('.menu-tl'),m=document.getElementById('mobil-menu'),r=document.documentElement;
+function nastav(o){r.classList.toggle('menu-otevrene',o);t.setAttribute('aria-expanded',o);t.setAttribute('aria-label',o?'Zavřít menu':'Otevřít menu');}
+t.addEventListener('click',function(){nastav(!r.classList.contains('menu-otevrene'));});
+m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nastav(false);});});
+addEventListener('keydown',function(e){if(e.key==='Escape')nastav(false);});})();
 </script>
 <svg id="hodiny" viewBox="-5 -1 34 34" overflow="visible" aria-hidden="true">
 <defs>
@@ -286,7 +335,7 @@ bez cihel</h1>
 /* plynulý přechod: dlaždice firmy se rozroste přes obrazovku do rozmazaného interiéru katalogu */
 (function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var pre=new Image(); pre.src='media/interier.jpg';
+  var pre=new Image(); pre.src=innerWidth<=700?'media/nahledy/interier-vyska.webp':'media/nahledy/interier.webp';
   document.querySelectorAll('a.katalog-karta[href^="katalog-"]').forEach(function(k){
     k.addEventListener('click',function(e){
       if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0) return;
@@ -296,7 +345,7 @@ bez cihel</h1>
       var o=document.createElement('div'); o.className='prechod';
       o.style.cssText='position:fixed;z-index:60;overflow:hidden;pointer-events:none;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;border-radius:20px;background:rgba(31,42,34,.5);border:1px solid rgba(255,255,255,.28)';
       var f=document.createElement('div');
-      f.style.cssText='position:fixed;inset:-60px;background:#2F4A3A url('+(innerWidth<=700?'media/interier-vyska.jpg':'media/interier.jpg')+') center/cover no-repeat;filter:blur(22px) brightness(.62);opacity:0';
+      f.style.cssText='position:fixed;inset:-60px;background:#2F4A3A url('+(innerWidth<=700?'media/nahledy/interier-vyska.webp':'media/nahledy/interier.webp')+') center/cover no-repeat;filter:blur(22px) brightness(.62);opacity:0';
       var t=document.createElement('div'); t.textContent=jmeno;
       t.style.cssText="position:fixed;left:"+(r.left+28)+"px;top:"+(r.top+28)+"px;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:26px;line-height:1.1;color:#fff;white-space:nowrap;transform-origin:0 0";
       o.appendChild(f); o.appendChild(t); document.body.appendChild(o);
