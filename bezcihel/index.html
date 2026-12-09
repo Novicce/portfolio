@@ -283,29 +283,6 @@ bez cihel</h1>
 })();
 </script>
 <script>
-/* rychlejší, plynulý scroll kolečkem/touchpadem (jen myš, ne dotyk) */
-(function(){
-  if(!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var NASOBEK=1.8, cil=scrollY, bezi=false, root=document.documentElement;
-  function max(){return root.scrollHeight-innerHeight;}
-  function krok(){
-    var y=scrollY, d=cil-y;
-    if(Math.abs(d)<0.6){scrollTo(0,cil);bezi=false;root.style.scrollBehavior='';return;}
-    scrollTo(0,y+d*0.16);
-    requestAnimationFrame(krok);
-  }
-  addEventListener('wheel',function(e){
-    if(e.ctrlKey||e.defaultPrevented||Math.abs(e.deltaX)>Math.abs(e.deltaY)) return;
-    var dy=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1);
-    e.preventDefault();
-    if(!bezi) cil=scrollY;
-    cil=Math.max(0,Math.min(max(),cil+dy*NASOBEK));
-    if(!bezi){bezi=true;root.style.scrollBehavior='auto';requestAnimationFrame(krok);}
-  },{passive:false});
-})();
-</script>
-<script>
 /* plynulý přechod: dlaždice firmy se rozroste přes obrazovku do rozmazaného interiéru katalogu */
 (function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
