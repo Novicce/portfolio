@@ -263,7 +263,7 @@ section[id]{scroll-margin-top:80px}
  setTimeout(function(){if(!started){started=true;start();}},6000);
  size();addEventListener('resize',size);
  // smyčka tam a zpět ve zpomaleném tempu (0,4×), mezi snímky se plynule prolíná
- var RYCHLOST=24*0.4;
+ var RYCHLOST=24;
  function kresli2(f){var a=Math.floor(f),b=Math.min(N-1,a+1),t=f-a;cx.globalAlpha=1;draw(a);if(t>0.02&&img[b]&&img[b].naturalWidth){cx.globalAlpha=t;draw(b);cx.globalAlpha=1;}}
  function start(){
   if(reduce){draw(0);return;}
