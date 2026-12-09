@@ -51,7 +51,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 
 <!-- HERO: celoplošné video -->
 <section style="position: relative; min-height: 900px; display: flex; flex-direction: column">
-<img src="media/hero-poster.jpg?v=20261209e" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<img src="media/hero-poster.jpg?v=20261209g" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
 <canvas id="hero-c" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
 <div style="position: absolute; inset: 0; background: rgba(20,20,20,.35)"></div>
 <header style="position: relative; padding: 28px 5%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
@@ -121,7 +121,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 
 <!-- VIDEO PŘEDĚL S GRAFFITI -->
 <section style="position: relative; height: 640px; display: flex; align-items: center; justify-content: center">
-<video id="pena-video" src="media/pena.mp4?v=20261209e" muted playsinline preload="auto" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+<canvas id="pena-c" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #0A0A0A"></canvas>
 <div style="position: absolute; inset: 0; background: rgba(20,20,20,.3)"></div>
 <div style="position: relative; text-align: center">
 <span class="tag nolimits" style="display: block; font-size: 210px; color: var(--a); transform: rotate(-4deg); text-shadow: 0 8px 0 rgba(0,0,0,.4)">No limits</span>
@@ -158,7 +158,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 <img src="media/sedacka.webp" alt="Čištění kožené sedačky" loading="lazy" style="aspect-ratio: 1 / 1; background: #45433F; width: 100%; height: 100%; object-fit: cover; display: block">
 <img src="media/lesteni.webp" alt="Strojní leštění" loading="lazy" style="aspect-ratio: 1 / 1; background: #3A3936; width: 100%; height: 100%; object-fit: cover; display: block">
 <img src="media/pred.webp" alt="Lak před detailingem" loading="lazy" style="aspect-ratio: 1 / 1; background: #3A3936; width: 100%; height: 100%; object-fit: cover; display: block">
-<img src="media/hero-poster.jpg?v=20261209e" alt="Auto v garáži s graffiti" loading="lazy" style="aspect-ratio: 1 / 1; background: #45433F; width: 100%; height: 100%; object-fit: cover; display: block">
+<img src="media/hero-poster.jpg?v=20261209g" alt="Auto v garáži s graffiti" loading="lazy" style="aspect-ratio: 1 / 1; background: #45433F; width: 100%; height: 100%; object-fit: cover; display: block">
 </div>
 </section>
 
@@ -204,7 +204,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
  function pad(n){return ('00'+n).slice(-3);}
  function size(){var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);shown=-1;}
  function draw(k){var im=img[k];if(!im||!im.complete||!im.naturalWidth){shown=k;return;}var W=cv.width,H=cv.height,s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h);shown=k;}
- var V='?v=20261209e',started=false;function hotovo(){loaded++;if(loaded===N&&!started){started=true;start();}}
+ var V='?v=20261209g',started=false;function hotovo(){loaded++;if(loaded===N&&!started){started=true;start();}}
  for(var n=0;n<N;n++){var im=new Image();im.onload=hotovo;im.onerror=hotovo;im.src=dir+pad(n)+'.webp'+V;img.push(im);}
  setTimeout(function(){if(!started){started=true;start();}},6000);
  size();addEventListener('resize',function(){size();draw(Math.round(cur));});
@@ -216,9 +216,14 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
  function smycka(){cur+= (tgt-cur)*0.12;var k=Math.round(cur);if(k!==shown)draw(k);requestAnimationFrame(smycka);}
  function posun(){if(intro)return;var h=cv.parentNode.offsetHeight||innerHeight;tgt=Math.max(0,Math.min(1,scrollY/(h*0.9)))*(N-1);}
  addEventListener('scroll',posun,{passive:true});
- // PĚNA: přehrát jednou, až se sekce objeví
- var pv=document.getElementById('pena-video');
- if(reduce){pv.currentTime=pv.duration||0;}else if('IntersectionObserver' in window){new IntersectionObserver(function(en,o){en.forEach(function(x){if(x.isIntersecting){pv.play();o.disconnect();}});},{threshold:.45}).observe(pv.parentNode);}else{pv.play();}
+ // PĚNA: snímky řízené scrollem přes průjezd sekcí
+ var pc=document.getElementById('pena-c'),px=pc.getContext('2d'),pi=[],pk=-1,pcur=0,ptgt=0;
+ for(var m=0;m<N;m++){var q=new Image();q.onload=function(){if(pk<0)pkresl(0);};q.src='media/pena-snimky/'+pad(m)+'.webp'+V;pi.push(q);}
+ function psize(){var r=pc.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);pc.width=Math.round(r.width*d);pc.height=Math.round(r.height*d);pk=-1;pkresl(Math.round(pcur));}
+ function pkresl(k){var im=pi[k];if(!im||!im.complete||!im.naturalWidth)return;var W=pc.width,H=pc.height,sc=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*sc,h=im.naturalHeight*sc;px.drawImage(im,(W-w)/2,(H-h)/2,w,h);pk=k;}
+ function pposun(){var r=pc.parentNode.getBoundingClientRect(),p=(innerHeight-r.top)/(innerHeight+r.height*0.4);ptgt=Math.max(0,Math.min(1,p))*(N-1);}
+ (function ploop(){pcur+=(ptgt-pcur)*0.15;var k=Math.round(pcur);if(k!==pk)pkresl(k);requestAnimationFrame(ploop);})();
+ psize();addEventListener('resize',psize);addEventListener('scroll',pposun,{passive:true});pposun();
  var f=document.getElementById('rezervace-form');
  f.addEventListener('submit',function(e){
   e.preventDefault();
