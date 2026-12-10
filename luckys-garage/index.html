@@ -28,6 +28,7 @@ a{color:#F4F1EC}a:hover{opacity:.85}
 input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--a);outline-offset:3px}
 #posuvnik:focus-visible + *{outline:none}
 .chyba{border-bottom-color:var(--a)!important}
+@media (max-width:700px){.uvod-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,0) 40%,rgba(10,10,11,.5) 62%,rgba(10,10,11,.8) 100%)}}
 @media (max-width:900px){
  .znacky{display:none!important}
  .nav{display:none!important}
@@ -88,7 +89,7 @@ section[id]{scroll-margin-top:80px}
 
 <!-- HERO: celoplošné video -->
 <section style="position: relative; min-height: 900px; display: flex; flex-direction: column">
-<img src="media/hero-poster.jpg?v=20261209k" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<picture class="uvod-foto"><source media="(max-width:700px)" srcset="media/uvod-mobil.webp?v=20261210a"><img src="media/hero-poster.jpg?v=20261209k" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%"></picture>
 <canvas id="hero-c" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
 <div style="position: absolute; inset: 0; background: rgba(20,20,20,.35)"></div>
 <header id="lista" style="position: absolute; top: 0; left: 0; right: 0; z-index: 90; padding: 28px 5%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
@@ -251,8 +252,10 @@ section[id]{scroll-margin-top:80px}
  function size(){var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);shown=-1;}
  function draw(k){var im=img[k];if(!im||!im.complete||!im.naturalWidth){shown=k;return;}var W=cv.width,H=cv.height,s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h);shown=k;}
  var V='?v=20261209k',started=false;function hotovo(){loaded++;if(loaded===N&&!started){started=true;start();}}
- for(var n=0;n<N;n++){var im=new Image();im.onload=hotovo;im.onerror=hotovo;im.src=dir+pad(n)+'.webp'+V;img.push(im);}
- setTimeout(function(){if(!started){started=true;start();}},6000);
+ // mobil: místo videa statická fotka na výšku (media/uvod-mobil.webp)
+ if(mob){cv.style.display='none';started=true;}
+ else{for(var n=0;n<N;n++){var im=new Image();im.onload=hotovo;im.onerror=hotovo;im.src=dir+pad(n)+'.webp'+V;img.push(im);}
+ setTimeout(function(){if(!started){started=true;start();}},6000);}
  size();addEventListener('resize',size);
  // smyčka tam a zpět ve zpomaleném tempu (0,4×), mezi snímky se plynule prolíná
  var RYCHLOST=24;
