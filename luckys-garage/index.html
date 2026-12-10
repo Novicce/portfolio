@@ -250,7 +250,11 @@ section[id]{scroll-margin-top:80px}
  var dir=mob?'media/snimky-m/':'media/snimky/',img=[],loaded=0,cur=0,tgt=0,shown=-1,intro=true;
  function pad(n){return ('00'+n).slice(-3);}
  function size(){var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);shown=-1;}
- function draw(k){var im=img[k];if(!im||!im.complete||!im.naturalWidth){shown=k;return;}var W=cv.width,H=cv.height,s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h);shown=k;}
+ function draw(k){var im=img[k];if(!im||!im.complete||!im.naturalWidth){shown=k;return;}var W=cv.width,H=cv.height,s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;
+  if(mob){s=Math.max(W/im.naturalWidth,H/im.naturalHeight*MZOOM);w=im.naturalWidth*s;h=im.naturalHeight*s;cx.fillStyle='#141414';cx.fillRect(0,0,W,H);cx.drawImage(im,0,0,w,h);var g=cx.createLinearGradient(0,h-H*.18,0,h);g.addColorStop(0,'rgba(20,20,20,0)');g.addColorStop(1,'#141414');cx.fillStyle=g;cx.fillRect(0,h-H*.18,W,H*.18+1);shown=k;return;}
+  cx.drawImage(im,(W-w)/2,(H-h)/2,w,h);shown=k;}
+ // mobil: oddálení (1 = přes celou výšku), video zarovnané vlevo nahoru
+ var MZOOM=0.8,MPAUZA=2500;
  var V='?v=20261210b',started=false;function hotovo(){loaded++;if(loaded===N&&!started){started=true;start();}}
  // mobil: vlastní video na výšku (media/snimky-m/, první snímek = media/uvod-mobil.webp)
  for(var n=0;n<N;n++){var im=new Image();im.onload=hotovo;im.onerror=hotovo;im.src=dir+pad(n)+'.webp'+V;img.push(im);}
@@ -261,6 +265,7 @@ section[id]{scroll-margin-top:80px}
  function kresli2(f){var a=Math.floor(f),b=Math.min(N-1,a+1),t=f-a;cx.globalAlpha=1;draw(a);if(t>0.02&&img[b]&&img[b].naturalWidth){cx.globalAlpha=t;draw(b);cx.globalAlpha=1;}}
  function start(){
   if(reduce){draw(0);return;}
+  if(mob){var m0=performance.now(),dur=N/24*1000;(function hm(t){var x=t-m0;if(x>=dur+MPAUZA){m0=t;x=0;}var k=Math.min(N-1,Math.floor(x/1000*24));if(k!==shown)draw(k);requestAnimationFrame(hm);})(m0);return;}
   var t0=performance.now(),per=(N-1)*2;
   (function hraj(t){var x=((t-t0)/1000*RYCHLOST)%per;var f=x<=N-1?x:per-x;kresli2(f);requestAnimationFrame(hraj);})(t0);
  }
