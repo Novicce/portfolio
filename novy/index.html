@@ -9,68 +9,105 @@
 <meta name="author" content="Martin N.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/novy.css?v=20261213d">
-<script>try{var t=localStorage.getItem("motiv");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="obrazky/dum-1.webp">
+<link rel="stylesheet" href="css/novy.css?v=20261213e">
 </head>
 <body>
 
-<header class="top">
-  <a class="logo" href="#uvod">Martin N.</a>
-  <nav class="menu">
-    <a href="#sluzby">Služby</a>
-    <a href="#portfolio">Práce</a>
-    <a href="#o-mne">O mně</a>
-    <a class="pill" href="#kontakt">Napsat mi</a>
-    <button class="theme" id="theme" type="button" aria-label="Přepnout světlý / tmavý režim"><span></span></button>
-  </nav>
-</header>
+<!-- Logo: dvě propletená očka v barvách webu -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="znak" viewBox="0 0 64 40">
+    <path d="M20 6a14 14 0 1 0 0 28c6 0 9-4 12-8" fill="none" stroke="#4b45f5" stroke-width="7" stroke-linecap="round"/>
+    <path d="M44 34a14 14 0 1 0 0-28c-6 0-9 4-12 8" fill="none" stroke="#2f6b45" stroke-width="7" stroke-linecap="round"/>
+    <path d="M32 14c-3 4-6 8-12 8" fill="none" stroke="#f4a6d7" stroke-width="7" stroke-linecap="round"/>
+  </symbol>
+</svg>
 
-<!-- Tečková navigace po sekcích (vpravo) -->
-<nav class="tecky" aria-label="Sekce stránky">
-  <a href="#uvod" aria-label="Úvod"></a>
-  <a href="#sluzby" aria-label="Služby"></a>
-  <a href="#portfolio" aria-label="Práce"></a>
-  <a href="#o-mne" aria-label="O mně"></a>
-  <a href="#kontakt" aria-label="Kontakt"></a>
-</nav>
+<header class="hlava">
+  <div class="horni">
+    <a href="https://www.instagram.com/">Instagram</a>
+    <a href="https://www.linkedin.com/">LinkedIn</a>
+    <a href="https://www.behance.net/">Behance</a>
+  </div>
+  <div class="lista">
+    <a class="logo" href="#uvod"><svg aria-hidden="true"><use href="#znak"/></svg><span>Martin N.<br>AI designér</span></a>
+    <nav class="menu" aria-label="Hlavní menu">
+      <a href="#sluzby">Služby</a>
+      <a href="#prace">Práce</a>
+      <a href="#postup">Postup</a>
+      <a href="#o-mne">O mně</a>
+    </nav>
+    <a class="pill" href="#kontakt">Napsat mi</a>
+  </div>
+</header>
 
 <main>
 <article class="obsah">
 
-  <section class="hero" id="uvod">
-    <div class="duch" aria-hidden="true">N°01</div>
-    <canvas class="scena" aria-hidden="true"></canvas>
-    <div class="hero-text">
-      <h1>Weby, e&#8209;shopy<br>&amp; vizuální<br>identita</h1>
-      <a class="sipka" href="#portfolio"><i aria-hidden="true"></i>Prohlédnout práce</a>
+  <!-- ÚVOD: celoplošné záběry s velkým tenkým nadpisem (inspirace Rousseau) -->
+  <section class="hero" id="uvod" aria-roledescription="prezentace">
+    <div class="slide on" data-duch="WEB N°1">
+      <img src="obrazky/dum-1.webp" srcset="obrazky/dum-1-m.webp 1200w, obrazky/dum-1.webp 2400w" sizes="100vw" alt="">
+      <h1 class="titulek"><span>Weby</span><span>&amp; e&#8209;shopy</span><span>na míru</span></h1>
     </div>
-    <p class="podpis">Martin N.<span>AI designér</span></p>
+    <div class="slide" data-duch="ADS N°2">
+      <img src="obrazky/dum-2.webp" srcset="obrazky/dum-2-m.webp 1200w, obrazky/dum-2.webp 2400w" sizes="100vw" alt="" loading="lazy">
+      <p class="titulek"><span>Reklama</span><span>&amp; karusely,</span><span>které prodávají</span></p>
+    </div>
+    <div class="slide" data-duch="ID N°3">
+      <img src="obrazky/dum-3.webp" srcset="obrazky/dum-3-m.webp 1200w, obrazky/dum-3.webp 2400w" sizes="100vw" alt="" loading="lazy">
+      <p class="titulek"><span>Vizuální</span><span>identita</span><span>značky</span></p>
+    </div>
+    <div class="duch" aria-hidden="true">WEB N°1</div>
+    <a class="sipka" href="#prace"><i aria-hidden="true"></i>Prohlédnout práce</a>
+    <div class="tecky" role="tablist" aria-label="Záběry">
+      <button role="tab" aria-selected="true" aria-label="Záběr 1"></button>
+      <button role="tab" aria-selected="false" aria-label="Záběr 2"></button>
+      <button role="tab" aria-selected="false" aria-label="Záběr 3"></button>
+    </div>
   </section>
 
-  <section class="band" id="sluzby">
-    <h2 class="nadpis">Služby</h2>
-    <ol class="seznam">
-      <li><span>01</span><b>Weby</b><p>Prezentační weby a landing pages, které se dobře čtou na mobilu a vedou k akci.</p></li>
-      <li><span>02</span><b>E-shopy</b><p>Design e-shopu, produktové fotky a popisy. Shoptet, WooCommerce, Shopify.</p></li>
-      <li><span>03</span><b>Reklamní bannery</b><p>Sady bannerů pro Meta, Google Ads i Sklik ve všech rozměrech.</p></li>
-      <li><span>04</span><b>Karusely</b><p>Instagramové a LinkedIn karusely, které lidé dočtou do konce.</p></li>
-      <li><span>05</span><b>Vizuální identita</b><p>Logo, barvy, písmo a pravidla použití.</p></li>
-    </ol>
+  <!-- SLUŽBY: dlaždice s geometrickými ilustracemi (inspirace Expo) -->
+  <section class="sekce" id="sluzby">
+    <div class="sekce-hlava">
+      <h2>Služby</h2>
+      <p>Navrhuji s pomocí umělé inteligence a každý detail dolaďuji ručně.</p>
+    </div>
+    <div class="dlazdice">
+      <a class="dl" href="#prace" data-kat="web">
+        <span class="il il-dvere" aria-hidden="true"><i></i></span>
+        <span class="t"><b>Weby</b><small>Prezentační weby a landing pages, které vedou k akci.</small></span>
+      </a>
+      <a class="dl" href="#prace" data-kat="eshop">
+        <span class="il il-oblouk" aria-hidden="true"><i></i></span>
+        <span class="t"><b>E-shopy</b><small>Design obchodu, produktové fotky a popisy.</small></span>
+      </a>
+      <a class="dl" href="#prace" data-kat="banner">
+        <span class="il il-hvezda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="t"><b>Reklamní bannery</b><small>Sady pro Meta, Google Ads i Sklik.</small></span>
+      </a>
+      <a class="dl" href="#prace" data-kat="karusel">
+        <span class="il il-kruhy" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="t"><b>Karusely</b><small>Instagram a LinkedIn, dočtené do konce.</small></span>
+      </a>
+      <a class="dl" href="#prace" data-kat="identita">
+        <span class="il il-schody" aria-hidden="true"><i></i></span>
+        <span class="t"><b>Vizuální identita</b><small>Logo, barvy, písmo a pravidla.</small></span>
+      </a>
+    </div>
   </section>
 
-  <section class="band prace" id="portfolio">
-    <h2 class="nadpis">Práce</h2>
+  <!-- PRÁCE: lišta filtrů, seznam a velký náhled (inspirace Expo) -->
+  <section class="sekce prace" id="prace">
+    <div class="sekce-hlava">
+      <h2>Práce</h2>
+      <p>Vyberte kategorii nebo hledejte. Najetím myší se projekt ukáže vpravo.</p>
+    </div>
     <form class="filtr" role="search" onsubmit="return false">
-      <label class="pole"><span class="vh">Kategorie</span>
-        <select id="f-kat"><option value="">Kategorie</option></select>
-      </label>
-      <label class="pole"><span class="vh">Rok</span>
-        <select id="f-rok"><option value="">Rok</option></select>
-      </label>
-      <label class="pole"><span class="vh">Nástroj</span>
-        <select id="f-nastroj"><option value="">Nástroj</option></select>
-      </label>
+      <label class="pole"><span class="vh">Kategorie</span><select id="f-kat"><option value="">Kategorie</option></select></label>
+      <label class="pole"><span class="vh">Rok</span><select id="f-rok"><option value="">Rok</option></select></label>
+      <label class="pole"><span class="vh">Nástroj</span><select id="f-nastroj"><option value="">Nástroj</option></select></label>
       <label class="pole hledat"><span class="vh">Hledat</span>
         <input id="f-text" type="search" placeholder="Hledat" autocomplete="off">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
@@ -80,7 +117,7 @@
     <div class="vysledky">
       <ul class="list" id="list"></ul>
       <aside class="panel" aria-hidden="true">
-        <div class="hvezda" id="hvezda"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="hvezda" id="hvezda"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <img id="panel-img" alt="">
         <span class="pocet" id="pocet"></span>
       </aside>
@@ -88,32 +125,42 @@
     <p class="empty" id="empty" hidden>Nic nenalezeno. Zkuste jiný filtr.</p>
   </section>
 
-  <section class="band" id="o-mne">
-    <h2 class="nadpis">O mně</h2>
-    <p class="velky-text">Navrhuji s pomocí umělé inteligence a každý detail dolaďuji ručně. AI pro mě není náhrada řemesla, ale rychlejší tužka.</p>
+  <!-- POSTUP -->
+  <section class="sekce" id="postup">
+    <div class="sekce-hlava"><h2>Postup</h2></div>
     <ol class="kroky">
-      <li><span>01</span>Zadání</li>
-      <li><span>02</span>Návrhy</li>
-      <li><span>03</span>Doladění</li>
-      <li><span>04</span>Předání</li>
+      <li><span>01</span><b>Zadání</b>Krátký hovor, co potřebujete a pro koho.</li>
+      <li><span>02</span><b>Návrhy</b>Do pár dnů 2 až 3 směry k výběru.</li>
+      <li><span>03</span><b>Doladění</b>Úpravy, dokud to nesedí.</li>
+      <li><span>04</span><b>Předání</b>Hotové soubory ve všech formátech.</li>
     </ol>
   </section>
 
-  <section class="band contact" id="kontakt">
-    <h2 class="nadpis">Kontakt</h2>
-    <a class="mail" href="mailto:ahoj@vase-domena.cz">ahoj@vase-domena.cz</a>
-    <div class="social">
-      <a href="https://www.instagram.com/">Instagram</a>
-      <a href="https://www.linkedin.com/">LinkedIn</a>
-      <a href="https://www.behance.net/">Behance</a>
+  <!-- O MNĚ -->
+  <section class="sekce omne" id="o-mne">
+    <div class="il il-dvere velka" aria-hidden="true"><i></i></div>
+    <div>
+      <h2>O mně</h2>
+      <p class="velky">Design mě baví celý život. Umělá inteligence mi dala nástroje, se kterými zvládnu to, co dřív vyžadovalo celé studio.</p>
+      <p>AI pro mě není náhrada řemesla, ale rychlejší štětec. Každý návrh ručně dolaďuji, aby seděl značce a dával smysl zákazníkovi.</p>
     </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section class="kontakt" id="kontakt">
+    <div class="k-text">
+      <h2 class="titulek"><span>Pojďme</span><span>na to</span></h2>
+      <p>Napište mi pár vět o tom, co potřebujete. Odpovím do 24 hodin.</p>
+      <a class="sipka" href="mailto:ahoj@vase-domena.cz"><i aria-hidden="true"></i>ahoj@vase-domena.cz</a>
+    </div>
+    <div class="k-hvezda" aria-hidden="true"><div class="hvezda"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   </section>
 </article>
 </main>
 
-<footer class="foot">
-  <span>© <span id="rok"></span> Martin N.</span>
-  <a href="#uvod">Nahoru</a>
+<footer class="pata">
+  <span>© <span id="rok"></span> Martin N. · AI designér</span>
+  <a href="#uvod">Nahoru ↑</a>
 </footer>
 
 <dialog id="detail">
@@ -121,8 +168,7 @@
   <div id="detail-body"></div>
 </dialog>
 
-<script src="../data/projekty.js?v=20261213d"></script>
-<script src="js/novy.js?v=20261213d"></script>
-<script type="module" src="js/scena.min.js?v=20261213d"></script>
+<script src="../data/projekty.js?v=20261213e"></script>
+<script src="js/novy.js?v=20261213e"></script>
 </body>
 </html>
