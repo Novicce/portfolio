@@ -4,6 +4,10 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const cesta = s => s && !/^(https?:|\/|\.\.\/)/.test(s) ? "../" + s : s; // stránka leží o složku níž
 const klid = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const video = document.querySelector(".hero .pozadi");
+// Lišta je nad videem průhledná, jinde bílá.
+const lista = document.querySelector(".hlava"), uvod = document.getElementById("uvod");
+const listaStav = () => lista.classList.toggle("plna", !uvod || scrollY > uvod.offsetHeight - lista.offsetHeight - 10);
+listaStav(); addEventListener("scroll", listaStav, { passive: true }); addEventListener("resize", listaStav);
 if (video && klid) { video.removeAttribute("autoplay"); video.pause(); }
 
 // 1) Úvod: záběry se střídají po 7 s, tečky vpravo přepínají ručně, při najetí myší se čeká
