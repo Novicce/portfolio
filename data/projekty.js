@@ -14,16 +14,6 @@
 */
 window.PROJEKTY = [
   {
-    nazev: "Reklamní příspěvek mn",
-    kategorie: "banner",
-    rok: 2026,
-    popis: "Sponzorovaný příspěvek pro sociální sítě ve formátu 1080 × 1080 z mé vlastní vizuální identity. Velký tenký nadpis verzálkami, fialová plocha a růžová hvězda jako akcent, dole monogram mn. Ukázaný přímo ve feedu na mobilu.",
-    nastroje: ["AI", "HTML a CSS"],
-    obrazek: "obrazky/mn-post-nahled.webp",
-    galerie: ["obrazky/mn-post-mobil.webp", "obrazky/mn-post.webp"],
-    barva: "#4a3f9e"
-  },
-  {
     nazev: "Vizuální identita mn · Martin N.",
     kategorie: "identita",
     rok: 2026,
@@ -67,13 +57,13 @@ window.PROJEKTY = [
     barva: "#5d6b3a"
   },
   {
-    nazev: "Barbershop Blacksmith",
-    kategorie: "identita",
+    nazev: "Reklamní příspěvek mn",
+    kategorie: "banner",
     rok: 2026,
-    popis: "Oboustranná vizitka pro barbershop. Rytina břitvy, klasické patkové písmo a měděné linky odkazují na tradiční řemeslo.",
-    nastroje: ["Canva", "AI"],
-    obrazek: "obrazky/blacksmith-nahled.webp",
-    galerie: ["obrazky/blacksmith-lic.webp", "obrazky/blacksmith-rub.webp"],
-    barva: "#3b3a35"
+    popis: "Sponzorovaný příspěvek pro sociální sítě ve formátu 1080 × 1080 z mé vlastní vizuální identity. Velký tenký nadpis verzálkami, fialová plocha a růžová hvězda jako akcent, dole monogram mn. Ukázaný přímo ve feedu na mobilu.",
+    nastroje: ["AI", "HTML a CSS"],
+    obrazek: "obrazky/mn-post-nahled.webp",
+    galerie: ["obrazky/mn-post-mobil.webp", "obrazky/mn-post.webp"],
+    barva: "#4a3f9e"
   }
 ];
