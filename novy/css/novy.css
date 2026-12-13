@@ -323,3 +323,10 @@ dialog.bublina::backdrop{background:rgba(5,13,31,.45);-webkit-backdrop-filter:bl
   .kroky li:hover{scale:1.08;z-index:2;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 1px rgba(255,255,255,.45),inset 0 0 30px rgba(255,255,255,.3),inset 8px 0 18px -14px #fff,0 26px 60px rgba(20,40,30,.24)}
   .kroky li:hover::before{opacity:1}
 }
+/* Dlaždice „Připravujeme“ (E-shopy) */
+.dl.pripravujeme{position:relative;cursor:not-allowed!important}
+.dl.pripravujeme .il{filter:grayscale(.75) brightness(1.05);opacity:.55}
+.dl.pripravujeme b{color:#6b6f6d}
+.dl.pripravujeme b::after{display:none}
+.dl.pripravujeme:hover .il-oblouk::before,.dl.pripravujeme:hover .il i{transform:none;rotate:none}
+.dl.pripravujeme .stitek{position:absolute;left:50%;top:34%;translate:-50% -50%;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.12)}
