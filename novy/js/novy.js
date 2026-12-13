@@ -1,7 +1,8 @@
 // Interakce: úvodní prezentace (záběry + tečky), filtr a seznam prací, detail projektu, vynořování.
 document.documentElement.classList.add("js");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const cesta = s => s && !/^(https?:|\/|\.\.\/)/.test(s) ? "../" + s : s; // stránka leží o složku níž
+const KOREN = document.documentElement.dataset.koren ?? "../"; // /novy/ leží o složku níž, kořen webu má data-koren=""
+const cesta = s => s && !/^(https?:|\/|\.\.\/)/.test(s) ? KOREN + s : s;
 const klid = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const video = document.querySelector(".hero .pozadi");
 // Lišta je nad videem průhledná, jinde bílá.
