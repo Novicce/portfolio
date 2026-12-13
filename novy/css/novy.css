@@ -252,7 +252,7 @@ dialog::backdrop{background:rgba(5,13,31,.7)}
 
 /* === Doplněk 13. 12.: tužka místo kurzoru, animované logo, rozmazané pozadí z videa === */
 @media (hover:hover) and (pointer:fine){
-  html,a,button,select,label,summary,[role=tab],.dl,#list li{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg stroke='%23111' stroke-width='1.2' stroke-linejoin='round'%3E%3Cpath d='M9 23 25 7l3 3-16 16z' fill='%23f2c94c'/%3E%3Cpath d='M25 7l2.2-2.2a1.5 1.5 0 0 1 2 0l1 1a1.5 1.5 0 0 1 0 2L28 10z' fill='%23f4a6d7'/%3E%3Cpath d='M9 23l3 3-9 3z' fill='%23f3e3c3'/%3E%3C/g%3E%3Cpath d='M3 29l1.6-4.8 3.2 3.2z' fill='%23111'/%3E%3C/svg%3E") 3 29,auto!important}
+  html,a,button,select,label,summary,[role=tab],.dl,#list li{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='matrix(1 0 0 -1 0 32)'%3E%3Cg stroke='%23111' stroke-width='1.2' stroke-linejoin='round'%3E%3Cpath d='M9 23 25 7l3 3-16 16z' fill='%23f2c94c'/%3E%3Cpath d='M25 7l2.2-2.2a1.5 1.5 0 0 1 2 0l1 1a1.5 1.5 0 0 1 0 2L28 10z' fill='%23f4a6d7'/%3E%3Cpath d='M9 23l3 3-9 3z' fill='%23f3e3c3'/%3E%3C/g%3E%3Cpath d='M3 29l1.6-4.8 3.2 3.2z' fill='%23111'/%3E%3C/g%3E%3C/svg%3E") 3 3,auto!important}
   input[type=search],input[type=text]{cursor:text}
 }
 .znak path{fill:none;stroke-width:7;stroke-linecap:round}
