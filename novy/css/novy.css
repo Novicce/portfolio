@@ -330,3 +330,4 @@ dialog.bublina::backdrop{background:rgba(5,13,31,.45);-webkit-backdrop-filter:bl
 .dl.pripravujeme b::after{display:none}
 .dl.pripravujeme:hover .il-oblouk::before,.dl.pripravujeme:hover .il i{transform:none;rotate:none}
 .dl.pripravujeme .stitek{position:absolute;left:50%;top:34%;translate:-50% -50%;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.gal-tl,#detail .sipka.tmava{color:var(--indigo);margin-top:14px}

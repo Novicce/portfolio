@@ -92,7 +92,7 @@ if (video && klid) { video.removeAttribute("autoplay"); video.pause(); }
     if (!r) return;
     const p = P[r.dataset.i];
     const gal = (p.galerie?.length ? p.galerie : [p.obrazek]).map(cesta);
-    const velke = p.kategorie === "karusel" && gal.length > 1
+    const velke = (p.kategorie === "karusel" || p.listovat) && gal.length > 1
       ? `<div class="swipe-wrap"><div class="gal swipe" tabindex="0">${gal.map((s, n) => `<img src="${esc(s)}" alt="${esc(p.nazev)} – slide ${n + 1}">`).join("")}</div>
          <button class="sw prev" aria-label="Předchozí">‹</button><button class="sw next" aria-label="Další">›</button></div>`
       : `<div class="gal">${gal.map((s, n) => `<img src="${esc(s)}" alt="${esc(p.nazev)} – obrázek ${n + 1}">`).join("")}</div>`;
@@ -100,6 +100,7 @@ if (video && klid) { video.removeAttribute("autoplay"); video.pause(); }
       <span class="meta">${esc(NAZVY[p.kategorie] || p.kategorie)} | ${esc(p.rok)}</span>
       <h2>${esc(p.nazev)}</h2><p>${esc(p.popis)}</p>
       ${p.nastroje?.length ? `<ul class="tools">${p.nastroje.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+      ${p.odkaz ? `<a class="sipka tmava" href="${esc(cesta(p.odkaz))}" target="_blank" rel="noopener"><i aria-hidden="true"></i>${esc(p.odkazText || "Otevřít")}</a>` : ""}
     </div>`;
     dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "");
   });

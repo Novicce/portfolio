@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manuál vizuální identity mn · Martin N.</title>
+<meta name="claude:search" content="Manuál vizuální identity značky mn · Martin N., AI designér. Stránky jako brand book: logo a jeho konstrukce, ochranná zóna, barevné varianty, chybné použití, barevná paleta s HEX, RGB a CMYK, typografie, grafické prvky a ukázky použití na vizitce, příspěvku a webu.">
+<meta name="description" content="Manuál vizuální identity značky mn · Martin N., AI designér.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 40' fill='none' stroke-width='6' stroke-linecap='round'%3E%3Cpath d='M5 35V20a7.5 7.5 0 0 1 15 0v15' stroke='%234b45f5'/%3E%3Cpath d='M20 20a7.5 7.5 0 0 1 15 0v15' stroke='%234a3f9e'/%3E%3Cpath d='M42 35V20a7.5 7.5 0 0 1 15 0v15' stroke='%232f6b45'/%3E%3Ccircle cx='38.5' cy='8' r='3.5' fill='%23f4a6d7' stroke='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--indigo:#4b45f5;--fialova:#4a3f9e;--zelena:#2f6b45;--ruzova:#f4a6d7;--mauve:#8d6577;--uhel:#2a2a2a;--navy:#050d1f;--papir:#eef0ee;--ink:#141616;--soft:#4c5250;--line:#d8dcd9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#cfd5d1;color:var(--ink);font:400 16px/1.6 "Work Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",sans-serif;font-weight:200;letter-spacing:-.04em;line-height:.95;margin:0}
+h2{font-size:clamp(40px,5.4vw,80px);text-transform:uppercase}
+h3{font-size:22px;font-weight:300;letter-spacing:-.02em;margin-bottom:8px}
+p{margin:0 0 12px;max-width:62ch}
+.nav{position:sticky;top:0;z-index:5;display:flex;gap:6px 22px;flex-wrap:wrap;padding:14px clamp(16px,4vw,48px);background:rgba(238,240,238,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:13px;font-weight:500;border-bottom:1px solid var(--line)}
+.nav a{color:var(--ink);text-decoration:none}.nav a:hover{color:var(--indigo)}
+.nav .znacka{margin-right:auto;display:flex;align-items:center;gap:8px}.nav .znacka svg{width:34px}
+.str{position:relative;max-width:1600px;margin:clamp(12px,2vw,28px) auto;background:var(--papir);padding:clamp(28px,5vw,72px);display:flex;flex-direction:column;gap:clamp(20px,3vw,40px);overflow:hidden}
+@media(min-width:1100px){.str{aspect-ratio:4/3}}
+.hlava{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.cislo{font:300 14px "Work Sans";color:var(--soft)}
+.paticka{margin-top:auto;display:flex;justify-content:space-between;font-size:12px;color:var(--soft);border-top:1px solid var(--line);padding-top:12px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(16px,2.4vw,32px)}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(16px,2vw,28px)}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.pole{background:#fff;display:grid;place-items:center;padding:clamp(24px,4vw,56px);position:relative}
+.pole small,.popisek{position:absolute;left:16px;bottom:12px;font-size:12px;color:var(--soft)}
+.tma{background:var(--navy);color:#fff}.tma small{color:rgba(255,255,255,.6)}
+svg.z{display:block;overflow:visible}
+/* titulní strana */
+.titul{background:var(--navy);color:#fff}
+.titul h1{font-size:clamp(56px,10vw,170px);line-height:1.08;text-transform:uppercase}
+.titul .velky{width:min(62%,620px);margin:auto 0}
+.titul .paticka{border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.6)}
+.titul .tvary{position:absolute;right:-4%;top:-6%;width:44%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(75,69,245,.55),transparent 65%);filter:blur(10px)}
+/* koncept */
+.legenda{display:grid;gap:14px}
+.legenda div{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center}
+.legenda i{width:44px;height:44px;border-radius:50%}
+/* barvy */
+.barvy{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;grid-auto-rows:minmax(150px,1fr);gap:12px;flex:1}
+.barvy div{padding:18px;display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;line-height:1.45}
+.barvy b{font:300 24px "Inter Tight";letter-spacing:-.02em;margin-bottom:6px}
+.barvy .velka{grid-row:span 2}
+@media(max-width:800px){.barvy{grid-template-columns:1fr 1fr}.barvy .velka{grid-row:auto;grid-column:span 2}}
+.pomer{display:flex;height:26px}.pomer i{display:block}
+/* typografie */
+.typo1{font:200 clamp(64px,9vw,150px)/.95 "Inter Tight";letter-spacing:-.05em}
+.typo2{font:500 clamp(28px,3vw,44px)/1.1 "Work Sans";letter-spacing:-.02em}
+.skala{display:grid;gap:10px}
+.skala div{display:grid;grid-template-columns:120px 1fr;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.skala span{font-size:12px;color:var(--soft)}
+/* prvky */
+.il{position:relative;aspect-ratio:1;overflow:hidden}
+.il-dvere{background:repeating-linear-gradient(90deg,var(--zelena) 0 22px,#285c3b 22px 25px)}
+.il-dvere::after{content:"";position:absolute;left:32%;right:32%;top:32%;bottom:0;background:var(--uhel);border-radius:6px 6px 0 0}
+.il-oblouk{background:var(--fialova)}
+.il-oblouk::before{content:"";position:absolute;left:-10%;right:-10%;top:18%;bottom:-40%;border-radius:50% 50% 0 0;background:repeating-linear-gradient(90deg,var(--mauve) 0 22px,#7a5566 22px 25px)}
+.il-oblouk::after{content:"";position:absolute;left:35%;right:35%;top:58%;bottom:0;border-radius:999px 999px 0 0;background:var(--uhel)}
+.il-hvezda{background:var(--uhel)}
+.il-hvezda i{position:absolute;left:50%;top:50%;width:76%;height:7%;translate:-50% -50%;background:var(--ruzova)}
+.il-kruhy{background:var(--ruzova)}
+.il-kruhy i{position:absolute;top:28%;width:46%;aspect-ratio:1;border-radius:50%;mix-blend-mode:multiply}
+.sklo{border-radius:28px;padding:26px;background:linear-gradient(145deg,rgba(255,255,255,.5),rgba(255,255,255,.12));border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 #fff,inset 0 0 24px rgba(255,255,255,.3),0 14px 34px rgba(20,40,30,.16);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6)}
+.rozmaz{background:radial-gradient(60% 70% at 50% 50%,#f3f5f2 0 40%,transparent 70%),linear-gradient(90deg,#7f9384,#c9d1c9 25%,#c9d1c9 75%,#6f8576);display:grid;place-items:center;padding:30px}
+/* aplikace */
+.vizitka{aspect-ratio:85/55;width:100%;padding:8%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.vizitka.lic{background:var(--navy);color:#fff}
+.vizitka.rub{background:#fff;font-size:clamp(10px,1vw,14px);line-height:1.5}
+.vizitka.rub b{font-size:1.25em}
+.post{aspect-ratio:1;background:var(--fialova);color:#fff;padding:9%;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.post h4{font:200 clamp(26px,2.8vw,46px)/1.12 "Inter Tight";letter-spacing:-.04em;text-transform:uppercase;margin:0;position:relative}
+.post .hv{position:absolute;right:-18%;bottom:-18%;width:70%;aspect-ratio:1}
+.post .hv i{position:absolute;left:0;top:50%;width:100%;height:7%;margin-top:-3.5%;background:var(--ruzova)}
+.webh{background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.18);overflow:hidden}
+.webh .bar{display:flex;align-items:center;gap:10px;padding:12px 16px;font-size:12px;font-weight:600;border-bottom:1px solid var(--line)}
+.webh .bar span{margin-left:auto;background:var(--indigo);color:#fff;border-radius:99px;padding:6px 14px;font-size:10px;letter-spacing:.08em}
+.webh .hero{background:linear-gradient(90deg,rgba(5,13,31,.85),rgba(5,13,31,.35)),linear-gradient(160deg,#b7c2bb,#5d7466);color:#fff;padding:30px 18px;font:200 clamp(24px,2.6vw,40px)/1.08 "Inter Tight";text-transform:uppercase;letter-spacing:-.04em;min-height:190px}
+.podpis{background:#fff;padding:20px;font-size:13px;line-height:1.5;box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.podpis div{display:flex;gap:14px;align-items:center;border-left:3px solid var(--ruzova);padding-left:14px}
+.spatne{background:#fff;aspect-ratio:4/3;display:grid;place-items:center;position:relative;padding:22px}
+.spatne::after{content:"";position:absolute;inset:0;background:linear-gradient(45deg,transparent calc(50% - 1.5px),#d33 calc(50% - 1.5px),#d33 calc(50% + 1.5px),transparent calc(50% + 1.5px));opacity:.85}
+.spatne small{position:absolute;left:12px;bottom:8px;font-size:12px;color:var(--soft)}
+@media print{.nav{display:none}.str{margin:0;break-after:page}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Kapitoly">
+  <span class="znacka"><svg class="z" data-logo viewBox="0 0 64 40"></svg>Manuál identity</span>
+  <a href="#koncept">Koncept</a><a href="#logo">Logo</a><a href="#varianty">Varianty</a><a href="#barvy">Barvy</a><a href="#pismo">Písmo</a><a href="#prvky">Prvky</a><a href="#pouziti">Použití</a>
+</nav>
+
+<!-- 1 Titul -->
+<section class="str titul" id="titul">
+  <div class="tvary" aria-hidden="true"></div>
+  <div class="hlava"><span>mn · Martin N.</span><span>Verze 1.0 · prosinec 2026</span></div>
+  <svg class="z velky" data-logo viewBox="0 0 64 40" role="img" aria-label="Znak mn"></svg>
+  <h1>Manuál<br>vizuální identity</h1>
+  <div class="paticka"><span>AI designér · weby, reklama, identita</span><span>mn-design.cz</span></div>
+</section>
+
+<!-- 2 Koncept -->
+<section class="str" id="koncept">
+  <div class="hlava"><h2>Koncept</h2><span class="cislo">01</span></div>
+  <div class="g2" style="flex:1;align-items:center">
+    <div class="pole" style="height:100%"><svg class="z" data-logo viewBox="0 0 64 40" style="width:80%"></svg><small>Znak mn</small></div>
+    <div>
+      <p style="font-size:clamp(18px,1.6vw,24px);line-height:1.45;color:var(--ink)">Znak tvoří malé písmeno <b>m</b> a <b>n</b> poskládané ze tří stejných obloučků. Jeden tah, jedna tloušťka a měkké konce: tak vypadá čára, když ji vede ruka, ne stroj.</p>
+      <p>Nad mezerou mezi písmeny je růžová tečka, hrot tužky a zároveň nápad. Teprve s ní se ze tří obloučků stane značka.</p>
+      <div class="legenda" style="margin-top:22px">
+        <div><i style="background:var(--indigo)"></i><span><b>Indigo</b>, člověk a jeho rozhodnutí. Vede.</span></div>
+        <div><i style="background:var(--fialova)"></i><span><b>Fialová</b>, umělá inteligence jako nástroj. Spojuje.</span></div>
+        <div><i style="background:var(--zelena)"></i><span><b>Zelená</b>, řemeslo a výsledek, který roste.</span></div>
+        <div><i style="background:var(--ruzova)"></i><span><b>Růžová</b>, nápad. Vždy jen jako malý akcent.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="paticka"><span>Manuál vizuální identity mn</span><span>2</span></div>
+</section>
+
+<!-- 3 Logo a konstrukce -->
+<section class="str" id="logo">
+  <div class="hlava"><h2>Logo</h2><span class="cislo">02</span></div>
+  <div class="g2" style="flex:1">
+    <div class="pole"><div style="display:flex;align-items:center;gap:16px"><svg class="z" data-logo viewBox="0 0 64 40" style="width:120px"></svg><span style="font-weight:600;font-size:28px;line-height:1.05">Martin N.<br>AI designér</span></div><small>Hlavní podoba, horizontální</small></div>
+    <div class="pole">
+      <svg viewBox="-8 -8 80 56" style="width:92%" aria-label="Konstrukce znaku">
+        <defs><pattern id="mriz" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M4 0H0V4" fill="none" stroke="#d6dbe6" stroke-width=".25"/></pattern></defs>
+        <rect x="-8" y="-8" width="80" height="56" fill="url(#mriz)"/>
+        <rect x="-6" y="-2" width="76" height="43" fill="none" stroke="#f4a6d7" stroke-width=".4" stroke-dasharray="1.5 1"/>
+        <g data-logo-g opacity=".9"></g>
+        <g fill="none" stroke="#141616" stroke-width=".3">
+          <circle cx="12.5" cy="20" r="7.5"/><circle cx="27.5" cy="20" r="7.5"/><circle cx="49.5" cy="20" r="7.5"/><circle cx="38.5" cy="8" r="3.5"/>
+          <path d="M0 35H64M0 20H64M0 5H64" stroke-dasharray="1 1"/>
+        </g>
+        <g font-family="Work Sans" font-size="2.6" fill="#141616"><text x="0" y="46">tah = 6 jednotek · oblouk r = 7,5 · tečka r = 3,5</text><text x="44" y="-3">ochranná zóna = 1 tah</text></g>
+      </svg>
+      <small>Konstrukce v mřížce 64 × 40 a ochranná zóna</small>
+    </div>
+  </div>
+  <div class="g4">
+    <div><h3>Ochranná zóna</h3><p>Kolem znaku nechte volné místo alespoň o šířce jednoho tahu, kolem celého loga o výšce znaku.</p></div>
+    <div><h3>Minimální velikost</h3><p>Znak 24 px na obrazovce, 8 mm v tisku. Pod touto velikostí použijte jednobarevnou verzi.</p></div>
+    <div><h3>Samotný znak</h3><p>Profilová fotka, favicona, razítko. Vždy se zachovaným poměrem stran 8 : 5.</p></div>
+    <div><h3>Soubory</h3><p>SVG pro web, PDF pro tisk, PNG 1024 px pro sociální sítě.</p></div>
+  </div>
+  <div class="paticka"><span>Manuál vizuální identity mn</span><span>3</span></div>
+</section>
+
+<!-- 4 Varianty a chyby -->
+<section class="str" id="varianty">
+  <div class="hlava"><h2>Varianty</h2><span class="cislo">03</span></div>
+  <div class="g4">
+    <div class="pole" style="aspect-ratio:1"><svg class="z" data-logo viewBox="0 0 64 40" style="width:62%"></svg><small>Barevná na světlé</small></div>
+    <div class="pole tma" style="aspect-ratio:1"><svg class="z" data-logo="svetle" viewBox="0 0 64 40" style="width:62%"></svg><small>Barevná na tmavé</small></div>
+    <div class="pole" style="aspect-ratio:1;background:var(--ruzova)"><svg class="z" data-logo="mono" viewBox="0 0 64 40" style="width:62%;color:var(--navy)"></svg><small style="color:var(--navy)">Jednobarevná tmavá</small></div>
+    <div class="pole" style="aspect-ratio:1;background:var(--indigo)"><svg class="z" data-logo="mono" viewBox="0 0 64 40" style="width:62%;color:#fff"></svg><small style="color:rgba(255,255,255,.75)">Jednobarevná bílá</small></div>
+  </div>
+  <h3 style="margin-top:8px">Takhle ne</h3>
+  <div class="g4">
+    <div class="spatne"><svg class="z" data-logo viewBox="0 0 64 40" style="width:62%;transform:scaleX(1.5)"></svg><small>Nedeformovat</small></div>
+    <div class="spatne"><svg class="z" data-logo="jine" viewBox="0 0 64 40" style="width:62%"></svg><small>Neměnit barvy</small></div>
+    <div class="spatne"><svg class="z" data-logo viewBox="0 0 64 40" style="width:62%;filter:drop-shadow(4px 6px 3px rgba(0,0,0,.5))"></svg><small>Bez stínů a efektů</small></div>
+    <div class="spatne"><svg class="z" data-logo viewBox="0 0 64 40" style="width:62%;rotate:-18deg"></svg><small>Neotáčet</small></div>
+  </div>
+  <div class="paticka"><span>Manuál vizuální identity mn</span><span>4</span></div>
+</section>
+
+<!-- 5 Barvy -->
+<section class="str" id="barvy">
+  <div class="hlava"><h2>Barvy</h2><span class="cislo">04</span></div>
+  <div class="barvy" id="paleta"></div>
+  <div>
+    <p style="font-size:13px;margin-bottom:6px">Poměr ploch: hodně světla a skla, indigo vede, ostatní barvy doplňují, růžová jen jako tečka.</p>
+    <div class="pomer"><i style="flex:46;background:#eef0ee;outline:1px solid var(--line)"></i><i style="flex:20;background:var(--indigo)"></i><i style="flex:12;background:var(--navy)"></i><i style="flex:8;background:var(--zelena)"></i><i style="flex:6;background:var(--fialova)"></i><i style="flex:4;background:var(--mauve)"></i><i style="flex:4;background:var(--ruzova)"></i></div>
+  </div>
+  <div class="paticka"><span>Manuál vizuální identity mn</span><span>5</span></div>
+</section>
+
+<!-- 6 Písmo -->
+<section class="str" id="pismo">
+  <div class="hlava"><h2>Písmo</h2><span class="cislo">05</span></div>
+  <div class="g2" style="flex:1">
+    <div class="pole" style="place-items:start;align-content:space-between">
+      <div class="typo1">Aa Žž<br>WEBY</div>
+      <div><h3>Inter Tight ExtraLight 200</h3><p>Nadpisy a velká slova. Vždy verzálkami, těsné prostrkání −4 %, řádkování 0,9.</p></div>
+    </div>
+    <div class="pole" style="place-items:start;align-content:space-between">
+      <div class="typo2">Navrhuji s pomocí umělé inteligence a každý detail doladím ručně.</div>
+      <div><h3>Work Sans 400 / 500 / 600</h3><p>Texty, menu, tlačítka a popisky. Navigace a štítky verzálkami s prostrkáním +6 %.</p></div>
+    </div>
+  </div>
+  <div class="skala">
+    <div><span>H1 · 150 / 200</span><b style="font:200 40px/1 'Inter Tight';text-transform:uppercase;letter-spacing:-.04em">Pojďme na to</b></div>
+    <div><span>H2 · 96 / 200</span><b style="font:200 28px/1 'Inter Tight';text-transform:uppercase;letter-spacing:-.04em">Služby a práce</b></div>
+    <div><span>Text · 16 / 400</span><span style="font-size:16px;color:var(--ink)">Odpovím do 24 hodin na váš e-mail.</span></div>
+    <div><span>Štítek · 12 / 600</span><span style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--indigo)">Napsat mi</span></div>
+  </div>
+  <div class="paticka"><span>Manuál vizuální identity mn</span><span>6</span></div>
+</section>
+
+<!-- 7 Grafické prvky -->
+<section class="str" id="prvky">
+  <div class="hlava"><h2>Grafické prvky</h2><span class="cislo">06</span></div>
+  <div class="g4">
+    <div><div class="il il-dvere"></div><p style="margin-top:8px;font-size:13px">Dveře: weby</p></div>
+    <div><div class="il il-oblouk"></div><p style="margin-top:8px;font-size:13px">Oblouk: e-shopy</p></div>
+    <div><div class="il il-hvezda" id="hv-il"></div><p style="margin-top:8px;font-size:13px">Hvězda: reklama</p></div>
+    <div><div class="il il-kruhy"><i style="left:8%;background:var(--indigo)"></i><i style="left:27%;background:var(--zelena)"></i><i style="left:46%;background:var(--uhel)"></i></div><p style="margin-top:8px;font-size:13px">Kruhy: karusely</p></div>
+  </div>
+  <div class="g2" style="flex:1">
+    <div class="rozmaz"><div class="sklo" style="width:min(100%,360px)"><b style="font:200 54px/1 'Inter Tight';color:var(--indigo)">02</b><h3 style="margin-top:14px">Liquid glass</h3><p style="font-size:14px;margin:0">Karty z matného skla se světlým odleskem. Při najetí myší se zvětší.</p></div></div>
+    <div class="pole" style="place-items:start;align-content:center;gap:10px">
+      <h3>Pravidla ilustrací</h3>
+      <p>Jen ploché geometrické tvary: obdélník, oblouk, kruh, paprsek. Žádné přechody ani obrysy. Opakované svislé proužky dodávají textury.</p>
+      <p>Pozadí webu tvoří rozmazaný záběr skici na řezací podložce. Kurzor je malá tužka a kreslí hrotem.</p>
+    </div>
+  </div>
+  <div class="paticka"><span>Manuál vizuální identity mn</span><span>7</span></div>
+</section>
+
+<!-- 8 Použití -->
+<section class="str" id="pouziti">
+  <div class="hlava"><h2>Použití</h2><span class="cislo">07</span></div>
+  <div class="g3" style="flex:1;align-items:start">
+    <div style="display:grid;gap:18px"><div class="vizitka lic"><svg class="z" data-logo="svetle" viewBox="0 0 64 40" style="width:28%"></svg><span style="font:200 clamp(18px,2vw,30px)/1 'Inter Tight';text-transform:uppercase;letter-spacing:-.03em">Martin N.<br>AI designér</span></div><div class="vizitka rub"><div style="display:flex;justify-content:space-between;align-items:start"><div><b>Martin N.</b><br>AI designér</div><svg class="z" data-logo viewBox="0 0 64 40" style="width:16%"></svg></div><div>poptavky@mn-design.cz<br>mn-design.cz</div></div><small style="color:var(--soft)">Vizitka 85 × 55 mm, líc a rub</small></div>
+    <div style="display:grid;gap:18px"><div class="post"><span style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8">Nová práce</span><h4>Reklama,<br>která<br>prodává</h4><div class="hv" aria-hidden="true"><i></i><i style="rotate:30deg"></i><i style="rotate:60deg"></i><i style="rotate:90deg"></i><i style="rotate:120deg"></i><i style="rotate:150deg"></i></div><svg class="z" data-logo="mono" viewBox="0 0 64 40" style="width:18%;color:#fff;position:relative"></svg></div><small style="color:var(--soft)">Příspěvek na sociální sítě 1080 × 1080</small></div>
+    <div style="display:grid;gap:18px"><div class="webh"><div class="bar"><svg class="z" data-logo viewBox="0 0 64 40" style="width:30px"></svg>Martin N.<span>NAPSAT MI</span></div><div class="hero">Weby<br>&amp; e-shopy<br>na míru</div></div><div class="podpis"><div><svg class="z" data-logo viewBox="0 0 64 40" style="width:54px;flex:none"></svg><span><b>Martin N.</b> · AI designér<br>poptavky@mn-design.cz · mn-design.cz</span></div></div><small style="color:var(--soft)">Hlavička webu a podpis e-mailu</small></div>
+  </div>
+  <div class="paticka"><span>Manuál vizuální identity mn</span><span>8</span></div>
+</section>
+
+<script>
+{
+  const B = { indigo: "#4b45f5", fialova: "#4a3f9e", zelena: "#2f6b45", ruzova: "#f4a6d7" };
+  const SV = { indigo: "#6d68ff", fialova: "#9c95ff", zelena: "#5cc086", ruzova: "#f4a6d7" };
+  const JINE = { indigo: "#e63946", fialova: "#f4a261", zelena: "#2a9d8f", ruzova: "#e9c46a" };
+  const tahy = c => `<g fill="none" stroke-width="6" stroke-linecap="round"><path d="M5 35V20a7.5 7.5 0 0 1 15 0v15" stroke="${c.indigo}"/><path d="M20 20a7.5 7.5 0 0 1 15 0v15" stroke="${c.fialova}"/><path d="M42 35V20a7.5 7.5 0 0 1 15 0v15" stroke="${c.zelena}"/></g><circle cx="38.5" cy="8" r="3.5" fill="${c.ruzova}"/>`;
+  const mono = { indigo: "currentColor", fialova: "currentColor", zelena: "currentColor", ruzova: "currentColor" };
+  const sady = { "": B, svetle: SV, mono, jine: JINE };
+  document.querySelectorAll("[data-logo]").forEach(s => { s.innerHTML = tahy(sady[s.dataset.logo] || B); });
+  document.querySelectorAll("[data-logo-g]").forEach(g => { g.innerHTML = tahy(B); });
+  document.getElementById("hv-il").innerHTML = [0, 30, 60, 90, 120, 150].map(r => `<i style="rotate:${r}deg"></i>`).join("");
+
+  const P = [
+    ["Indigo", "#4b45f5", "75 69 245", "69 72 0 4", "Hlavní barva. Tlačítka, odkazy, číslice.", "velka", "#fff"],
+    ["Navy", "#050d1f", "5 13 31", "84 58 0 88", "Tmavé plochy, kontakt, vizitka.", "", "#fff"],
+    ["Zelená", "#2f6b45", "47 107 69", "56 0 36 58", "Řemeslo, třetí oblouček.", "", "#fff"],
+    ["Fialová", "#4a3f9e", "74 63 158", "53 60 0 38", "AI, prostřední oblouček.", "", "#fff"],
+    ["Růžová", "#f4a6d7", "244 166 215", "0 32 12 4", "Akcent: tečka, hvězda.", "", "#141616"],
+    ["Mauve", "#8d6577", "141 101 119", "0 28 16 45", "Ilustrace, textury.", "", "#fff"],
+    ["Uhel", "#2a2a2a", "42 42 42", "0 0 0 84", "Panely a stíny ilustrací.", "", "#fff"]
+  ];
+  document.getElementById("paleta").innerHTML = P.map(([n, hex, rgb, cmyk, k, cl, ink]) =>
+    `<div class="${cl}" style="background:${hex};color:${ink}"><b>${n}</b>${k}<br>HEX ${hex.toUpperCase()}<br>RGB ${rgb}<br>CMYK ${cmyk}</div>`).join("");
+}
+</script>
+</body>
+</html>

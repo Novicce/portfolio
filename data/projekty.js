@@ -14,13 +14,26 @@
 */
 window.PROJEKTY = [
   {
+    nazev: "Vizuální identita mn · Martin N.",
+    kategorie: "identita",
+    rok: 2026,
+    popis: "Moje vlastní značka. Monogram „mn“ ze tří obloučků a růžové tečky jako hrotu tužky, paleta indigo, fialová, zelená a růžová, písma Inter Tight a Work Sans, ploché geometrické ilustrace a liquid glass. Kompletní manuál o 8 stranách: koncept, konstrukce loga, varianty, barvy, písmo, grafické prvky a použití.",
+    nastroje: ["AI", "SVG", "HTML a CSS"],
+    obrazek: "obrazky/identita-mn-nahled.webp",
+    galerie: ["obrazky/identita-mn-1.webp", "obrazky/identita-mn-2.webp", "obrazky/identita-mn-3.webp", "obrazky/identita-mn-4.webp", "obrazky/identita-mn-5.webp", "obrazky/identita-mn-6.webp", "obrazky/identita-mn-7.webp", "obrazky/identita-mn-8.webp"],
+    listovat: true,
+    odkaz: "identita/",
+    odkazText: "Otevřít celý manuál",
+    barva: "#050d1f"
+  },
+  {
     nazev: "Vřes wellness & spa",
     kategorie: "karusel",
     rok: 2026,
     popis: "Instagramový karusel o 4 slidech „Vánoční wellness balíčky“ pro smyšlené lázně. Fotky přes celou plochu, tmavě zelené panely s cenou a jednotná typografie vedou čtenáře až k objednávce.",
     nastroje: ["Canva", "Unsplash"],
-    obrazek: "obrazky/vres-nahled.webp",
-    galerie: ["obrazky/vres-1.webp", "obrazky/vres-2.webp", "obrazky/vres-3.webp", "obrazky/vres-4.webp"],
+    obrazek: "obrazky/vres-mobil-nahled.webp",
+    galerie: ["obrazky/vres-mobil-1.webp", "obrazky/vres-mobil-2.webp", "obrazky/vres-mobil-3.webp", "obrazky/vres-mobil-4.webp"],
     barva: "#2f4a3c"
   },
   {
@@ -39,8 +52,8 @@ window.PROJEKTY = [
     rok: 2026,
     popis: "Reklamní post na Instagram pro kavárnu: ranní nabídka kávy s croissantem. Měkké světlo a olivové tóny podporují pocit klidného rána.",
     nastroje: ["Canva", "AI"],
-    obrazek: "obrazky/olivin-nahled.webp",
-    galerie: ["obrazky/olivin.webp"],
+    obrazek: "obrazky/olivin-mobil-nahled.webp",
+    galerie: ["obrazky/olivin-mobil.webp", "obrazky/olivin.webp"],
     barva: "#5d6b3a"
   },
   {
@@ -52,15 +65,5 @@ window.PROJEKTY = [
     obrazek: "obrazky/blacksmith-nahled.webp",
     galerie: ["obrazky/blacksmith-lic.webp", "obrazky/blacksmith-rub.webp"],
     barva: "#3b3a35"
-  },
-  {
-    nazev: "Logo MN · Martin N.",
-    kategorie: "identita",
-    rok: 2026,
-    popis: "Moje vlastní logo: pečeť s monogramem MN v olivové barvě a drobnou hvězdičkou. Zatím pracovní verze, kterou budu dál ladit.",
-    nastroje: ["Canva", "AI"],
-    obrazek: "obrazky/logo-pecet-nahled.webp",
-    galerie: ["obrazky/logo-pecet.webp"],
-    barva: "#6b7049"
   }
 ];
