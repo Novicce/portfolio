@@ -122,3 +122,10 @@ if (video && klid) { video.removeAttribute("autoplay"); video.pause(); }
   });
 }
 document.getElementById("rok").textContent = new Date().getFullYear();
+
+// Postup: odlesk liquid glass sleduje myš
+document.querySelectorAll(".kroky li").forEach(li => li.addEventListener("pointermove", e => {
+  const r = li.getBoundingClientRect();
+  li.style.setProperty("--mx", (e.clientX - r.left) + "px");
+  li.style.setProperty("--my", (e.clientY - r.top) + "px");
+}));

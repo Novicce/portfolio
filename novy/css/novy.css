@@ -307,3 +307,19 @@ dialog.bublina::backdrop{background:rgba(5,13,31,.45);-webkit-backdrop-filter:bl
 .bublina .close{background:transparent}
 @media (max-width:560px){dialog.bublina{aspect-ratio:auto;padding:28px 22px}}
 .hlava:not(.plna) .znak .z1{stroke:#6d68ff} .hlava:not(.plna) .znak .z2{stroke:#9c95ff} .hlava:not(.plna) .znak .z3{stroke:#5cc086} .znak path{transition:stroke .4s}
+/* Postup jako liquid glass (13. 12.) */
+.kroky{gap:18px!important;padding:24px 0!important;overflow:visible}
+.kroky li{position:relative;isolation:isolate;border-radius:30px;padding:30px 26px 34px;overflow:hidden;
+  background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.08) 55%,rgba(255,255,255,.18))!important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.8) brightness(1.06);backdrop-filter:blur(18px) saturate(1.8) brightness(1.06);
+  border:1px solid rgba(255,255,255,.55)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.35),inset 0 0 24px rgba(255,255,255,.22),inset 8px 0 18px -14px rgba(255,255,255,.9),0 12px 30px rgba(20,40,30,.14);
+  transition:scale .5s cubic-bezier(.3,1.4,.5,1),box-shadow .5s,opacity .7s,translate .7s!important}
+.kroky li::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(220px circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,.55),transparent 60%);opacity:.6;transition:opacity .4s}
+.kroky li::after{content:"";position:absolute;left:12%;right:12%;top:0;height:40%;border-radius:0 0 50% 50%/0 0 100% 100%;z-index:-1;pointer-events:none;
+  background:linear-gradient(rgba(255,255,255,.35),transparent)}
+@media (hover:hover){
+  .kroky li:hover{scale:1.08;z-index:2;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 1px rgba(255,255,255,.45),inset 0 0 30px rgba(255,255,255,.3),inset 8px 0 18px -14px #fff,0 26px 60px rgba(20,40,30,.24)}
+  .kroky li:hover::before{opacity:1}
+}
