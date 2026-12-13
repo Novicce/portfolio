@@ -1,44 +1,66 @@
-// 3D scéna v úvodu (three.js, vykresluje se v reálném čase).
+// Neonová 3D scéna v úvodu (three.js, vykresluje se v reálném čase, se září „bloom“).
 // Zdroj. Na web jde zabalená verze js/scena.min.js:
 //   npx esbuild js/zdroj/scena.js --bundle --minify --format=esm --outfile=js/scena.min.js
 import * as THREE from "three";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 
 const canvas = document.querySelector(".scena");
 const hero = document.querySelector(".hero");
 const klid = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const malo = () => innerWidth < 760;
 
+const CYAN = 0x00e5ff, MAGENTA = 0xff2bd6, FIALOVA = 0x7b5cff, LIMETKA = 0xc6ff3d;
+const POZADI = 0x05060b;
+
 let renderer;
 try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
 } catch (e) {
   document.documentElement.classList.add("bez-3d");
 }
 
 if (renderer) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, malo() ? 1.5 : 2));
+  renderer.setClearColor(POZADI, 1);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMappingExposure = 1.0;
 
   const scene = new THREE.Scene();
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.85;
+  scene.background = new THREE.Color(POZADI);
+  scene.fog = new THREE.FogExp2(POZADI, 0.045);
 
-  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-  camera.position.set(0, 0, 10);
+  // ---- Neonové prostředí pro odlesky: tmavá místnost se svítícími pruhy
+  {
+    const env = new THREE.Scene();
+    env.background = new THREE.Color(0x020205);
+    const pruh = (barva, sila, w, h, x, y, z, ry = 0, rx = 0) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(barva).multiplyScalar(sila), side: THREE.DoubleSide }));
+      m.position.set(x, y, z); m.rotation.set(rx, ry, 0); env.add(m);
+    };
+    pruh(CYAN, 3.5, 1.2, 14, -6, 0, 2, Math.PI / 2);
+    pruh(MAGENTA, 3.5, 1.2, 14, 6, 0, 1, -Math.PI / 2);
+    pruh(FIALOVA, 2.5, 16, 1.5, 0, 6, 0, 0, Math.PI / 2);
+    pruh(0xffffff, 1.6, 6, 0.4, 0, 3, 6);
+    pruh(LIMETKA, 2.5, 0.5, 6, -2, -2, -6);
+    pruh(CYAN, 2, 8, 0.3, 2, -5, 3, 0, Math.PI / 2);
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(env, 0.02).texture;
+  }
 
-  // Světla: teplé shora, hliněné zespodu, olivové zezadu (barevné odlesky)
-  const l1 = new THREE.DirectionalLight(0xfff1dc, 1.6); l1.position.set(4, 6, 5); scene.add(l1);
-  const l2 = new THREE.PointLight(0xe0784f, 40, 20); l2.position.set(-4, -3, 3); scene.add(l2);
-  const l3 = new THREE.PointLight(0xa9b56f, 60, 20); l3.position.set(3, 1, -4); scene.add(l3);
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+  camera.position.set(0, 0, 11);
+
+  const l1 = new THREE.PointLight(CYAN, 30, 25); l1.position.set(-5, 2, 4); scene.add(l1);
+  const l2 = new THREE.PointLight(MAGENTA, 30, 25); l2.position.set(5, -1, 3); scene.add(l2);
+  scene.add(new THREE.AmbientLight(0x404060, 0.4));
 
   const svet = new THREE.Group();
   scene.add(svet);
 
-  // ---- Tekutá skulptura (koule deformovaná šumem v shaderu)
+  // ---- Tekutý chrom (koule deformovaná šumem v shaderu)
   const NOISE = `
   vec4 permute(vec4 x){return mod(((x*34.0)+1.0)*x,289.0);}
   vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-0.85373472095314*r;}
@@ -63,19 +85,19 @@ if (renderer) {
   }
   uniform float uCas; uniform float uSila; uniform vec3 uMys; uniform float uMysSila;
   float tvar(vec3 n){
-    float f = snoise(n*0.95+vec3(uCas*0.14)) * 0.75 + snoise(n*1.9-vec3(uCas*0.09)) * 0.12;
+    float f = snoise(n*1.05+vec3(uCas*0.2)) * 0.7 + snoise(n*2.2-vec3(uCas*0.13)) * 0.16;
     f += pow(max(dot(n,uMys),0.0),6.0) * uMysSila;
     return f * uSila;
   }
   vec3 posun(vec3 p){ vec3 n=normalize(p); return p + n*tvar(n); }
   `;
-  const U = { uCas: { value: 0 }, uSila: { value: 0.3 }, uMys: { value: new THREE.Vector3(0, 0, 1) }, uMysSila: { value: 0 } };
-  const blobMat = new THREE.MeshPhysicalMaterial({
-    color: 0xa9472a, roughness: 0.12, metalness: 0.25,
-    clearcoat: 1, clearcoatRoughness: 0.06,
-    iridescence: 0.6, iridescenceIOR: 1.4, iridescenceThicknessMinimum: 180, iridescenceThicknessMaximum: 620,
+  const U = { uCas: { value: 0 }, uSila: { value: 0.32 }, uMys: { value: new THREE.Vector3(0, 0, 1) }, uMysSila: { value: 0 } };
+  const chrom = new THREE.MeshPhysicalMaterial({
+    color: 0xc8cad6, metalness: 1, roughness: 0.08,
+    clearcoat: 1, clearcoatRoughness: 0.04,
+    iridescence: 1, iridescenceIOR: 1.6, iridescenceThicknessMinimum: 200, iridescenceThicknessMaximum: 800,
   });
-  blobMat.onBeforeCompile = sh => {
+  chrom.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = NOISE + sh.vertexShader
       .replace("#include <beginnormal_vertex>", `
@@ -92,79 +114,120 @@ if (renderer) {
         #endif`)
       .replace("#include <begin_vertex>", "vec3 transformed = posD;");
   };
-  const blob = new THREE.Mesh(new THREE.IcosahedronGeometry(1.5, malo() ? 40 : 80), blobMat);
+  const blob = new THREE.Mesh(new THREE.IcosahedronGeometry(1.45, malo() ? 40 : 80), chrom);
   svet.add(blob);
 
-  // Tenký prstenec kolem skulptury
-  const prsten = new THREE.Mesh(
-    new THREE.TorusGeometry(2.35, 0.012, 16, 200),
-    new THREE.MeshPhysicalMaterial({ color: 0xe8d9bf, metalness: 1, roughness: 0.2 })
-  );
-  prsten.rotation.set(1.2, 0.2, 0);
-  svet.add(prsten);
+  // ---- Svítící drátěná schránka a neonové prstence
+  const neon = (barva, sila = 2.2) => new THREE.MeshBasicMaterial({ color: new THREE.Color(barva).multiplyScalar(sila), toneMapped: false });
+  const linky = (barva, sila, opacity) => new THREE.LineBasicMaterial({ color: new THREE.Color(barva).multiplyScalar(sila), transparent: true, opacity, toneMapped: false });
+  const schranka = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(2.45, 1)), linky(CYAN, 1.6, 0.45));
+  svet.add(schranka);
+  const prsten1 = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.014, 12, 220), neon(MAGENTA, 3));
+  const prsten2 = new THREE.Mesh(new THREE.TorusGeometry(2.25, 0.01, 12, 220), neon(CYAN, 3));
+  prsten1.rotation.set(1.25, 0.3, 0);
+  prsten2.rotation.set(-0.9, -0.5, 0.4);
+  svet.add(prsten1, prsten2);
 
-  // ---- Plovoucí karty s ukázkami z portfolia (skutečná 3D deska se zaoblenými rohy)
+  // ---- Svítící mřížka podlahy, která ubíhá k divákovi
+  const UM = { uCas: { value: 0 } };
+  const podlaha = new THREE.Mesh(
+    new THREE.PlaneGeometry(80, 80),
+    new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, toneMapped: false, uniforms: UM,
+      vertexShader: `varying vec3 vP; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vP = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+      fragmentShader: `
+        uniform float uCas; varying vec3 vP;
+        float linka(float x, float w){ float f = abs(fract(x) - 0.5); return smoothstep(w, 0.0, 0.5 - f); }
+        void main(){
+          vec2 p = vec2(vP.x, vP.z + uCas * 0.6);
+          float g = max(linka(p.x * 0.8, 0.04), linka(p.y * 0.8, 0.04));
+          float d = length(vP.xz);
+          float fade = smoothstep(22.0, 3.0, d);
+          vec3 c = mix(vec3(0.0, 0.9, 1.0), vec3(1.0, 0.17, 0.84), smoothstep(-6.0, 6.0, vP.x));
+          gl_FragColor = vec4(c * 1.4, g * fade * 0.38);
+        }`,
+    })
+  );
+  podlaha.rotation.x = -Math.PI / 2;
+  podlaha.position.y = -3.6;
+  scene.add(podlaha);
+
+  // ---- Plovoucí holografické karty s ukázkami z portfolia
   const karta = (w, h, r) => {
     const s = new THREE.Shape();
     s.moveTo(-w / 2 + r, -h / 2); s.lineTo(w / 2 - r, -h / 2); s.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r);
     s.lineTo(w / 2, h / 2 - r); s.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2);
     s.lineTo(-w / 2 + r, h / 2); s.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r);
     s.lineTo(-w / 2, -h / 2 + r); s.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
-    const g = new THREE.ExtrudeGeometry(s, { depth: 0.04, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 3, curveSegments: 8 });
-    g.translate(0, 0, -0.02);
-    const pos = g.attributes.position, uv = g.attributes.uv;
-    for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + w / 2) / w, (pos.getY(i) + h / 2) / h);
-    return g;
+    return s;
   };
-  const geoKarta = karta(1.6, 1.2, 0.07);
-  const hrana = new THREE.MeshPhysicalMaterial({ color: 0x1c1a17, roughness: 0.3, metalness: 0.6, clearcoat: 1 });
+  const tvar = karta(1.6, 1.2, 0.08);
+  const geoKarta = new THREE.ShapeGeometry(tvar, 8);
+  {
+    const pos = geoKarta.attributes.position, uv = geoKarta.attributes.uv;
+    for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + 0.8) / 1.6, (pos.getY(i) + 0.6) / 1.2);
+  }
+  const geoRam = new THREE.BufferGeometry().setFromPoints(tvar.getPoints(12).map(p => new THREE.Vector3(p.x, p.y, 0.002)));
   const loader = new THREE.TextureLoader();
   const base = new URL("../obrazky/", location.href).href;
   const KARTY = [
-    { src: "atelier-hlina-nahled.webp", p: [-2.5, 1.75, -1.6], r: [-0.05, 0.5, 0.06], s: 0.95 },
-    { src: "olivin-nahled.webp", p: [2.35, 1.45, -1.0], r: [0.04, -0.5, -0.05], s: 0.95 },
-    { src: "vres-nahled.webp", p: [-0.2, -2.0, 0.9], r: [0.2, -0.15, -0.06], s: 0.8 },
-    { src: "blacksmith-nahled.webp", p: [2.35, -1.15, -0.6], r: [-0.08, -0.5, 0.07], s: 0.85 },
-    { src: "logo-pecet-nahled.webp", p: [-0.4, 2.4, -2.8], r: [0.22, 0.1, 0.04], s: 0.7 },
+    { src: "atelier-hlina-nahled.webp", p: [-2.6, 1.7, -1.6], r: [-0.05, 0.5, 0.06], s: 0.95, b: CYAN },
+    { src: "olivin-nahled.webp", p: [2.4, 1.45, -1.0], r: [0.04, -0.5, -0.05], s: 0.95, b: MAGENTA },
+    { src: "vres-nahled.webp", p: [-0.2, -2.0, 0.9], r: [0.25, -0.15, -0.06], s: 0.8, b: FIALOVA },
+    { src: "blacksmith-nahled.webp", p: [2.4, -1.15, -0.6], r: [-0.08, -0.5, 0.07], s: 0.85, b: CYAN },
+    { src: "logo-pecet-nahled.webp", p: [-0.4, 2.45, -2.8], r: [0.22, 0.1, 0.04], s: 0.7, b: LIMETKA },
   ];
-  let nacteno = 0;
   const karty = KARTY.map((k, i) => {
-    const map = loader.load(base + k.src, () => { nacteno++; if (klid) kresli(); });
+    const map = loader.load(base + k.src, () => { if (klid) kresli(); });
     map.colorSpace = THREE.SRGBColorSpace;
     map.anisotropy = 4;
-    const lic = new THREE.MeshPhysicalMaterial({ map, roughness: 0.32, clearcoat: 0.8, clearcoatRoughness: 0.15, envMapIntensity: 0.5 });
-    const m = new THREE.Mesh(geoKarta, [lic, hrana]);
-    m.scale.setScalar(k.s);
-    m.userData = { k, faze: i * 1.7 };
-    svet.add(m);
-    return m;
+    const g = new THREE.Group();
+    const lic = new THREE.Mesh(geoKarta, new THREE.MeshBasicMaterial({ map, color: 0xb8b8c8, side: THREE.DoubleSide }));
+    const ram = new THREE.LineLoop(geoRam, linky(k.b, 3, 1));
+    const ram2 = new THREE.LineLoop(geoRam, linky(k.b, 2, 0.35));
+    ram2.scale.setScalar(1.035);
+    g.add(lic, ram, ram2);
+    g.scale.setScalar(k.s);
+    g.userData = { k, faze: i * 1.7 };
+    svet.add(g);
+    return g;
   });
 
-  // ---- Jemný prach ve vzduchu
-  const N = malo() ? 220 : 480;
-  const body = new Float32Array(N * 3);
+  // ---- Neonový prach
+  const N = malo() ? 260 : 600;
+  const body = new Float32Array(N * 3), barvy = new Float32Array(N * 3);
+  const paleta = [CYAN, MAGENTA, FIALOVA, 0xffffff].map(c => new THREE.Color(c));
   for (let i = 0; i < N; i++) {
-    const r = 3 + Math.random() * 6, a = Math.random() * Math.PI * 2, b = Math.acos(2 * Math.random() - 1);
-    body.set([r * Math.sin(b) * Math.cos(a), r * Math.cos(b) * 0.6, r * Math.sin(b) * Math.sin(a) - 2], i * 3);
+    const r = 3 + Math.random() * 8, a = Math.random() * Math.PI * 2, b = Math.acos(2 * Math.random() - 1);
+    body.set([r * Math.sin(b) * Math.cos(a), r * Math.cos(b) * 0.55, r * Math.sin(b) * Math.sin(a) - 3], i * 3);
+    const c = paleta[i % 4]; barvy.set([c.r * 1.5, c.g * 1.5, c.b * 1.5], i * 3);
   }
   const gPrach = new THREE.BufferGeometry();
   gPrach.setAttribute("position", new THREE.BufferAttribute(body, 3));
-  const prach = new THREE.Points(gPrach, new THREE.PointsMaterial({ color: 0xe8d9bf, size: 0.022, transparent: true, opacity: 0.55, depthWrite: false }));
+  gPrach.setAttribute("color", new THREE.BufferAttribute(barvy, 3));
+  const prach = new THREE.Points(gPrach, new THREE.PointsMaterial({ size: 0.03, vertexColors: true, transparent: true, opacity: 0.8, depthWrite: false, toneMapped: false }));
   scene.add(prach);
+
+  // ---- Záře (bloom) jako ve filmu nebo herním enginu
+  const composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.75, 0.5, 0.92);
+  composer.addPass(bloom);
+  composer.addPass(new OutputPass());
 
   // ---- Velikost, myš, scroll
   const resize = () => {
     const w = hero.clientWidth, h = hero.clientHeight;
     renderer.setSize(w, h, false);
+    composer.setSize(w, h);
+    bloom.resolution.set(w / 2, h / 2);
     camera.aspect = w / h;
-    // na úzké obrazovce couvnout, aby se vše vešlo
     const a = w / h;
-    camera.position.z = a < 0.8 ? 16 : a < 1.3 ? 12.5 : 10.5;
+    camera.position.z = a < 0.8 ? 17 : a < 1.3 ? 13 : 11;
     camera.updateProjectionMatrix();
-    // široká obrazovka: scéna vpravo od textu; úzká: nahoře nad textem
     if (a > 1.3) { svet.position.set(2.1, 0.15, 0); svet.scale.setScalar(1); }
     else if (a > 0.8) { svet.position.set(0.8, 1.0, 0); svet.scale.setScalar(0.9); }
-    else { svet.position.set(0, 2.2, 0); svet.scale.setScalar(0.68); }
+    else { svet.position.set(0, 2.3, 0); svet.scale.setScalar(0.68); }
   };
   resize();
   addEventListener("resize", () => { resize(); if (klid) kresli(); });
@@ -188,25 +251,29 @@ if (renderer) {
     mys.rychlost *= 0.94;
 
     U.uCas.value = t;
+    UM.uCas.value = t;
     U.uMysSila.value += ((0.25 + mys.rychlost * 0.9) - U.uMysSila.value) * 0.06;
     v.set(mys.x, -mys.y, 0.8).normalize();
     U.uMys.value.lerp(v, 0.08);
 
     const intro = klid ? 1 : ease((t - 0.1) / 1.8);
-    blob.scale.setScalar((0.55 + 0.45 * intro) * (1 - scroll * 0.25));
-    blob.rotation.y = t * 0.08;
+    blob.scale.setScalar((0.5 + 0.5 * intro) * (1 - scroll * 0.25));
+    blob.rotation.y = t * 0.1;
     blob.rotation.x = Math.sin(t * 0.13) * 0.2;
-    prsten.rotation.z = t * 0.05;
-    prsten.rotation.x = 1.2 + Math.sin(t * 0.2) * 0.08;
+    schranka.rotation.y = -t * 0.06;
+    schranka.rotation.x = t * 0.03;
+    schranka.scale.setScalar(Math.max(0.001, intro) * (1 + scroll * 0.3));
+    prsten1.rotation.z = t * 0.12;
+    prsten2.rotation.z = -t * 0.09;
 
     karty.forEach((m, i) => {
       const { k, faze } = m.userData;
       const vstup = klid ? 1 : ease((t - 0.35 - i * 0.12) / 1.6);
-      const roz = 1 + scroll * 0.55;
+      const roz = 1 + scroll * 0.6;
       m.position.set(
         k.p[0] * roz,
         k.p[1] * roz + Math.sin(t * 0.55 + faze) * 0.08 + scroll * 0.6,
-        k.p[2] - (1 - vstup) * 6 + scroll * 1.5
+        k.p[2] - (1 - vstup) * 7 + scroll * 1.5
       );
       m.rotation.set(
         k.r[0] + Math.sin(t * 0.4 + faze) * 0.05,
@@ -217,11 +284,11 @@ if (renderer) {
 
     svet.rotation.y = mys.x * 0.22;
     svet.rotation.x = mys.y * 0.12;
-    prach.rotation.y = t * 0.015;
-    renderer.render(scene, camera);
+    camera.position.y = -scroll * 1.2;
+    prach.rotation.y = t * 0.02;
+    composer.render();
   }
 
-  // Kreslit jen když je úvod vidět a karta prohlížeče je aktivní
   let viditelne = true, bezi = false;
   const smycka = now => {
     if (!viditelne || document.hidden) { bezi = false; return; }

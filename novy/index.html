@@ -10,9 +10,9 @@
 <link rel="icon" href="../obrazky/logo-pecet.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/novy.css?v=20261213a">
-<script>try{var t=localStorage.getItem("motiv");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/novy.css?v=20261213b">
+<meta name="theme-color" content="#05060b">
 </head>
 <body>
 
@@ -27,7 +27,7 @@
       <line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width=".7" opacity=".55"/>
     </pattern>
     <pattern id="hatch-c" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
-      <line x1="0" y1="0" x2="0" y2="5" stroke="#e0784f" stroke-width="1"/>
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#ff2bd6" stroke-width="1"/>
     </pattern>
   </defs>
 </svg>
@@ -35,16 +35,12 @@
 <div class="zrno" aria-hidden="true"></div>
 
 <header class="top">
-  <a class="logo" href="#uvod"><img class="mark" src="../obrazky/logo-pecet.svg" alt="" width="34" height="34">Martin N.<em>AI designér</em></a>
+  <a class="logo" href="#uvod"><span class="mark" aria-hidden="true">MN</span>Martin N.<em>// AI designér</em></a>
   <nav class="menu">
     <a href="#sluzby">Služby</a>
     <a href="#portfolio">Portfolio</a>
     <a href="#o-mne">O mně</a>
     <a class="btn small" href="#kontakt">Kontakt</a>
-    <button class="theme" id="theme" type="button" aria-label="Přepnout světlý / tmavý režim">
-      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
-      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-    </button>
   </nav>
 </header>
 
@@ -53,13 +49,13 @@
 
   <!-- ÚVOD: 3D scéna v reálném čase -->
   <section class="hero" id="uvod">
-    <div class="velke-slovo" aria-hidden="true">design</div>
+    <div class="velke-slovo" aria-hidden="true">FUTURE</div>
     <canvas class="scena" aria-hidden="true"></canvas>
     <div class="nahradni" aria-hidden="true"></div>
 
     <div class="hero-text">
-      <p class="kicker"><span class="tecka"></span>Martin N. · AI designér · volné termíny</p>
-      <h1>Design, který<br><em>nepřehlédnete.</em></h1>
+      <p class="kicker"><span class="tecka"></span>SYSTEM ONLINE · Martin N. · AI designér</p>
+      <h1 data-text="Design z budoucnosti.">Design z <em>budoucnosti.</em></h1>
       <p class="lead">Weby, e&#8209;shopy, reklamní bannery, karusely a vizuální identita. Navrhuji s pomocí umělé inteligence a každý detail dolaďuji ručně.</p>
       <div class="cta">
         <a class="btn" href="#portfolio">Prohlédnout práce <span aria-hidden="true">→</span></a>
@@ -80,35 +76,35 @@
   <!-- SLUŽBY -->
   <section class="band" id="sluzby">
     <div class="sekce-hlava odhal">
-      <span class="cislo">01 — Služby</span>
+      <span class="cislo">[01] Služby</span>
       <h2>Co pro vás <em>vytvořím</em></h2>
     </div>
     <div class="bento">
-      <article class="dlazdice velka odhal" style="--g1:#e0784f;--g2:#e8b38f">
+      <article class="dlazdice velka odhal" style="--g1:#00e5ff;--g2:#7b5cff">
         <div class="grafika g-web" aria-hidden="true"><span></span><span></span><span></span></div>
         <span class="n">01</span>
         <h3>Weby</h3>
         <p>Prezentační weby a landing pages, které se dobře čtou na mobilu a vedou návštěvníka k akci.</p>
       </article>
-      <article class="dlazdice odhal" style="--g1:#a9b56f;--g2:#dfe6b5">
+      <article class="dlazdice odhal" style="--g1:#c6ff3d;--g2:#00e5ff">
         <div class="grafika g-shop" aria-hidden="true"><span></span></div>
         <span class="n">02</span>
         <h3>E-shopy</h3>
         <p>Design e-shopu, produktové fotky a popisy. Na Shoptetu, WooCommerce nebo Shopify.</p>
       </article>
-      <article class="dlazdice odhal" style="--g1:#e8d9bf;--g2:#e0784f">
+      <article class="dlazdice odhal" style="--g1:#ff2bd6;--g2:#ffb347">
         <div class="grafika g-banner" aria-hidden="true"><span></span><span></span></div>
         <span class="n">03</span>
         <h3>Reklamní bannery</h3>
         <p>Sady bannerů pro Meta, Google Ads i Sklik ve všech rozměrech, v jednotném stylu.</p>
       </article>
-      <article class="dlazdice odhal" style="--g1:#d06a45;--g2:#a9b56f">
+      <article class="dlazdice odhal" style="--g1:#7b5cff;--g2:#ff2bd6">
         <div class="grafika g-karusel" aria-hidden="true"><span></span><span></span><span></span></div>
         <span class="n">04</span>
         <h3>Karusely</h3>
         <p>Instagramové a LinkedIn karusely, které lidé dočtou do konce a uloží si je.</p>
       </article>
-      <article class="dlazdice odhal" style="--g1:#a9b56f;--g2:#e0784f">
+      <article class="dlazdice odhal" style="--g1:#00e5ff;--g2:#ff2bd6">
         <div class="grafika g-identita" aria-hidden="true"><span>Aa</span><span></span><span></span><span></span></div>
         <span class="n">05</span>
         <h3>Vizuální identita</h3>
@@ -121,7 +117,7 @@
   <section class="band" id="portfolio">
     <div class="work-head odhal">
       <div class="sekce-hlava">
-        <span class="cislo">02 — Portfolio</span>
+        <span class="cislo">[02] Portfolio</span>
         <h2>Vybrané <em>práce</em></h2>
       </div>
       <div class="filters" role="group" aria-label="Filtrovat podle kategorie">
@@ -140,7 +136,7 @@
   <!-- O MNĚ -->
   <section class="band about" id="o-mne">
     <div class="sekce-hlava odhal">
-      <span class="cislo">03 — O mně</span>
+      <span class="cislo">[03] O mně</span>
     </div>
     <p class="manifest" id="manifest">Design mě baví celý život. Umělá inteligence mi dala nástroje, se kterými zvládnu to, co dřív vyžadovalo celé studio. AI pro mě není náhrada řemesla, ale rychlejší štětec: každý návrh ručně dolaďuji, aby seděl značce a dával smysl zákazníkovi.</p>
     <ol class="kroky">
@@ -154,7 +150,7 @@
   <!-- KONTAKT -->
   <section class="band contact" id="kontakt">
     <div class="zare" aria-hidden="true"></div>
-    <span class="cislo odhal">04 — Kontakt</span>
+    <span class="cislo odhal">[04] Kontakt</span>
     <h2 class="obri odhal">Pojďme to <em>rozjet.</em></h2>
     <p class="odhal">Napište mi pár vět o tom, co potřebujete. Odpovím do 24 hodin.</p>
     <a class="mail odhal" href="mailto:ahoj@vase-domena.cz"><span>ahoj@vase-domena.cz</span><b aria-hidden="true">↗</b></a>
@@ -177,7 +173,7 @@
   <div id="detail-body"></div>
 </dialog>
 
-<script src="../data/projekty.js?v=20261213a"></script>
+<script src="../data/projekty.js?v=20261213b"></script>
 <script>
   // Tahle stránka leží o složku níž, tak cesty k obrázkům doplníme o ../
   (window.PROJEKTY || []).forEach(function (p) {
@@ -186,8 +182,8 @@
     if (p.galerie) p.galerie = p.galerie.map(o);
   });
 </script>
-<script src="../js/portfolio.js?v=20261213a"></script>
-<script src="js/novy.js?v=20261213a"></script>
-<script type="module" src="js/scena.min.js?v=20261213a"></script>
+<script src="../js/portfolio.js?v=20261213b"></script>
+<script src="js/novy.js?v=20261213b"></script>
+<script type="module" src="js/scena.min.js?v=20261213b"></script>
 </body>
 </html>

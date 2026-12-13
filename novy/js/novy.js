@@ -1,15 +1,7 @@
-// Interakce nového designu: přepínač režimu, odhalování při scrollu, světlo pod myší, náklon karet, manifest.
+// Interakce nového designu: odhalování při scrollu, světlo pod myší, náklon karet, manifest.
 document.documentElement.classList.add("js");
 const mysOK = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const klid = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-// 1) Přepínač světlý / tmavý (pamatuje si volbu)
-document.getElementById("theme").addEventListener("click", () => {
-  const root = document.documentElement;
-  const tmavy = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-  root.dataset.theme = tmavy ? "light" : "dark";
-  try { localStorage.setItem("motiv", root.dataset.theme); } catch (e) {}
-});
 
 // 2) Lišta nahoře zhoustne po odscrollování
 const hlava = document.querySelector(".top");
