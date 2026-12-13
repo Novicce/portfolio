@@ -149,7 +149,7 @@ a{color:inherit;text-decoration:none}
 .dal{align-self:center;width:14px;height:28px;fill:none;stroke:var(--indigo);stroke-width:1.5;transition:translate .3s}
 .radek:hover .dal{translate:5px 0}
 .panel{position:sticky;top:110px;align-self:start;height:min(calc(100svh - 140px),620px);display:grid;place-items:center;overflow:hidden;background:var(--uhel)}
-.panel img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain;opacity:0;scale:1.04;transition:opacity .5s,scale .8s cubic-bezier(.2,.8,.2,1)}
+.panel img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain;opacity:0;scale:1.04;pointer-events:none;transition:opacity .5s,scale .8s cubic-bezier(.2,.8,.2,1)}
 .panel img.on{opacity:1;scale:1}
 .hvezda{position:relative;width:min(72%,340px);aspect-ratio:1;transition:opacity .4s,scale .6s cubic-bezier(.2,.8,.2,1)}
 .hvezda.pryc{opacity:0;scale:.85}
