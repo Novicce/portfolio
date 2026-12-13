@@ -127,7 +127,7 @@
       kliky = [];
       const znak = logo.querySelector(".znak");
       if (!klid) znak?.animate([{ transform: "rotate(0)" }, { transform: "rotate(720deg)" }], { duration: 1200, easing: "cubic-bezier(.3,1.4,.5,1)" });
-      zprava("Ahoj! Tohle logo je M a N propletené dohromady. Hezky, že ses díval tak zblízka.");
+      zprava("Ahoj! Díky, že ses díval tak zblízka.");
     }
   });
 
