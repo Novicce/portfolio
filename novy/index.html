@@ -9,8 +9,8 @@
 <meta name="author" content="Martin N.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/novy.css?v=20261213c">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/novy.css?v=20261213d">
 <script>try{var t=localStorage.getItem("motiv");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -21,20 +21,31 @@
     <a href="#sluzby">Služby</a>
     <a href="#portfolio">Práce</a>
     <a href="#o-mne">O mně</a>
-    <a href="#kontakt">Kontakt</a>
+    <a class="pill" href="#kontakt">Napsat mi</a>
     <button class="theme" id="theme" type="button" aria-label="Přepnout světlý / tmavý režim"><span></span></button>
   </nav>
 </header>
+
+<!-- Tečková navigace po sekcích (vpravo) -->
+<nav class="tecky" aria-label="Sekce stránky">
+  <a href="#uvod" aria-label="Úvod"></a>
+  <a href="#sluzby" aria-label="Služby"></a>
+  <a href="#portfolio" aria-label="Práce"></a>
+  <a href="#o-mne" aria-label="O mně"></a>
+  <a href="#kontakt" aria-label="Kontakt"></a>
+</nav>
 
 <main>
 <article class="obsah">
 
   <section class="hero" id="uvod">
+    <div class="duch" aria-hidden="true">N°01</div>
     <canvas class="scena" aria-hidden="true"></canvas>
     <div class="hero-text">
-      <h1>Martin N.<span>AI designér</span></h1>
-      <p class="lead">Weby, e&#8209;shopy, bannery, karusely a vizuální identita.</p>
+      <h1>Weby, e&#8209;shopy<br>&amp; vizuální<br>identita</h1>
+      <a class="sipka" href="#portfolio"><i aria-hidden="true"></i>Prohlédnout práce</a>
     </div>
+    <p class="podpis">Martin N.<span>AI designér</span></p>
   </section>
 
   <section class="band" id="sluzby">
@@ -48,20 +59,33 @@
     </ol>
   </section>
 
-  <section class="band" id="portfolio">
-    <div class="work-head">
-      <h2 class="nadpis">Práce</h2>
-      <div class="filters" role="group" aria-label="Filtrovat podle kategorie">
-        <button data-f="vse" class="on">Vše</button>
-        <button data-f="web">Weby</button>
-        <button data-f="eshop">E-shopy</button>
-        <button data-f="banner">Bannery</button>
-        <button data-f="karusel">Karusely</button>
-        <button data-f="identita">Identita</button>
-      </div>
+  <section class="band prace" id="portfolio">
+    <h2 class="nadpis">Práce</h2>
+    <form class="filtr" role="search" onsubmit="return false">
+      <label class="pole"><span class="vh">Kategorie</span>
+        <select id="f-kat"><option value="">Kategorie</option></select>
+      </label>
+      <label class="pole"><span class="vh">Rok</span>
+        <select id="f-rok"><option value="">Rok</option></select>
+      </label>
+      <label class="pole"><span class="vh">Nástroj</span>
+        <select id="f-nastroj"><option value="">Nástroj</option></select>
+      </label>
+      <label class="pole hledat"><span class="vh">Hledat</span>
+        <input id="f-text" type="search" placeholder="Hledat" autocomplete="off">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      </label>
+      <button type="reset" class="reset" id="f-reset">Reset</button>
+    </form>
+    <div class="vysledky">
+      <ul class="list" id="list"></ul>
+      <aside class="panel" aria-hidden="true">
+        <div class="hvezda" id="hvezda"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <img id="panel-img" alt="">
+        <span class="pocet" id="pocet"></span>
+      </aside>
     </div>
-    <div class="grid" id="grid"></div>
-    <p class="empty" id="empty" hidden>V této kategorii zatím nic není.</p>
+    <p class="empty" id="empty" hidden>Nic nenalezeno. Zkuste jiný filtr.</p>
   </section>
 
   <section class="band" id="o-mne">
@@ -97,17 +121,8 @@
   <div id="detail-body"></div>
 </dialog>
 
-<script src="../data/projekty.js?v=20261213c"></script>
-<script>
-  // Tahle stránka leží o složku níž, tak cesty k obrázkům doplníme o ../
-  (window.PROJEKTY || []).forEach(function (p) {
-    var o = function (s) { return s && !/^(https?:|\/|\.\.\/)/.test(s) ? "../" + s : s; };
-    p.obrazek = o(p.obrazek);
-    if (p.galerie) p.galerie = p.galerie.map(o);
-  });
-</script>
-<script src="../js/portfolio.js?v=20261213c"></script>
-<script src="js/novy.js?v=20261213c"></script>
-<script type="module" src="js/scena.min.js?v=20261213c"></script>
+<script src="../data/projekty.js?v=20261213d"></script>
+<script src="js/novy.js?v=20261213d"></script>
+<script type="module" src="js/scena.min.js?v=20261213d"></script>
 </body>
 </html>

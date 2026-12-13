@@ -190,7 +190,8 @@ if (renderer) {
     camera.aspect = w / h;
     camera.position.z = w / h < 0.75 ? 17 : w / h < 1.2 ? 13 : 10;
     camera.updateProjectionMatrix();
-    asteroid.position.y = w / h < 0.75 ? 0.9 : 0.35;
+    // široká obrazovka: asteroid vpravo od nadpisu (nadpis ho částečně překrývá); úzká: nahoře
+    asteroid.position.set(w / h > 1.2 ? 1.25 : 0, w / h < 0.75 ? 1.6 : 0.15, 0);
   };
 
   const mys = { x: 0, y: 0, tx: 0, ty: 0 };
