@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="video/uvod-poster.webp">
-<link rel="stylesheet" href="css/novy.css?v=20261213l">
+<link rel="stylesheet" href="css/novy.css?v=20261213m">
 </head>
 <body>
 
@@ -42,7 +42,7 @@
       <a href="#postup">Postup</a>
       <a href="#o-mne">O mně</a>
     </nav>
-    <a class="pill" href="#kontakt">Napsat mi</a>
+    <a class="pill" href="#kontakt" data-napsat>Napsat mi</a>
   </div>
 </header>
 
@@ -156,7 +156,7 @@
     <div class="k-text">
       <h2 class="titulek"><span>Pojďme</span><span>na to</span></h2>
       <p>Napište mi pár vět o tom, co potřebujete. Odpovím do 24 hodin.</p>
-      <a class="sipka" href="mailto:poptavky@mn-design.cz"><i aria-hidden="true"></i>poptavky@mn-design.cz</a>
+      <a class="sipka" href="mailto:poptavky@mn-design.cz" data-napsat><i aria-hidden="true"></i>poptavky@mn-design.cz</a>
     </div>
     <div class="k-hvezda" aria-hidden="true"><div class="hvezda"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   </section>
@@ -168,13 +168,38 @@
   <a href="#uvod">Nahoru ↑</a>
 </footer>
 
+<dialog id="napsat" class="bublina" aria-labelledby="napsat-h">
+  <button class="close" type="button" aria-label="Zavřít">×</button>
+  <form id="napsat-form" novalidate>
+    <h2 id="napsat-h">Napište mi</h2>
+    <p class="bublina-uvod">Odpovím do 24 hodin na váš e-mail.</p>
+    <label class="b-pole"><span>Jméno</span><input name="jmeno" autocomplete="name" required></label>
+    <label class="b-pole"><span>E-mail</span><input name="email" type="email" autocomplete="email" required></label>
+    <label class="b-pole"><span>Co potřebujete</span>
+      <select name="sluzba">
+        <option>Web</option><option>E-shop</option><option>Reklamní bannery</option><option>Karusel</option><option>Vizuální identita</option><option>Něco jiného</option>
+      </select></label>
+    <label class="b-pole"><span>Zpráva</span><textarea name="zprava" rows="2" required></textarea></label>
+    <input type="text" name="_honey" class="medovnik" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="b-dole">
+      <button class="pill" type="submit">Odeslat</button>
+      <span class="b-stav" role="status"></span>
+    </div>
+    <p class="b-gdpr">Údaje použiji jen k odpovědi na vaši poptávku.</p>
+  </form>
+  <div class="b-diky" hidden>
+    <h2>Díky!</h2>
+    <p>Zpráva dorazila. Ozvu se co nejdřív.</p>
+  </div>
+</dialog>
 <dialog id="detail">
   <button class="close" aria-label="Zavřít">×</button>
   <div id="detail-body"></div>
 </dialog>
 
-<script src="../data/projekty.js?v=20261213l"></script>
-<script src="js/novy.js?v=20261213l"></script>
-<script src="js/tajnosti.js?v=20261213l"></script>
+<script src="../data/projekty.js?v=20261213m"></script>
+<script src="js/novy.js?v=20261213m"></script>
+<script src="js/tajnosti.js?v=20261213m"></script>
+<script src="js/napsat.js?v=20261213m"></script>
 </body>
 </html>

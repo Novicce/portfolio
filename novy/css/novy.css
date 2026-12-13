@@ -287,3 +287,25 @@ body::before{background:url(../obrazky/pozadi-rozmazane.webp) center/cover no-re
 .tajny-dest .t1{border-radius:50%}
 .tajny-dest .t3{border:4px solid;border-bottom:0;border-radius:50% 50% 0 0;height:auto!important;aspect-ratio:2/1}
 .tajne-platno{position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none}
+/* Kontaktní čtvercová bublina */
+dialog.bublina{width:min(560px,92vw);aspect-ratio:1/1;max-height:92vh;overflow:auto;padding:34px 34px 28px;border-radius:0;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.6);box-shadow:0 30px 80px rgba(5,13,31,.35)}
+dialog.bublina[open]{animation:bublina-in .45s cubic-bezier(.2,.9,.3,1.2)}
+dialog.bublina::backdrop{background:rgba(5,13,31,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+@keyframes bublina-in{from{opacity:0;scale:.85;translate:0 20px}to{opacity:1;scale:1;translate:0 0}}
+.bublina h2{font:200 40px/1 "Inter Tight",sans-serif;letter-spacing:-.04em;text-transform:uppercase;margin:0 0 6px}
+.bublina-uvod,.b-gdpr{color:#3d4140;font-size:14px;margin:0 0 18px}
+.b-gdpr{font-size:12px;margin:14px 0 0}
+.b-pole{display:block;margin-bottom:10px}
+.b-pole span{display:block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--indigo);margin-bottom:2px}
+.b-pole input,.b-pole select,.b-pole textarea{width:100%;box-sizing:border-box;border:0;border-bottom:1.5px solid var(--indigo);background:transparent;padding:6px 0;font:400 16px "Work Sans",sans-serif;color:var(--ink);border-radius:0;outline:none}
+.b-pole textarea{resize:vertical;min-height:52px}
+.b-pole :focus{border-bottom-color:var(--ink)}
+.b-dole{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px}
+.b-dole .pill{border:0;cursor:inherit}
+.b-dole .pill:disabled{opacity:.6}
+.b-stav{font-size:13px;color:#3d4140}
+.medovnik{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.b-diky{display:grid;place-content:center;height:100%;text-align:center}
+.b-diky[hidden]{display:none}
+.bublina .close{background:transparent}
+@media (max-width:560px){dialog.bublina{aspect-ratio:auto;padding:28px 22px}}
