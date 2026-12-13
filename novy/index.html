@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="obrazky/dum-1.webp">
-<link rel="stylesheet" href="css/novy.css?v=20261213e">
+<link rel="stylesheet" href="css/novy.css?v=20261213f">
 </head>
 <body>
 
@@ -47,16 +47,17 @@
 
   <!-- ÚVOD: celoplošné záběry s velkým tenkým nadpisem (inspirace Rousseau) -->
   <section class="hero" id="uvod" aria-roledescription="prezentace">
+    <video class="pozadi" autoplay muted loop playsinline preload="auto" poster="video/uvod-poster.webp" aria-hidden="true">
+      <source src="video/uvod-m.mp4" type="video/mp4" media="(max-width: 900px)">
+      <source src="video/uvod.mp4" type="video/mp4">
+    </video>
     <div class="slide on" data-duch="WEB N°1">
-      <img src="obrazky/dum-1.webp" srcset="obrazky/dum-1-m.webp 1200w, obrazky/dum-1.webp 2400w" sizes="100vw" alt="">
       <h1 class="titulek"><span>Weby</span><span>&amp; e&#8209;shopy</span><span>na míru</span></h1>
     </div>
     <div class="slide" data-duch="ADS N°2">
-      <img src="obrazky/dum-2.webp" srcset="obrazky/dum-2-m.webp 1200w, obrazky/dum-2.webp 2400w" sizes="100vw" alt="" loading="lazy">
       <p class="titulek"><span>Reklama</span><span>&amp; karusely,</span><span>které prodávají</span></p>
     </div>
     <div class="slide" data-duch="ID N°3">
-      <img src="obrazky/dum-3.webp" srcset="obrazky/dum-3-m.webp 1200w, obrazky/dum-3.webp 2400w" sizes="100vw" alt="" loading="lazy">
       <p class="titulek"><span>Vizuální</span><span>identita</span><span>značky</span></p>
     </div>
     <div class="duch" aria-hidden="true">WEB N°1</div>
@@ -168,7 +169,7 @@
   <div id="detail-body"></div>
 </dialog>
 
-<script src="../data/projekty.js?v=20261213e"></script>
-<script src="js/novy.js?v=20261213e"></script>
+<script src="../data/projekty.js?v=20261213f"></script>
+<script src="js/novy.js?v=20261213f"></script>
 </body>
 </html>

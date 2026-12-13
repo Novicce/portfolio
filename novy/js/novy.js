@@ -3,6 +3,8 @@ document.documentElement.classList.add("js");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const cesta = s => s && !/^(https?:|\/|\.\.\/)/.test(s) ? "../" + s : s; // stránka leží o složku níž
 const klid = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const video = document.querySelector(".hero .pozadi");
+if (video && klid) { video.removeAttribute("autoplay"); video.pause(); }
 
 // 1) Úvod: záběry se střídají po 7 s, tečky vpravo přepínají ručně, při najetí myší se čeká
 {
