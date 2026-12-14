@@ -339,3 +339,4 @@ dialog.bublina::backdrop{background:rgba(5,13,31,.45);-webkit-backdrop-filter:bl
 .soc a:hover{background:var(--indigo);color:#fff;scale:1.08}
 .soc svg{width:22px;height:22px}
 @media (max-width:600px){.pata{justify-content:center;text-align:center;flex-direction:column;gap:14px}}
+.b-gdpr a,.pata span a{color:var(--indigo);text-decoration:underline;text-underline-offset:2px}
