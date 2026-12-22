@@ -40,7 +40,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
  #galerie > div:last-child{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  #galerie .g-vyska,#galerie .g-sirka{grid-column:span 2!important}
  #galerie .g-vyska{aspect-ratio:4/5!important;object-position:50% 38%}
- #galerie .g-sirka,#galerie video{aspect-ratio:16/9!important}
+ #galerie .g-sirka{aspect-ratio:16/9}
  #rezervace-form{grid-template-columns:1fr!important;padding:24px!important}
  #rezervace-form label{grid-column:auto!important}
  #rezervace h2{font-size:clamp(56px,15vw,104px)!important}
@@ -199,7 +199,6 @@ section[id]{scroll-margin-top:80px}
 <a href="https://www.instagram.com/luckyhogaraz/" class="k" style="text-decoration: none; border-bottom: 3px solid var(--a); padding-bottom: 6px">@luckyhogaraz na Instagramu</a>
 </div>
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
-<video id="garaz-v" src="media/garaz.mp4" poster="media/garaz-poster.webp" muted loop playsinline preload="none" aria-label="Leštění černého SUV v garáži: celé auto a detail leštičky" style="grid-column: 1 / -1; aspect-ratio: 2 / 1; width: 100%; background: #1F1F1E; object-fit: cover; object-position: 50% 60%; display: block"></video>
 <img src="media/po.webp" alt="Černý sporťák se zrcadlovým leskem" loading="lazy" style="grid-column: span 2; grid-row: span 2; background: #3A3936; width: 100%; height: 100%; object-fit: cover; display: block">
 <img src="media/sedacka.webp" alt="Čištění kožené sedačky" loading="lazy" style="aspect-ratio: 1 / 1; background: #45433F; width: 100%; height: 100%; object-fit: cover; display: block">
 <img src="media/lesteni.webp" alt="Strojní leštění" loading="lazy" style="aspect-ratio: 1 / 1; background: #3A3936; width: 100%; height: 100%; object-fit: cover; display: block">
@@ -294,11 +293,6 @@ section[id]{scroll-margin-top:80px}
  var jemysi=matchMedia('(hover: hover) and (pointer: fine)').matches;
  if(jemysi){pc.parentNode.addEventListener('mouseenter',pplay);}
  else if('IntersectionObserver' in window){new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting)pplay();});},{threshold:.5}).observe(pc.parentNode);}
- // GALERIE: video leštění běží jen když je vidět
- var gv=document.getElementById('garaz-v');gv.muted=true;
- if(reduce){gv.controls=true;}
- else if('IntersectionObserver' in window){new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){var q=gv.play();if(q)q.catch(function(e){if(e.name==='NotAllowedError')gv.controls=true;});}else gv.pause();});},{threshold:.25}).observe(gv);}
- else gv.controls=true;
  // HOUBA místo kurzoru
  if(jemysi){
   var hb=document.getElementById('houba');document.documentElement.classList.add('s-houbou');
