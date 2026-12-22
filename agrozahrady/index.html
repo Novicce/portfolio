@@ -32,7 +32,7 @@ a{color:var(--z)}a:hover{opacity:.82}summary::marker{color:var(--z)}
 /* scena: video pres celou obrazovku, pri posunu se rozostri */
 #scena{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-2;overflow:hidden;background:#f7f5f3}
 #film,#mlha{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#mlha{background:url(media/pozadi.jpg?v=20261222b) center/cover;opacity:0;will-change:opacity,transform}
+#mlha{background:url(media/pozadi.jpg?v=20261222c) center/cover;opacity:0;will-change:opacity,transform}
 .koreny{position:fixed;top:0;height:100vh;height:100lvh;width:var(--kw);z-index:-1;pointer-events:none}
 :root{--kw:210px}#kl{left:0}#kp{right:0}
 /* uvod */
@@ -70,7 +70,7 @@ form input,form select,form textarea{border-radius:16px!important}#zprava-form{b
 #menu.otevrene a+a{border-top:1px solid rgba(31,74,42,.2)}
 }
 @media(max-width:700px){
-:root{--kw:64px}#mlha{background-image:url(media/pozadi-m.jpg?v=20261222b)}
+:root{--kw:64px}#mlha{background-image:url(media/pozadi-m.jpg?v=20261222c)}
 .sklo{--r:30px}section.sklo,#paticka{width:calc(100% - 36px);margin-bottom:26px}#hlavicka{width:auto}
 #uvod>div{padding:12px 20px 14vh!important;gap:18px!important}#uvod>div::before{width:150vw;height:84%;background:rgba(250,248,246,.6)}
 #prokoho a,#reference figure,#kontakt form,#realizace>div>div:nth-child(2)>div{border-radius:22px!important}#realizace figure img,#onas img,#rok img,[data-picture-slot]{border-radius:18px}
@@ -109,7 +109,7 @@ h2+p{font-size:16px!important}
 </style>
 </head>
 <body>
-<div id="scena" aria-hidden="true"><video id="film" muted loop playsinline data-v="20261222b"></video><div id="mlha"></div></div><canvas class="koreny" id="kl" aria-hidden="true"></canvas><canvas class="koreny" id="kp" aria-hidden="true"></canvas><section id="uvod" style="position: relative; overflow: hidden; background: #f9f7f5; min-height: 1040px; aspect-ratio: 1440 / 1040; display: flex; flex-direction: column;">
+<div id="scena" aria-hidden="true"><video id="film" muted loop playsinline data-v="20261222c"></video><div id="mlha"></div></div><canvas class="koreny" id="kl" aria-hidden="true"></canvas><canvas class="koreny" id="kp" aria-hidden="true"></canvas><section id="uvod" style="position: relative; overflow: hidden; background: #f9f7f5; min-height: 1040px; aspect-ratio: 1440 / 1040; display: flex; flex-direction: column;">
 
 <header id="hlavicka" style="position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 20px clamp(20px, 5.5vw, 80px);"><a href="#uvod" style="display: inline-flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; color: #1f4a2a; text-decoration: none; white-space: nowrap;"><img src="media/logo.png" alt="Logo Zahrady a terény" style="display: block; box-sizing: border-box; object-fit: cover; width: 56px; height: 56px;">AGRO zahrady</a><nav id="menu" aria-label="Hlavní menu" style="display: flex; flex-wrap: wrap; gap: 4px 28px;"><a href="#sluzby" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #1f4a2a; text-decoration: none;">Služby</a><a href="#realizace" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #1f4a2a; text-decoration: none;">Realizace</a><a href="#rok" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #1f4a2a; text-decoration: none;">Zahrada v roce</a><a href="#postup" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #1f4a2a; text-decoration: none;">Jak pracujeme</a><a href="#onas" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #1f4a2a; text-decoration: none;">O nás</a><a href="#kontakt" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #1f4a2a; text-decoration: none;">Kontakt</a></nav><a href="tel:+420775099412" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 24px; border: 1.5px solid #1f4a2a; border-radius: 6px; font-size: 16px; font-weight: 600; color: #1f4a2a; text-decoration: none;">775 099 412</a><button type="button" id="menu-tl" aria-label="Otevřít menu" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5h18M2 11h18M2 17h18"/></svg></button></header>
 <div style="position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; gap: 22px; padding: 22px 40px 0; color: #1f4a2a;">
