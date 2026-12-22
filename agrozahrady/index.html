@@ -18,8 +18,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=Inter+Tight:wght@300&amp;display=swap" rel="stylesheet">
 <style>
 :root{--nadpis:'Neue Haas Grotesk Display Pro','NeueHaasGroteskDisp Pro',neue-haas-grotesk-display,'Neue Haas Grotesk Text Pro','Helvetica Neue','Inter Tight',Helvetica,Arial,sans-serif;--z:#1f4a2a}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;font-family:'Neue Haas Grotesk Text Pro',neue-haas-grotesk-text,'Helvetica Neue',Inter,system-ui,sans-serif;color:var(--z);background:#f9f7f5}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;font-family:'Neue Haas Grotesk Text Pro',neue-haas-grotesk-text,'Helvetica Neue',Inter,system-ui,sans-serif;color:var(--z);background:#f9f7f5}
 a{color:var(--z)}a:hover{opacity:.82}summary::marker{color:var(--z)}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid #86b83c;outline-offset:3px}
@@ -29,8 +29,38 @@ a{color:var(--z)}a:hover{opacity:.82}summary::marker{color:var(--z)}
 #lista{display:none}
 #zprava-form{margin:0;padding:14px 16px;border-radius:6px;background:#fff;border:1.5px solid var(--z);font-size:16px;line-height:1.5}
 .chyba{border-color:#b3261e!important}
-@media(min-width:1441px){#uvod{aspect-ratio:auto!important;min-height:calc(48vw + 350px)!important}}
+/* scena: video pres celou obrazovku, pri posunu se rozostri */
+#scena{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-2;overflow:hidden;background:#f7f5f3}
+#film,#mlha{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#mlha{background:url(media/pozadi.jpg?v=20261222b) center/cover;opacity:0;will-change:opacity,transform}
+.koreny{position:fixed;top:0;height:100vh;height:100lvh;width:var(--kw);z-index:-1;pointer-events:none}
+:root{--kw:210px}#kl{left:0}#kp{right:0}
+/* uvod */
+#uvod{background:none!important;overflow:visible!important;aspect-ratio:auto!important;min-height:100vh!important;min-height:100svh!important}
+#uvod>div{justify-content:center!important;padding:20px 24px 9vh!important;gap:24px!important}
+#uvod>div::before{content:"";position:absolute;z-index:-1;left:50%;top:46%;width:min(1180px,128vw);height:min(660px,88%);transform:translate(-50%,-50%);background:rgba(250,248,246,.62);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);-webkit-mask:radial-gradient(closest-side,#000 42%,transparent);mask:radial-gradient(closest-side,#000 42%,transparent)}
+#uvod h1{font-size:clamp(40px,5.7vw,104px)!important}#uvod h1 span{display:block}
+#uvod p{font-weight:500}
+/* tekute sklo */
+.sklo{position:relative;isolation:isolate;box-sizing:border-box;background:linear-gradient(140deg,rgba(255,255,255,.62),rgba(255,255,255,.36) 45%,rgba(255,255,255,.5))!important;-webkit-backdrop-filter:blur(9px) saturate(1.7);backdrop-filter:blur(9px) saturate(1.7);border-radius:var(--r,44px);box-shadow:0 30px 70px -20px rgba(31,74,42,.28),0 4px 14px rgba(31,74,42,.08),inset 0 1.5px 1px rgba(255,255,255,.95),inset 1.5px 0 1px rgba(255,255,255,.6),inset 0 -1.5px 1px rgba(255,255,255,.7),inset 0 -22px 40px -26px rgba(31,74,42,.22),inset 0 22px 40px -24px rgba(255,255,255,.9)}
+.sklo::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;padding:13px;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.05) 28%,rgba(134,184,60,.13) 52%,rgba(255,255,255,.05) 74%,rgba(255,255,255,.7));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);filter:blur(3px)}
+.sklo::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0),rgba(255,255,255,.65),transparent 70%)}
+@media(hover:hover){.sklo:hover::after{opacity:1}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.sklo{background:rgba(248,247,243,.9)!important}}
+section.sklo{width:min(1180px,calc(100% - 200px));margin:0 auto 56px;padding:64px clamp(28px,4.6vw,68px)!important;scroll-margin-top:28px}
+#hlavicka{--r:999px;position:relative!important;width:min(1240px,calc(100% - 48px));margin:20px auto 0;padding:8px 10px 8px 14px!important;box-sizing:border-box}
+#hlavicka>a[href^=tel]{border-radius:999px!important}#menu-tl{border-radius:50%!important}
+#paticka{--r:44px;width:min(1180px,calc(100% - 200px));margin:0 auto 32px;box-sizing:border-box;border-radius:var(--r);background:rgba(31,74,42,.9)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 30px 70px -20px rgba(31,74,42,.45),inset 0 1.5px 1px rgba(255,255,255,.35),inset 0 -20px 40px -20px rgba(0,0,0,.35)}
+/* vse uvnitr zaoblene */
+#uvod a[style*="border-radius: 6px"],section a[style*="min-height: 52px"],#rok button,form button{border-radius:999px!important}
+#prokoho a,#reference figure,#kontakt form{border-radius:28px!important;background:rgba(255,255,255,.5)!important;border-color:rgba(255,255,255,.9)!important;box-shadow:inset 0 1px 0 #fff,0 10px 26px -12px rgba(31,74,42,.22)}
+#realizace figure img,#onas img,#rok img,[data-picture-slot]{border-radius:24px}#prokoho [data-picture-slot]{border-radius:0}
+#realizace>div>div:nth-child(2)>div{border-radius:28px}#realizace>div>div:nth-child(2) span{border-radius:999px!important}
+form input,form select,form textarea{border-radius:16px!important}#zprava-form{border-radius:16px!important}
+#menu.otevrene{border-radius:28px!important}
+@media(min-width:1441px){#uvod{font-size:inherit}}
 @media(max-width:1100px){
+:root{--kw:120px}section.sklo,#paticka{width:calc(100% - 96px)}
 #uvod{aspect-ratio:auto!important}
 #menu-tl{display:flex}
 #hlavicka{flex-wrap:nowrap!important}
@@ -40,13 +70,15 @@ a{color:var(--z)}a:hover{opacity:.82}summary::marker{color:var(--z)}
 #menu.otevrene a+a{border-top:1px solid rgba(31,74,42,.2)}
 }
 @media(max-width:700px){
-#hlavicka{padding:14px 20px!important}#hlavicka>a[href^=tel]{display:none!important}
-#uvod{min-height:max(690px,calc(1380/780*100vw))!important}
-#uvod>div{gap:18px!important;padding:22px 16px 0!important}
-#uvod h1{font-size:min(34px,8.7vw)!important}#uvod p{font-size:17px!important}
+:root{--kw:64px}#mlha{background-image:url(media/pozadi-m.jpg?v=20261222b)}
+.sklo{--r:30px}section.sklo,#paticka{width:calc(100% - 36px);margin-bottom:26px}#hlavicka{width:auto}
+#uvod>div{padding:12px 20px 14vh!important;gap:18px!important}#uvod>div::before{width:150vw;height:84%;background:rgba(250,248,246,.6)}
+#prokoho a,#reference figure,#kontakt form,#realizace>div>div:nth-child(2)>div{border-radius:22px!important}#realizace figure img,#onas img,#rok img,[data-picture-slot]{border-radius:18px}
+#hlavicka{padding:8px 10px 8px 12px!important;margin:10px 12px 0!important}#hlavicka>a[href^=tel]{display:none!important}
+#uvod h1{font-size:min(36px,8.7vw)!important}#uvod p{font-size:17px!important}
 #uvod h1 span{display:block}
 #uvod>div>div{width:100%}#uvod>div>div a{width:100%}
-section[id]:not(#uvod){padding:44px 20px!important}
+section[id]:not(#uvod){padding:34px 22px!important}
 section[id]:not(#uvod)>div{gap:28px!important}
 h2{font-size:min(30px,7.7vw)!important}
 h2+p{font-size:16px!important}
@@ -69,23 +101,23 @@ h2+p{font-size:16px!important}
 #onas>div>div>div,#kontakt>div>div>div,#kontakt form{flex:1 1 100%!important}
 #faq>div>div{gap:24px!important}#faq>div>div>div{flex:1 1 100%!important}#faq summary{font-size:18px!important}
 #kontakt>div>div{gap:32px!important}#kontakt form{padding:22px!important}#kontakt address strong{font-size:26px!important}
-#paticka{padding:36px 20px!important}
-#lista{position:sticky;bottom:0;z-index:4;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:#f9f7f5;border-top:1px solid rgba(31,74,42,.3)}
-#lista a{display:flex;align-items:center;justify-content:center;min-height:52px;box-sizing:border-box;border:1.5px solid var(--z);border-radius:6px;font-weight:600;font-size:16px;text-decoration:none}#lista .plne{background:var(--z);color:#fff}
+#paticka{padding:32px 22px!important}
+#lista{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:4;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 12px 12px;padding:8px;border-radius:999px}
+#lista a{display:flex;align-items:center;justify-content:center;min-height:48px;box-sizing:border-box;border:1.5px solid var(--z);border-radius:999px;font-weight:600;font-size:16px;text-decoration:none}#lista .plne{background:var(--z);color:#fff}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<section id="uvod" style="position: relative; overflow: hidden; background: #f9f7f5; min-height: 1040px; aspect-ratio: 1440 / 1040; display: flex; flex-direction: column;">
-<video id="film" muted loop playsinline aria-hidden="true" data-v="20261222a" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%;"></video>
+<div id="scena" aria-hidden="true"><video id="film" muted loop playsinline data-v="20261222b"></video><div id="mlha"></div></div><canvas class="koreny" id="kl" aria-hidden="true"></canvas><canvas class="koreny" id="kp" aria-hidden="true"></canvas><section id="uvod" style="position: relative; overflow: hidden; background: #f9f7f5; min-height: 1040px; aspect-ratio: 1440 / 1040; display: flex; flex-direction: column;">
+
 <header id="hlavicka" style="position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 20px clamp(20px, 5.5vw, 80px);"><a href="#uvod" style="display: inline-flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; color: #1f4a2a; text-decoration: none; white-space: nowrap;"><img src="media/logo.png" alt="Logo Zahrady a terény" style="display: block; box-sizing: border-box; object-fit: cover; width: 56px; height: 56px;">AGRO zahrady</a><nav id="menu" aria-label="Hlavní menu" style="display: flex; flex-wrap: wrap; gap: 4px 28px;"><a href="#sluzby" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #1f4a2a; text-decoration: none;">Služby</a><a href="#realizace" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #1f4a2a; text-decoration: none;">Realizace</a><a href="#rok" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #1f4a2a; text-decoration: none;">Zahrada v roce</a><a href="#postup" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #1f4a2a; text-decoration: none;">Jak pracujeme</a><a href="#onas" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #1f4a2a; text-decoration: none;">O nás</a><a href="#kontakt" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #1f4a2a; text-decoration: none;">Kontakt</a></nav><a href="tel:+420775099412" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 24px; border: 1.5px solid #1f4a2a; border-radius: 6px; font-size: 16px; font-weight: 600; color: #1f4a2a; text-decoration: none;">775 099 412</a><button type="button" id="menu-tl" aria-label="Otevřít menu" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5h18M2 11h18M2 17h18"/></svg></button></header>
 <div style="position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; gap: 22px; padding: 22px 40px 0; color: #1f4a2a;">
 <h1 style="margin: 0; font-family: var(--nadpis); font-weight: 300; letter-spacing: .05em; padding-left: .05em; font-size: clamp(36px, 4vw, 66px); line-height: 1.06; text-wrap: balance;"><span style="white-space: nowrap;">Od holého terénu</span> <span style="white-space: nowrap;">po hotovou zahradu</span></h1>
 <p style="margin: 0; max-width: 640px; font-size: 21px; line-height: 1.5; text-wrap: balance;">Terénní úpravy, realizace zahrad a&nbsp;péče o&nbsp;zeleň v&nbsp;Olomouci a&nbsp;okolí.</p>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; "><a href="#kontakt" style="display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 52px; padding: 0 26px; border-radius: 6px; font-size: 16px; font-weight: 600; text-decoration: none; background: #1f4a2a; color: #ffffff; border: 1.5px solid #1f4a2a; background: #1f4a2a; color: #ffffff; border-color: #1f4a2a; ">Nezávazně poptat</a><a href="#realizace" style="display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 52px; padding: 0 26px; border-radius: 6px; font-size: 16px; font-weight: 600; text-decoration: none; background: transparent; color: #1f4a2a; border: 1.5px solid #1f4a2a; color: #1f4a2a; border-color: #1f4a2a; ">Prohlédnout realizace</a></div>
 </div></section>
-<div style="position: relative;"><picture><source media="(max-width:700px)" srcset="media/pozadi-m.jpg?v=20261222a"><img src="media/pozadi.jpg?v=20261222a" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill;"></picture><div style="position: relative;">
+<div style="position: relative;"><div style="position: relative;">
 <section id="prokoho" style="background: transparent; padding: 96px clamp(20px, 5.5vw, 80px);"><div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px;">
 <div style="display: flex; flex-direction: column; gap: 14px;"><h2 style="margin: 0; font-family: var(--nadpis); font-weight: 300; letter-spacing: .05em; font-size: 48px; line-height: 1.16; text-wrap: balance;">Pro koho pracujeme</h2></div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px;"><a href="#kontakt" style="display: flex; flex-direction: column; color: #1f4a2a; background: rgba(255, 255, 255, 0.6); text-decoration: none; border: 1px solid rgba(31, 74, 42, 0.3); border-radius: 6px; overflow: hidden;"><div data-picture-slot style="display: flex; align-items: center; justify-content: center; text-align: center; box-sizing: border-box; padding: 12px; background: rgba(255, 255, 255, 0.45); border: 1px solid rgba(31, 74, 42, 0.3); color: #1f4a2a; font-size: 14px; width: 100%; height: 220px; border-width: 0 0 1px 0;">Foto: Domy a zahrady</div><span style="padding: 22px; display: flex; flex-direction: column; gap: 10px;"><span style="font-size: 22px; font-weight: 700;">Domy a zahrady</span><span style="font-size: 16px; line-height: 1.5; color: #2b4a33;">Nová zahrada u novostavby, obnova staré nebo jen pravidelná péče.</span><span style="font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px;">Poptat zahradu</span></span></a><a href="#kontakt" style="display: flex; flex-direction: column; color: #1f4a2a; background: rgba(255, 255, 255, 0.6); text-decoration: none; border: 1px solid rgba(31, 74, 42, 0.3); border-radius: 6px; overflow: hidden;"><img loading="lazy" src="media/travnik-areal.jpg" alt="Nový trávník u firemního areálu" style="display: block; box-sizing: border-box; object-fit: cover; width: 100%; height: 220px; object-position: 50% 62%;"><span style="padding: 22px; display: flex; flex-direction: column; gap: 10px;"><span style="font-size: 22px; font-weight: 700;">Firmy a bytové domy</span><span style="font-size: 16px; line-height: 1.5; color: #2b4a33;">Zeleň kolem sídla, areálu nebo domu, o kterou se nemusíte starat.</span><span style="font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px;">Poptat údržbu areálu</span></span></a><a href="#kontakt" style="display: flex; flex-direction: column; color: #1f4a2a; background: rgba(255, 255, 255, 0.6); text-decoration: none; border: 1px solid rgba(31, 74, 42, 0.3); border-radius: 6px; overflow: hidden;"><div data-picture-slot style="display: flex; align-items: center; justify-content: center; text-align: center; box-sizing: border-box; padding: 12px; background: rgba(255, 255, 255, 0.45); border: 1px solid rgba(31, 74, 42, 0.3); color: #1f4a2a; font-size: 14px; width: 100%; height: 220px; border-width: 0 0 1px 0;">Foto: Obce a instituce</div><span style="padding: 22px; display: flex; flex-direction: column; gap: 10px;"><span style="font-size: 22px; font-weight: 700;">Obce a instituce</span><span style="font-size: 16px; line-height: 1.5; color: #2b4a33;">Parky, stromořadí a veřejná zeleň včetně podkladů pro zakázku.</span><span style="font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px;">Domluvit schůzku</span></span></a></div>
 </div></section>
@@ -129,8 +161,54 @@ function film(){var m=mob.matches?'-m':'',v='?v='+f.dataset.v;f.muted=true;f.pos
  f.src='media/uvod'+m+'.mp4'+v;hraj()}
 function hraj(){if(klid.matches)return;var p=f.play();if(p)p.catch(function(){})}
 mob.addEventListener('change',film);klid.addEventListener('change',film);film();
-new IntersectionObserver(function(e){e[0].isIntersecting?hraj():f.pause()}).observe(f);
-document.addEventListener('touchstart',function(){if(f.paused&&f.getBoundingClientRect().bottom>0)hraj()},{once:true,passive:true});
+document.addEventListener('touchstart',function(){if(f.paused&&scrollY<innerHeight)hraj()},{once:true,passive:true});
+// tekute sklo: svetlo sleduje mys
+document.querySelectorAll('section[id]:not(#uvod),#hlavicka,#lista').forEach(function(e){e.classList.add('sklo');
+ e.addEventListener('pointermove',function(q){if(q.pointerType!=='mouse')return;var b=e.getBoundingClientRect();e.style.setProperty('--mx',(q.clientX-b.left)+'px');e.style.setProperty('--my',(q.clientY-b.top)+'px')},{passive:true})});
+// koreny: splétají se a šplhají po krajích podle posunu stránky
+var DP=Math.min(devicePixelRatio||1,2),strany=[],cil=0,ted=0,bezi=0;
+function nahoda(s){return function(){s=(s*16807)%2147483647;return s/2147483647}}
+function sum(r){var t=[],i;for(i=0;i<64;i++)t.push(r()*2-1);return function(x){var a=Math.floor(x),f=x-a;f=f*f*(3-2*f);a&=63;return t[a]*(1-f)+t[(a+1)&63]*f}}
+var BARVY=[['#5a3f27','#8a6440','#c29c6e'],['#4f3721','#77542f','#ab8356'],['#69492d','#9c7750','#d2b084']];
+function vyhonek(r,x,y,g,l,w,hl,ven){ // bocni korinek, na konci se toci jako uponek
+ var p=[[x,y]],n=Math.max(4,Math.round(l/4)),z=(r()-.5)*.1,stoc=(r()<.5?-1:1)*(.16+r()*.2),dal=[],S=sum(r);
+ for(var q=1;q<=n;q++){var t=q/n;g+=z+S(q*.45)*.22-(g+1.45)*.035+(t>.68?stoc*(t-.68)*3:0);p.push([p[q-1][0]+Math.cos(g)*4,p[q-1][1]+Math.sin(g)*4])
+  if(hl>0&&q>2&&q<n-3&&r()<.09)dal.push([q,vyhonek(r,p[q][0],p[q][1],g+(r()<.5?-1:1)*(.6+r()*.6),l*(.25+r()*.3),w*.55,hl-1)])}
+ return {p:p,w:w,d:dal}}
+function pramen(r,h,k,cesta,odsad,obtoc,w,od,barva){var b=[],v=[],S=sum(r),T=sum(r),U=sum(r),a=r()*6.28,krok=7,L=(110+r()*90)*Math.max(.7,k);
+ for(var s=0,y=h+40;y>-60;s++,y-=krok){a+=krok/(L*(1+.55*S(s*.045)));var o=obtoc*(.65+.5*T(s*.06));
+  b.push([cesta(y)+odsad+Math.sin(a)*o+U(s*.21)*4.5*k+S(s*.6)*1.4*k,y+T(s*.3)*3,obtoc?Math.cos(a):2*U(s*.03)])}
+ for(s=5;s<b.length-8;s+=6+Math.floor(r()*11)){var u=r()<.68?1:-1,l=(22+r()*r()*95)*Math.max(.45,k);
+  v.push([s,vyhonek(r,b[s][0],b[s][1],-1.57+u*(.65+r()*.85),u>0?l:l*.4,Math.max(.8,w*(.16+r()*.2)),l>50?1:0)])}
+ return {b:b,v:v,w:w,od:od,barva:barva}}
+function priprav(){strany=[['kl',1,7919],['kp',-1,104729]].map(function(o){var c=$(o[0]),w=c.clientWidth,h=c.clientHeight,r=nahoda(o[2]),k=Math.min(1,w/210),l=[],S=sum(r),m=Math.max(.45,k),maly=w<90;
+ c.width=w*DP;c.height=h*DP;
+ var cesta=function(y){return w*(.2+.09*S(y/230)+.045*S(y/83+9))};
+ l.push(pramen(r,h,k,cesta,0,0,17*m,0,BARVY[0]));
+ l.push(pramen(r,h,k,cesta,w*.02,w*.14,8*m,.05,BARVY[2]));
+ l.push(pramen(r,h,k,cesta,w*.09,w*.17,6*m,.2,BARVY[1]));
+ if(!maly){l.push(pramen(r,h,k,cesta,w*.2,w*.13,4*m,.38,BARVY[2]));l.push(pramen(r,h,k,cesta,-w*.07,w*.07,7*m,.12,BARVY[1]))}
+ return {x:c.getContext('2d'),w:w,h:h,z:o[1],l:l,k:k}});kresli(ted)}
+function cara(x,p,n,w,barva){ // zuzujici se linka po castech
+ for(var pas=0;pas<2;pas++){x.strokeStyle=barva[pas];for(var c=0;c<3;c++){var a=Math.floor(n*c/3),b=Math.min(n,Math.floor(n*(c+1)/3)+1);if(b-a<1)continue;
+  x.beginPath();x.moveTo(p[a][0],p[a][1]);for(var i=a+1;i<=b&&i<p.length;i++)x.lineTo(p[i][0],p[i][1]);x.lineWidth=Math.max(.45,w*(1-c*.36))*(pas?.7:1)+(pas?0:1.1);x.stroke()}}}
+function vetev(x,V,q,barva){var n=Math.min(V.p.length-1,Math.ceil(q));if(n<1)return;cara(x,V.p,n,V.w,barva);V.d.forEach(function(D){if(q>D[0])vetev(x,D[1],q-D[0],barva)})}
+function kresli(p){strany.forEach(function(S){var x=S.x;x.setTransform(S.z*DP,0,0,DP,S.z<0?S.w*DP:0,0);x.clearRect(0,0,S.w,S.h);var kus=[];x.lineCap='round';x.lineJoin='round';
+ S.l.forEach(function(K){var g=(p-K.od)/.45;if(g<=0)return;var N=K.b.length,m=Math.min(1.15,g)*N,sil=.6+.4*Math.min(1,g/2);
+  K.v.forEach(function(V){var q=(m-V[0]-4)*1.3;if(q>0)vetev(x,V[1],q,K.barva)});
+  for(var i=0;i<Math.min(N-3,m);i+=2){var sir=K.w*sil*Math.min(1,Math.sqrt(Math.max(0,(m-i)/(N*.5))))*(1-.45*i/N)*(1+.13*Math.sin(i*.37+K.od*40));if(sir>.5)kus.push([K.b[i][2],K,i,sir])}});
+ kus.sort(function(a,b){return a[0]-b[0]});
+ kus.forEach(function(q){var B=q[1].b,i=q[2],s=q[3],a=B[i],b=B[i+1],c=B[i+2],d=B[i+3],e=[(c[0]+d[0])/2,(c[1]+d[1])/2],o=q[1].barva;
+  function t(st,sir,po){x.beginPath();x.moveTo(a[0]+po,a[1]);x.quadraticCurveTo(b[0]+po,b[1],e[0]+po,e[1]);x.strokeStyle=st;x.lineWidth=sir;x.stroke()}
+  x.lineCap='butt';t('#36240f',s+1.6,0);x.lineCap='round';t(o[0],s,0);t(o[1],s*.68,-s*.11);t(o[2],s*.2,-s*.25);if(s>7)t(o[0],s*.07,s*.12)})})}
+function posun(){var y=scrollY,v=innerHeight,m=Math.min(1,Math.max(0,(y-v*.12)/(v*.6)));
+ $('mlha').style.opacity=m;$('mlha').style.transform='scale('+(1.02+.12*Math.min(1,y/(document.documentElement.scrollHeight-v)))+')';
+ if(m>=1){if(!f.paused)f.pause()}else if(f.paused)hraj();
+ cil=Math.max(0,(y-v*.06)/(document.documentElement.scrollHeight-v))*1.06;if(!bezi){bezi=1;requestAnimationFrame(krok)}}
+function krok(){var d=cil-ted;ted=klid.matches||Math.abs(d)<.0004?cil:ted+d*.11;kresli(ted);if(ted!==cil)requestAnimationFrame(krok);else bezi=0}
+var sir=0;function velikost(){if(innerWidth===sir&&matchMedia('(hover:none)').matches)return;sir=innerWidth;priprav();posun()}
+window.kresliT=function(p){kresli(p);strany[0].x.getImageData(0,0,1,1)};
+addEventListener('scroll',posun,{passive:true});addEventListener('resize',velikost);velikost();
 // menu
 var t=$('menu-tl'),n=$('menu');
 function menu(o){n.classList.toggle('otevrene',o);t.setAttribute('aria-expanded',o);t.setAttribute('aria-label',o?'Zavřít menu':'Otevřít menu')}
