@@ -32,7 +32,7 @@ a{color:var(--z)}a:hover{opacity:.82}summary::marker{color:var(--z)}
 /* scena: video pres celou obrazovku, pri posunu se rozostri */
 #scena{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-2;overflow:hidden;background:#f7f5f3}
 #film,#mlha{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#mlha{background:url(media/pozadi.jpg?v=20261222d) center/cover;opacity:0;will-change:opacity,transform}
+#mlha{background:url(media/pozadi.jpg?v=20261222e) center/cover;opacity:0;will-change:opacity,transform}
 .koreny{position:fixed;top:0;height:100vh;height:100lvh;width:var(--kw);z-index:-1;pointer-events:none}
 :root{--kw:210px}#kl{left:0}#kp{right:0}
 /* uvod */
@@ -44,13 +44,14 @@ a{color:var(--z)}a:hover{opacity:.82}summary::marker{color:var(--z)}
 /* vsechno jako kresba tuzkou */
 body{background:#f4f2ec url(media/zrno.png)}
 .list,.tz,[data-obdobi][aria-pressed]{box-shadow:none!important}
-.list{position:relative;box-sizing:border-box;border:0!important;border-radius:var(--r,30px);background:var(--ram,linear-gradient(transparent,transparent)) 0 0/100% 100% no-repeat,url(media/zrno.png),rgba(246,244,238,.93)!important}
+.list{position:relative;box-sizing:border-box;border:0!important;border-radius:var(--r,30px);background:var(--ram,linear-gradient(transparent,transparent)) 0 0/100% 100% no-repeat,url(media/zrno.png),rgba(246,244,238,.83)!important}
 section.list{width:min(1180px,calc(100% - 200px));margin:0 auto 56px;padding:64px clamp(28px,4.6vw,68px)!important;scroll-margin-top:28px}
 #hlavicka{--r:999px;position:relative!important;width:min(1240px,calc(100% - 48px));margin:20px auto 0;padding:8px 10px 8px 14px!important;box-sizing:border-box}
 #paticka{width:min(1180px,calc(100% - 200px));margin:0 auto 32px}
 #paticka,#paticka *{color:#2b2a28!important}
 #hlavicka img{filter:grayscale(1) contrast(1.35);mix-blend-mode:multiply}
 h1,h2{background:url(media/tuha.png);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-stroke:.5px rgba(43,42,40,.85);padding-bottom:.08em}
+#lista.list{background:var(--ram) 0 0/100% 100% no-repeat,#f6f4ee!important}
 /* tlacitka, karty a pole: ram (a vyplnenou plochu) kresli tuzka.js */
 .tz:not(.list){border-color:transparent!important;background:var(--ram,linear-gradient(transparent,transparent)) 0 0/100% 100% no-repeat,transparent!important}
 a.tz,button.tz{border-radius:999px!important}
@@ -91,7 +92,7 @@ x-kresba b{inset:-4px;background:var(--ram) 0 0/100% 100% no-repeat}
 #menu.otevrene a+a{border-top:1px solid rgba(43,42,40,.2)}
 }
 @media(max-width:700px){
-:root{--kw:46px}.koreny{z-index:3}#mlha{background-image:url(media/pozadi-m.jpg?v=20261222d)}
+:root{--kw:46px}.koreny{z-index:3}#mlha{background-image:url(media/pozadi-m.jpg?v=20261222e)}
 section.list,#paticka{width:calc(100% - 36px);margin-bottom:26px}#hlavicka{width:auto}
 #uvod>div{padding:12px 20px 14vh!important;gap:18px!important}#uvod>div::before{width:150vw;height:84%;background:rgba(250,248,246,.6)}
 #prokoho a,#reference figure,#kontakt form,#realizace>div>div:nth-child(2)>div{border-radius:22px!important}#realizace figure img,#onas img,#rok img,[data-picture-slot]{border-radius:18px}
@@ -130,7 +131,7 @@ h2+p{font-size:16px!important}
 </style>
 </head>
 <body>
-<div id="scena" aria-hidden="true"><video id="film" muted loop playsinline data-v="20261222d"></video><div id="mlha"></div></div><canvas class="koreny" id="kl" aria-hidden="true"></canvas><canvas class="koreny" id="kp" aria-hidden="true"></canvas><section id="uvod" style="position: relative; overflow: hidden; background: #f4f2ec; min-height: 1040px; aspect-ratio: 1440 / 1040; display: flex; flex-direction: column;">
+<div id="scena" aria-hidden="true"><video id="film" muted loop playsinline data-v="20261222e"></video><div id="mlha"></div></div><canvas class="koreny" id="kl" aria-hidden="true"></canvas><canvas class="koreny" id="kp" aria-hidden="true"></canvas><section id="uvod" style="position: relative; overflow: hidden; background: #f4f2ec; min-height: 1040px; aspect-ratio: 1440 / 1040; display: flex; flex-direction: column;">
 
 <header id="hlavicka" style="position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 20px clamp(20px, 5.5vw, 80px);"><a href="#uvod" style="display: inline-flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; color: #2b2a28; text-decoration: none; white-space: nowrap;"><img src="media/logo.png" alt="Logo Zahrady a terény" style="display: block; box-sizing: border-box; object-fit: cover; width: 56px; height: 56px;">AGRO zahrady</a><nav id="menu" aria-label="Hlavní menu" style="display: flex; flex-wrap: wrap; gap: 4px 28px;"><a href="#sluzby" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #2b2a28; text-decoration: none;">Služby</a><a href="#realizace" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #2b2a28; text-decoration: none;">Realizace</a><a href="#rok" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #2b2a28; text-decoration: none;">Zahrada v roce</a><a href="#postup" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #2b2a28; text-decoration: none;">Jak pracujeme</a><a href="#onas" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #2b2a28; text-decoration: none;">O nás</a><a href="#kontakt" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #2b2a28; text-decoration: none;">Kontakt</a></nav><a href="tel:+420775099412" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 24px; border: 1.5px solid #2b2a28; border-radius: 6px; font-size: 16px; font-weight: 600; color: #2b2a28; text-decoration: none;">775 099 412</a><button type="button" id="menu-tl" aria-label="Otevřít menu" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5h18M2 11h18M2 17h18"/></svg></button></header>
 <div style="position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; gap: 22px; padding: 22px 40px 0; color: #2b2a28;">
@@ -264,6 +265,7 @@ function priprav(){strany=[['kl',1,7919],['kp',-1,104729]].map(function(o){var c
  var st={x:c.getContext('2d'),w:w,h:h,z:o[1],l:l,kvety:[],listy:[]};ozdoby(r,st,k);return st});kresli(ted)}
 function cara(x,pts,w,a){x.globalAlpha=a;x.lineWidth=w;x.beginPath();x.moveTo(pts[0][0],pts[0][1]);for(var i=1;i<pts.length;i++)x.lineTo(pts[i][0],pts[i][1]);x.stroke()}
 function vetev(x,V,q){var n=Math.min(V.p.length-1,Math.ceil(q));if(n<1)return;var p=V.p.slice(0,n+1),pul=Math.floor(n*.55)+1;
+ x.strokeStyle=PAP;cara(x,p,Math.max(.9,V.w*.8)+2.6,.75);x.strokeStyle=TUZ;
  cara(x,p.slice(0,pul+1),Math.max(.9,V.w*.8),.85);if(n>pul)cara(x,p.slice(pul),.9,.8);
  cara(x,p.map(function(P,i){return [P[0]+V.j[i][0],P[1]+V.j[i][1]]}),.55,.45);
  V.d.forEach(function(D){if(q>D[0])vetev(x,D[1],q-D[0])})}
