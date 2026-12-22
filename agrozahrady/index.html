@@ -32,9 +32,7 @@ a{color:var(--z)}a:hover{opacity:.82}summary::marker{color:var(--z)}
 /* scena: video pres celou obrazovku, pri posunu se rozostri */
 #scena{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-2;overflow:hidden;background:#f7f5f3}
 #film,#mlha{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#mlha{background:url(media/pozadi.jpg?v=20261222h) center/cover;opacity:0;will-change:opacity,transform}
-.koreny{position:fixed;top:0;height:100vh;height:100lvh;width:var(--kw);z-index:-1;pointer-events:none}
-:root{--kw:210px}#kl{left:0}#kp{right:0}
+#mlha{background:url(media/pozadi.jpg?v=20261222i) center/cover;opacity:0;will-change:opacity,transform}
 /* uvod */
 #uvod{background:none!important;overflow:visible!important;aspect-ratio:auto!important;min-height:100vh!important;min-height:100svh!important}
 #uvod>div{justify-content:center!important;padding:20px 24px 9vh!important;gap:24px!important}
@@ -77,6 +75,12 @@ x-kresba{position:absolute;pointer-events:none;display:block}
 x-kresba i,x-kresba b{position:absolute;inset:0;display:block}
 x-kresba i{background-size:cover;border-radius:6px;-webkit-mask-image:linear-gradient(115deg,transparent calc(var(--o,0)*150% - 30%),#000 calc(var(--o,0)*150%));mask-image:linear-gradient(115deg,transparent calc(var(--o,0)*150% - 30%),#000 calc(var(--o,0)*150%))}
 x-kresba b{inset:-4px;background:var(--ram) 0 0/100% 100% no-repeat}
+/* uponky: zadni za panely, predni jen mimo text */
+#rostliny-z,#rostliny-p{position:absolute;left:0;top:0;width:100%;overflow:hidden;pointer-events:none}
+#rostliny-z svg,#rostliny-p svg{position:absolute;display:block;will-change:transform}
+#rostliny-z{z-index:-1}#rostliny-p{z-index:3}
+.tah{stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1000 1002;stroke-dashoffset:1001}
+.lis,.kv{transform:scale(0)}.spir{opacity:0}
 :focus-visible{outline:2px dashed #2b2a28!important;outline-offset:4px}
 /* misto sipky ryc, spickou nahoru vlevo jako kurzor; nad tim, na co se da kliknout, ma vyplneny list */
 @media(hover:hover) and (pointer:fine){
@@ -87,7 +91,7 @@ input:not([type=range]):not([type=file]),textarea{cursor:text}
 
 @media(min-width:1441px){#uvod{font-size:inherit}}
 @media(max-width:1100px){
-:root{--kw:56px}.koreny{z-index:3}section.list,#paticka{width:calc(100% - 96px)}
+section.list,#paticka{width:calc(100% - 96px)}
 #uvod{aspect-ratio:auto!important}
 #menu-tl{display:flex}
 #hlavicka{flex-wrap:nowrap!important}
@@ -97,7 +101,7 @@ input:not([type=range]):not([type=file]),textarea{cursor:text}
 #menu.otevrene a+a{border-top:1px solid rgba(43,42,40,.2)}
 }
 @media(max-width:700px){
-:root{--kw:46px}.koreny{z-index:3}#mlha{background-image:url(media/pozadi-m.jpg?v=20261222h)}
+#mlha{background-image:url(media/pozadi-m.jpg?v=20261222i)}
 section.list,#paticka{width:calc(100% - 36px);margin-bottom:26px}#hlavicka{width:auto}
 #uvod>div{padding:12px 20px 14vh!important;gap:18px!important}#uvod>div::before{width:150vw;height:84%;background:rgba(250,248,246,.6)}
 #prokoho a,#reference figure,#kontakt form,#realizace>div>div:nth-child(2)>div{border-radius:22px!important}#realizace figure img,#onas img,#rok img,[data-picture-slot]{border-radius:18px}
@@ -137,7 +141,7 @@ h2+p{font-size:16px!important}
 </style>
 </head>
 <body>
-<div id="scena" aria-hidden="true"><video id="film" muted loop playsinline data-v="20261222h"></video><div id="mlha"></div></div><canvas class="koreny" id="kl" aria-hidden="true"></canvas><canvas class="koreny" id="kp" aria-hidden="true"></canvas><section id="uvod" style="position: relative; overflow: hidden; background: #f4f2ec; min-height: 1040px; aspect-ratio: 1440 / 1040; display: flex; flex-direction: column;">
+<div id="scena" aria-hidden="true"><video id="film" muted loop playsinline data-v="20261222i"></video><div id="mlha"></div></div><section id="uvod" style="position: relative; overflow: hidden; background: #f4f2ec; min-height: 1040px; aspect-ratio: 1440 / 1040; display: flex; flex-direction: column;">
 
 <header id="hlavicka" style="position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 20px clamp(20px, 5.5vw, 80px);"><a href="#uvod" style="display: inline-flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; color: #2b2a28; text-decoration: none; white-space: nowrap;"><img src="media/logo.png" alt="Logo Zahrady a terény" style="display: block; box-sizing: border-box; object-fit: cover; width: 56px; height: 56px;">AGRO zahrady</a><nav id="menu" aria-label="Hlavní menu" style="display: flex; flex-wrap: wrap; gap: 4px 28px;"><a href="#sluzby" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #2b2a28; text-decoration: none;">Služby</a><a href="#realizace" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #2b2a28; text-decoration: none;">Realizace</a><a href="#rok" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #2b2a28; text-decoration: none;">Zahrada v roce</a><a href="#postup" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #2b2a28; text-decoration: none;">Jak pracujeme</a><a href="#onas" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #2b2a28; text-decoration: none;">O nás</a><a href="#kontakt" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #2b2a28; text-decoration: none;">Kontakt</a></nav><a href="tel:+420775099412" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 24px; border: 1.5px solid #2b2a28; border-radius: 6px; font-size: 16px; font-weight: 600; color: #2b2a28; text-decoration: none;">775 099 412</a><button type="button" id="menu-tl" aria-label="Otevřít menu" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5h18M2 11h18M2 17h18"/></svg></button></header>
 <div style="position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; gap: 22px; padding: 22px 40px 0; color: #2b2a28;">
@@ -237,39 +241,81 @@ document.querySelectorAll('section img[src^="media/"]').forEach(function(img,n){
   if(w&&h)o.lastChild.style.setProperty('--ram',kresbaRamu(w+8,h+8,{r:8},500+n*13))}
  new ResizeObserver(sedni).observe(img);new ResizeObserver(sedni).observe(rod);fotky.push([img,o])});
 function vybarvi(){var v=innerHeight;fotky.forEach(function(q){var t=q[0].getBoundingClientRect().top;q[1].style.setProperty('--o',Math.min(1,Math.max(0,(v*.66-t)/(v*.46))).toFixed(3))})}
-// vetvicky po krajich: tenke proplétajici se upony bez zakonceni, pri posunu splhaji a rozvijeji listky
-var DP=Math.min(devicePixelRatio||1,2),strany=[],cil=0,ted=0,bezi=0,TUZ='#2b2a28',PAP='#f6f4ee',PI2=6.2832;
+// uponky tuzkou pres celou stranku: po krajich splhaji a v mezerach mezi sekcemi se proplétaji napric; pri posunu rostou, listi a kvetou
+var TUZ='#2b2a28',PAP='#f6f4ee',PI2=6.2832,NS='http://www.w3.org/2000/svg',tahy=[],zada,predek;
 function meze(v){return v<0?0:v>1?1:v}
-function cara(x,b,i,j,w,a){ // usek linky tuzkou, pod nim svetly lem: kde se upony krizi, horni prekryje spodni
- x.beginPath();x.moveTo(b[i][0],b[i][1]);for(var k=i+1;k<=j;k++)x.lineTo(b[k][0],b[k][1]);
- x.lineCap='butt';x.strokeStyle=PAP;x.globalAlpha=.75;x.lineWidth=w+2.6;x.stroke();x.lineCap='round';x.strokeStyle=TUZ;x.globalAlpha=a;x.lineWidth=w;x.stroke()}
-function priprav(){strany=[['kl',1,7919],['kp',-1,104729]].map(function(o){var c=document.getElementById(o[0]),w=c.clientWidth,h=c.clientHeight,R=nahoda(o[2]),maly=w<90,sv=document.documentElement.clientWidth,
- lim=maly?w-3:Math.min(w-3,(sv-Math.min(1180,sv-200))/2-5),sir=maly?Math.min(lim,34):Math.min(lim,150),Z=sum(R),upony=[],listy=[];
- c.width=w*DP;c.height=h*DP;
- for(var k=0,poc=maly?4:7;k<poc;k++){var S=sum(R),T=sum(R),A=sir*(.1+R()*.26),L=150+R()*240,f=R()*PI2,stred=sir*(.28+R()*.24),b=[],z=[],a=f;
-  for(var s=0,y=h+40;y>=-40;s++,y-=5){a+=5/L*PI2*(1+.3*S(s*.025));b.push([stred+Z(s*5/230)*sir*.07+Math.sin(a)*A*(.75+.35*T(s*.04))+S(s*.13)*1.8,y]);z.push(Math.cos(a)+k*.013)}
-  var u={b:b,z:z,w:k?.7+R()*.6:1.7,a:k?.72+R()*.2:.92,od:k*.022};upony.push(u);
-  for(var i=4+Math.floor(R()*20);i<b.length-3;i+=Math.floor((maly?34:19)+R()*(maly?24:22))){
-   var sm=Math.atan2(b[i+1][1]-b[i][1],b[i+1][0]-b[i][0])+(R()<.5?-1:1)*(.65+R()*.55),l=maly?4.5+R()*2.5:7+R()*6,ob=[];
-   for(var q=0;q<=20;q++){var t=q<=10?q/10:(20-q)/10,bok=Math.sin(Math.PI*t)*l*.3*(q<=10?1:-1);ob.push([b[i][0]+Math.cos(sm)*l*t-Math.sin(sm)*bok,b[i][1]+Math.sin(sm)*l*t+Math.cos(sm)*bok])}
-   ob.push([b[i][0]+Math.cos(sm)*l*.72,b[i][1]+Math.sin(sm)*l*.72]);
-   listy.push({b:ob,t0:Math.max(u.od+.3*i/b.length+.02,.04+R()*.82)})}}
- return {x:c.getContext('2d'),w:w,h:h,z:o[1],upony:upony,listy:listy}});kresli(ted)}
-function kresli(p){strany.forEach(function(S){var x=S.x;x.setTransform(S.z*DP,0,0,DP,S.z<0?S.w*DP:0,0);x.clearRect(0,0,S.w,S.h);x.lineJoin='round';
- var kusy=[];S.upony.forEach(function(u){var m=Math.floor(meze((p-u.od)/.3)*u.b.length);for(var i=0;i<m-1;i+=6){var j=Math.min(i+6,m-1);kusy.push([u.z[i+3<m?i+3:i],u,i,j])}});
- kusy.sort(function(a,b){return a[0]-b[0]});kusy.forEach(function(q){cara(x,q[1].b,q[2],q[3],q[1].w,q[1].a)});
- S.listy.forEach(function(l){var f=meze((p-l.t0)/.07);if(f>0){var n=Math.max(2,Math.ceil(f*l.b.length));
-  if(f>.9){x.beginPath();x.moveTo(l.b[0][0],l.b[0][1]);for(var k=1;k<21;k++)x.lineTo(l.b[k][0],l.b[k][1]);x.globalAlpha=.6;x.fillStyle=PAP;x.fill()}
-  cara(x,l.b,0,n-1,.75,.8)}});x.globalAlpha=1})}
+function uzel(n,a,rod){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(rod)rod.appendChild(e);return e}
+function draha(b,z){var d='M'+f1(b[0][0])+' '+f1(b[0][1]);for(var i=1;i<b.length-1;i++)d+=' Q'+f1(b[i][0])+' '+f1(b[i][1])+' '+f1((b[i][0]+b[i+1][0])/2)+' '+f1((b[i][1]+b[i+1][1])/2);var L=b[b.length-1];return d+' L'+f1(L[0])+' '+f1(L[1])+(z?'Z':'')}
+function list(l){ // list s rapikem, zilkou a zebry; spicka doprava
+ var s=l*.32,d='M0 0L'+f1(l*.22)+' 0C'+f1(l*.45)+' '+f1(-s*1.35)+' '+f1(l*.9)+' '+f1(-s*.9)+' '+f1(l*1.22)+' 0C'+f1(l*.9)+' '+f1(s*.95)+' '+f1(l*.45)+' '+f1(s*1.3)+' '+f1(l*.22)+' 0';
+ var z='M'+f1(l*.22)+' 0Q'+f1(l*.7)+' '+f1(-l*.04)+' '+f1(l*1.05)+' 0';for(var t=.42;t<.9;t+=.18)z+='M'+f1(l*t)+' 0l'+f1(l*.14)+' '+f1(-s*.55)+'M'+f1(l*t)+' 0l'+f1(l*.14)+' '+f1(s*.55);return [d,z]}
+function platky(R,r){var d='',z='';for(var n=0;n<5;n++){var a=n*PI2/5+(R()-.5)*.25,q=r*(.88+R()*.24),P=function(u,m){return f1(Math.cos(a+u)*q*m)+' '+f1(Math.sin(a+u)*q*m)};
+  d+='M0 0C'+P(-.62,.75)+' '+P(-.5,1.18)+' '+P(-.13,1.02)+'Q'+P(0,.86)+' '+P(.13,1.02)+'C'+P(.5,1.18)+' '+P(.62,.75)+' 0 0';
+  z+='M'+P(0,.22)+'L'+P(0,.55)+'M'+P(-.2,.25)+'L'+P(-.26,.46)+'M'+P(.2,.25)+'L'+P(.26,.46)}return [d,z]}
+function platno(vrstva,b){var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,W=document.documentElement.clientWidth;b.forEach(function(p){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});
+ x0=Math.floor(Math.max(0,x0-56));x1=Math.ceil(Math.min(W,x1+56));y0=Math.floor(y0-56);y1=Math.ceil(y1+56);
+ var s=uzel('svg',{viewBox:x0+' '+y0+' '+(x1-x0)+' '+(y1-y0),width:x1-x0,height:y1-y0},vrstva);s.style.left=x0+'px';s.style.top=y0+'px';return s}
+function tah(svg,b,w,a,info){var d=draha(b),g={fill:'none',pathLength:1000,'class':'tah',d:d};
+ var lem=uzel('path',g,svg);lem.setAttribute('stroke',PAP);lem.setAttribute('stroke-width',w+2.6);lem.setAttribute('opacity',.75);lem.style.strokeLinecap='butt';
+ var p=uzel('path',g,svg);p.setAttribute('stroke',TUZ);p.setAttribute('stroke-width',w);p.setAttribute('opacity',a);
+ info.cary=[lem,p];info.veci=[];tahy.push(info);return info}
+function misto(svg,x,y,uhel,trida){var g=uzel('g',{transform:'translate('+f1(x)+' '+f1(y)+') rotate('+f1(uhel*57.3)+')'},svg);return uzel('g',{'class':trida},g)}
+function porost(R,svg,T,b,o){ // listy, kvitky, poupata a uponove spiraly podel tahu
+ var cel=0,dl=[0];for(var i=1;i<b.length;i++){cel+=Math.hypot(b[i][0]-b[i-1][0],b[i][1]-b[i-1][1]);dl.push(cel)}
+ function bod(s){var i=1;while(i<b.length-1&&dl[i]<s)i++;var t=(s-dl[i-1])/(dl[i]-dl[i-1]||1);return [b[i-1][0]+(b[i][0]-b[i-1][0])*t,b[i-1][1]+(b[i][1]-b[i-1][1])*t,Math.atan2(b[i][1]-b[i-1][1],b[i][0]-b[i-1][0])]}
+ var strana=1;
+ for(var s=8+R()*o.list;s<cel-6;s+=o.list*(.55+R()*.9)){var P=bod(s),u=P[2]+(strana=-strana)*(.6+R()*.75),L=list(o.vel*(.65+R()*.7)),g=misto(svg,P[0],P[1],u,'lis');
+  uzel('path',{d:L[0]+L[1],fill:PAP,'fill-opacity':.82,stroke:TUZ,'stroke-width':.85,opacity:.9},g);T.veci.push([s/cel,g])}
+ for(var s=o.kvet*(.3+R()*.6);s<cel-10;s+=o.kvet*(.6+R()*.8)){var P=bod(s),u=P[2]+(R()<.5?-1:1)*(1.2+R()*.6),st=o.r*(.7+R()*.9),x=P[0]+Math.cos(u)*st,y=P[1]+Math.sin(u)*st;
+  var sg=misto(svg,P[0],P[1],u,'lis');uzel('path',{d:'M0 0Q'+f1(st*.5)+' '+f1(st*.22)+' '+f1(st)+' 0',fill:'none',stroke:TUZ,'stroke-width':.9},sg);T.veci.push([s/cel,sg]);
+  var r=o.r*(.7+R()*.55),K=platky(R,r),g=misto(svg,x,y,R()*PI2,'kv');
+  uzel('path',{d:K[0]+K[1],fill:PAP,'fill-opacity':.94,stroke:TUZ,'stroke-width':.95},g);
+  uzel('circle',{r:f1(r*.16),fill:PAP,stroke:TUZ,'stroke-width':1},g);T.veci.push([Math.min(1,(s+14)/cel),g])}
+ for(var s=o.spir*(.3+R());s<cel-20;s+=o.spir*(.7+R()*.8)){var P=bod(s),g0=P[2]+(R()<.5?-1:1)*(.8+R()*.5),t=[[P[0],P[1]]],n=20+Math.floor(R()*9),toc=(g0>P[2]?1:-1);
+  for(var q=1;q<=n;q++){g0+=toc*(.04+Math.pow(q/n,3)*.55);var k=o.vel*.22*(1-.55*q/n);t.push([t[q-1][0]+Math.cos(g0)*k,t[q-1][1]+Math.sin(g0)*k])}
+  var sg=misto(svg,0,0,0,'spir');uzel('path',{d:draha(t),fill:'none',stroke:TUZ,'stroke-width':.8,opacity:.8},sg);T.veci.push([s/cel,sg])}}
+function postav(){var doc=document.documentElement,W=doc.clientWidth,v=innerHeight,maly=W<=700,uz=document.body;
+ if(!zada){[zada,predek]=['rostliny-z','rostliny-p'].map(function(id){var d=document.createElement('div');d.id=id;d.setAttribute('aria-hidden','true');uz.appendChild(d);return d})}
+ zada.style.height=predek.style.height='0px';zada.textContent=predek.textContent='';tahy=[];
+ var sek=[].map.call(document.querySelectorAll('section[id]:not(#uvod),#paticka'),function(e){var r=e.getBoundingClientRect(),c=getComputedStyle(e);return {a:r.top+scrollY,b:r.bottom+scrollY,x:r.left,pa:parseFloat(c.paddingTop),pb:parseFloat(c.paddingBottom)}});
+ if(!sek.length)return;var H=doc.scrollHeight,maxY=H-v;zada.style.height=predek.style.height=H+'px';
+ var okraj=sek[0].x,o={list:maly?44:52,vel:maly?8.5:14,kvet:maly?190:170,r:maly?6.5:11,spir:maly?260:230};
+ // po krajich: dva proplétajici se uponky na kazde strane
+ var y0=sek[0].a-40,y1=sek[sek.length-1].b-10;
+ [1,-1].forEach(function(str,n){var R=nahoda(7919+n*104729),stred=maly?9:Math.min(70,okraj*.46),A=maly?7:Math.min(46,okraj*.34),oo={list:maly?58:62,vel:o.vel,kvet:maly?230:210,r:o.r,spir:o.spir};
+  for(var k=0;k<2;k++){var S=sum(R),L=240+R()*130,f=k*3.14+R(),b=[];
+   for(var y=y0,i=0;y<=y1;y+=18,i++){var x=stred+Math.sin(y/L*PI2+f)*A*(.75+.3*S(i*.09))+S(i*.23)*(maly?2:7);b.push([str>0?x:W-x,y])}
+   for(var j=0;j<b.length-1;j+=28){var kus=b.slice(j,j+29),sv=platno(predek,kus),T=tah(sv,kus,k?1:1.6,.9,{typ:'kraj',y0:kus[0][1],y1:kus[kus.length-1][1]});porost(R,sv,T,kus,oo)}}});
+ // napric: v mezere mezi sekcemi spletenec, ktery neprejde pres text; jeden uponek vede za panely
+ for(var i=0;i<sek.length;i++){var R=nahoda(31+i*7717),P=sek[i-1],N=sek[i],yb=i?(P.b+N.a)/2:N.a+4,
+   pul=Math.max(22,(i?(N.a-P.b)/2+Math.min(P.pb,N.pa):Math.min(40,N.pa))-(maly?9:18)),dir=i%2?1:-1,f0=R()*PI2,L0=(maly?250:520)+R()*(maly?130:260);
+  for(var k=0,poc=maly?2:3;k<poc;k++){var vzadu=k===poc-1&&i>0,A=pul*(vzadu?1.9:.46),S=sum(R),f=f0+k*PI2/3,L=L0*(1+(R()-.5)*.3),b=[],krok=maly?14:24;
+   for(var x=-30,j=0;x<=W+30;x+=krok,j++){var y=yb+Math.sin(x/L*PI2+f)*A+Math.sin(x/(L*.41)+f*2)*A*.28+dir*(x/W-.5)*pul*.45+S(j*.21)*4;
+    if(!vzadu)y=Math.max(yb-pul*.82,Math.min(yb+pul*.82,y));b.push([x,y])}
+   if(dir<0)b.reverse();var od=Math.min(yb-v*.95,maxY-v*.35),dox=Math.min(yb-v*.42,maxY-4);
+   var sv=platno(vzadu?zada:predek,b),T=tah(sv,b,k?1.05:1.7,.9,{typ:'pres',od:od+k*v*.05,dox:Math.max(dox,od+60)});
+   porost(R,sv,T,b,{list:o.list,vel:o.vel*(vzadu?1.15:1),kvet:o.kvet*(vzadu?1.6:1),r:o.r,spir:o.spir})}}
+ }
+var stav=-1;
+function rust(vse){var y=scrollY,v=innerHeight;tahy.forEach(function(T){
+ var p=vse?1:T.typ==='kraj'?meze((y+v*.93-T.y0)/(T.y1-T.y0)):meze((y-T.od)/(T.dox-T.od));
+ if(p===T.p)return;T.p=p;var off=f1(1001-1001*p);T.cary.forEach(function(c){c.style.strokeDashoffset=off});
+ T.veci.forEach(function(q){var u=p>0?Math.round(meze((p*1.16-q[0])/.16)*10)/10:0;if(u===(q[2]||0))return;q[2]=u;var e=q[1],k=u*(2-u),c=e.getAttribute('class');
+  if(c==='spir')e.style.opacity=k;else e.style.transform=u===1?'none':'scale('+k+')'+(c==='kv'?' rotate('+Math.round((k-1)*90)+'deg)':'')})})}
+function prestav(){postav();rust(klid.matches)}
 var film=document.getElementById('film');
 function posun(){var y=scrollY,v=innerHeight,H=document.documentElement.scrollHeight-v,m=meze((y-v*.12)/(v*.6)),ml=document.getElementById('mlha');
  ml.style.opacity=m;ml.style.transform='scale('+(1.02+.12*Math.min(1,y/H))+')';
  if(m>=1){if(!film.paused)film.pause()}else if(film.paused)hraj();
- vybarvi();cil=Math.max(0,(y-v*.06)/H)*1.06;if(!bezi){bezi=1;requestAnimationFrame(krok)}}
-function krok(){var d=cil-ted;ted=klid.matches||Math.abs(d)<.0004?cil:ted+d*.11;kresli(ted);if(ted!==cil)requestAnimationFrame(krok);else bezi=0}
-var sirka=0;function velikost(){if(innerWidth===sirka&&matchMedia('(hover:none)').matches)return;sirka=innerWidth;priprav();posun()}
-window.kresliT=function(p){kresli(p);strany[0].x.getImageData(0,0,1,1)};
-addEventListener('scroll',posun,{passive:true});addEventListener('resize',velikost);velikost();
+ vybarvi();rust(klid.matches)}
+var sirka=0,cekam=0;function velikost(){if(innerWidth===sirka&&matchMedia('(hover:none)').matches)return;sirka=innerWidth;pozdeji()}
+function pozdeji(){clearTimeout(cekam);cekam=setTimeout(function(){prestav();posun()},180)}
+window.kresliT=function(){rust(true)};
+addEventListener('scroll',posun,{passive:true});addEventListener('resize',velikost);sirka=innerWidth;prestav();posun();
+// kdyz se zmeni vyska sekce (otevrena otazka, jine obdobi, nactene pismo), uponky se prepocitaji
+var vysky={};var strazce=new ResizeObserver(function(z){var zmena=false;z.forEach(function(q){var k=q.target.id,h=Math.round(q.target.offsetHeight);if(k in vysky&&vysky[k]!==h)zmena=true;vysky[k]=h});if(zmena)pozdeji()});
+document.querySelectorAll('section[id],#paticka').forEach(function(e){strazce.observe(e)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pozdeji);addEventListener('load',pozdeji);
 document.querySelectorAll('[data-obdobi]').forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){document.querySelectorAll('[data-obdobi]').forEach(ram);vybarvi()},0)})});
 
 // menu
