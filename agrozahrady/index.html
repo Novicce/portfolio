@@ -32,7 +32,7 @@ a{color:var(--z)}a:hover{opacity:.82}summary::marker{color:var(--z)}
 /* scena: video pres celou obrazovku, pri posunu se rozostri */
 #scena{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-2;overflow:hidden;background:#f7f5f3}
 #film,#mlha{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#mlha{background:url(media/pozadi.jpg?v=20261222e) center/cover;opacity:0;will-change:opacity,transform}
+#mlha{background:url(media/pozadi.jpg?v=20261222f) center/cover;opacity:0;will-change:opacity,transform}
 .koreny{position:fixed;top:0;height:100vh;height:100lvh;width:var(--kw);z-index:-1;pointer-events:none}
 :root{--kw:210px}#kl{left:0}#kp{right:0}
 /* uvod */
@@ -79,10 +79,16 @@ x-kresba i,x-kresba b{position:absolute;inset:0;display:block}
 x-kresba i{background-size:cover;border-radius:6px;-webkit-mask-image:linear-gradient(115deg,transparent calc(var(--o,0)*150% - 30%),#000 calc(var(--o,0)*150%));mask-image:linear-gradient(115deg,transparent calc(var(--o,0)*150% - 30%),#000 calc(var(--o,0)*150%))}
 x-kresba b{inset:-4px;background:var(--ram) 0 0/100% 100% no-repeat}
 :focus-visible{outline:2px dashed #2b2a28!important;outline-offset:4px}
+/* misto sipky ryc, spickou nahoru vlevo jako kurzor; nad tim, na co se da kliknout, ma vyplneny list */
+@media(hover:hover) and (pointer:fine){
+html,body{cursor:url(media/ryc.png) 2 2,auto;cursor:-webkit-image-set(url(media/ryc.png) 1x,url(media/ryc2.png) 2x) 2 2,auto}
+a[href],button,summary,label,select,input[type=range],input[type=file],input[type=range]::-webkit-slider-thumb,input[type=file]::file-selector-button{cursor:url(media/ryc-k.png) 2 2,pointer!important;cursor:-webkit-image-set(url(media/ryc-k.png) 1x,url(media/ryc-k2.png) 2x) 2 2,pointer!important}
+input:not([type=range]):not([type=file]),textarea{cursor:text}
+}
 
 @media(min-width:1441px){#uvod{font-size:inherit}}
 @media(max-width:1100px){
-:root{--kw:120px}section.list,#paticka{width:calc(100% - 96px)}
+:root{--kw:56px}.koreny{z-index:3}section.list,#paticka{width:calc(100% - 96px)}
 #uvod{aspect-ratio:auto!important}
 #menu-tl{display:flex}
 #hlavicka{flex-wrap:nowrap!important}
@@ -92,7 +98,7 @@ x-kresba b{inset:-4px;background:var(--ram) 0 0/100% 100% no-repeat}
 #menu.otevrene a+a{border-top:1px solid rgba(43,42,40,.2)}
 }
 @media(max-width:700px){
-:root{--kw:46px}.koreny{z-index:3}#mlha{background-image:url(media/pozadi-m.jpg?v=20261222e)}
+:root{--kw:46px}.koreny{z-index:3}#mlha{background-image:url(media/pozadi-m.jpg?v=20261222f)}
 section.list,#paticka{width:calc(100% - 36px);margin-bottom:26px}#hlavicka{width:auto}
 #uvod>div{padding:12px 20px 14vh!important;gap:18px!important}#uvod>div::before{width:150vw;height:84%;background:rgba(250,248,246,.6)}
 #prokoho a,#reference figure,#kontakt form,#realizace>div>div:nth-child(2)>div{border-radius:22px!important}#realizace figure img,#onas img,#rok img,[data-picture-slot]{border-radius:18px}
@@ -131,7 +137,7 @@ h2+p{font-size:16px!important}
 </style>
 </head>
 <body>
-<div id="scena" aria-hidden="true"><video id="film" muted loop playsinline data-v="20261222e"></video><div id="mlha"></div></div><canvas class="koreny" id="kl" aria-hidden="true"></canvas><canvas class="koreny" id="kp" aria-hidden="true"></canvas><section id="uvod" style="position: relative; overflow: hidden; background: #f4f2ec; min-height: 1040px; aspect-ratio: 1440 / 1040; display: flex; flex-direction: column;">
+<div id="scena" aria-hidden="true"><video id="film" muted loop playsinline data-v="20261222f"></video><div id="mlha"></div></div><canvas class="koreny" id="kl" aria-hidden="true"></canvas><canvas class="koreny" id="kp" aria-hidden="true"></canvas><section id="uvod" style="position: relative; overflow: hidden; background: #f4f2ec; min-height: 1040px; aspect-ratio: 1440 / 1040; display: flex; flex-direction: column;">
 
 <header id="hlavicka" style="position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 20px clamp(20px, 5.5vw, 80px);"><a href="#uvod" style="display: inline-flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; color: #2b2a28; text-decoration: none; white-space: nowrap;"><img src="media/logo.png" alt="Logo Zahrady a terény" style="display: block; box-sizing: border-box; object-fit: cover; width: 56px; height: 56px;">AGRO zahrady</a><nav id="menu" aria-label="Hlavní menu" style="display: flex; flex-wrap: wrap; gap: 4px 28px;"><a href="#sluzby" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #2b2a28; text-decoration: none;">Služby</a><a href="#realizace" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #2b2a28; text-decoration: none;">Realizace</a><a href="#rok" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #2b2a28; text-decoration: none;">Zahrada v roce</a><a href="#postup" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #2b2a28; text-decoration: none;">Jak pracujeme</a><a href="#onas" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #2b2a28; text-decoration: none;">O nás</a><a href="#kontakt" style="padding: 12px 0; font-size: 16px; font-weight: 600; color: #2b2a28; text-decoration: none;">Kontakt</a></nav><a href="tel:+420775099412" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 24px; border: 1.5px solid #2b2a28; border-radius: 6px; font-size: 16px; font-weight: 600; color: #2b2a28; text-decoration: none;">775 099 412</a><button type="button" id="menu-tl" aria-label="Otevřít menu" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5h18M2 11h18M2 17h18"/></svg></button></header>
 <div style="position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; gap: 22px; padding: 22px 40px 0; color: #2b2a28;">
@@ -231,77 +237,61 @@ document.querySelectorAll('section img[src^="media/"]').forEach(function(img,n){
   if(w&&h)o.lastChild.style.setProperty('--ram',kresbaRamu(w+8,h+8,{r:8},500+n*13))}
  new ResizeObserver(sedni).observe(img);new ResizeObserver(sedni).observe(rod);fotky.push([img,o])});
 function vybarvi(){var v=innerHeight;fotky.forEach(function(q){var t=q[0].getBoundingClientRect().top;q[1].style.setProperty('--o',Math.min(1,Math.max(0,(v*.66-t)/(v*.46))).toFixed(3))})}
-// vetvicky: splhaji po krajich, pri posunu rostou a kvetou
-var DP=Math.min(devicePixelRatio||1,2),strany=[],cil=0,ted=0,bezi=0,TUZ='#2b2a28',PAP='#f6f4ee';
+// vetvicky po krajich jako v planu zahradniho architekta: tenka linka a znacky rostlin, ktere se pri posunu dokresli a rozkvetou
+var DP=Math.min(devicePixelRatio||1,2),strany=[],cil=0,ted=0,bezi=0,TUZ='#2b2a28',PAP='#f6f4ee',PI2=6.2832;
 function meze(v){return v<0?0:v>1?1:v}
-function vyhonek(r,x,y,g,l,w,hl){var p=[[x,y]],n=Math.max(4,Math.round(l/4)),z=(r()-.5)*.1,stoc=(r()<.5?-1:1)*(.16+r()*.2),dal=[],S=sum(r),J=sum(r);
- for(var q=1;q<=n;q++){var t=q/n;g+=z+S(q*.45)*.22-(g+1.45)*.035+(t>.68?stoc*(t-.68)*3:0);p.push([p[q-1][0]+Math.cos(g)*4,p[q-1][1]+Math.sin(g)*4])
-  if(hl>0&&q>2&&q<n-3&&r()<.09)dal.push([q,vyhonek(r,p[q][0],p[q][1],g+(r()<.5?-1:1)*(.6+r()*.6),l*(.25+r()*.3),w*.6,hl-1)])}
- return {p:p,w:w,d:dal,j:p.map(function(_,i){return [J(i*.3)*1.3,J(i*.3+20)*1.3]})}}
-function pramen(r,h,k,cesta,odsad,obtoc,w,od){var b=[],v=[],S=sum(r),T=sum(r),U=sum(r),J=sum(r),a=r()*6.28,krok=7,L=(110+r()*90)*Math.max(.7,k);
- for(var s=0,y=h+40;y>-60;s++,y-=krok){a+=krok/(L*(1+.55*S(s*.045)));var o=obtoc*(.65+.5*T(s*.06));
-  b.push([cesta(y)+odsad+Math.sin(a)*o+U(s*.21)*4.5*k+S(s*.6)*1.4*k,y+T(s*.3)*3,obtoc?Math.cos(a):2*U(s*.03)])}
- b.forEach(function(B,i){var P=b[Math.max(0,i-1)],N=b[Math.min(b.length-1,i+1)],dx=N[0]-P[0],dy=N[1]-P[1],d=Math.hypot(dx,dy)||1;B[3]=-dy/d;B[4]=dx/d;B[5]=J(i*.55)*1.1;B[6]=J(i*.4+31)*1.6});
- for(s=5;s<b.length-8;s+=6+Math.floor(r()*11)){var u=r()<.68?1:-1,l=(22+r()*r()*95)*Math.max(.45,k);
-  v.push([s,vyhonek(r,b[s][0],b[s][1],-1.57+u*(.65+r()*.85),u>0?l:l*.4,Math.max(.9,w*(.13+r()*.14)),l>50?1:0)])}
- return {b:b,v:v,w:w,od:od}}
-function ozdoby(r,S,k){ // kvety a listy na vyhoncich; t0 = kdy se zacne otevirat
- var kv=Math.max(.68,k);
- S.l.forEach(function(K){var N=K.b.length;
-  function na(V,zaklad){var n=V.p.length-1,kdy=function(i){return K.od+.45*(zaklad+4+i/1.3)/N};
-   function kvet(i,vel){var P=V.p[i];if(P[0]<4||P[0]>S.w-6||P[1]<-10||P[1]>S.h+10)return;
-    var s=vel*kv,t0=Math.max(kdy(i),.06+r()*.78);S.kvety.push({x:P[0],y:P[1],s:s,rot:(r()-.5)*1.4,t0:t0,j:[r(),r(),r(),r(),r()]})}
-   if(r()<.8)kvet(n,11+r()*11);if(n>8&&r()<.45)kvet(Math.floor(n*(.35+r()*.4)),8+r()*7);
-   for(var i=3;i<n-1;i+=4+Math.floor(r()*6))if(r()<.55)S.listy.push({x:V.p[i][0],y:V.p[i][1],a:Math.atan2(V.p[i+1][1]-V.p[i][1],V.p[i+1][0]-V.p[i][0])+(r()<.5?-1:1)*(.7+r()*.5),s:(8+r()*9)*kv,t0:kdy(i)+r()*.06});
-   V.d.forEach(function(D){na(D[1],zaklad+D[0]/1.3)})}
-  K.v.forEach(function(V){na(V[1],V[0])})})}
-function priprav(){strany=[['kl',1,7919],['kp',-1,104729]].map(function(o){var c=document.getElementById(o[0]),w=c.clientWidth,h=c.clientHeight,r=nahoda(o[2]),k=Math.min(1,w/210),l=[],S=sum(r),m=Math.max(.45,k),maly=w<90;
+function pero(x,b,n,w,a){ // prvnich n bodu linky, pod ni svetly lem kvuli barevnemu podkladu
+ if(n<2)return;x.beginPath();x.moveTo(b[0][0],b[0][1]);for(var i=1;i<n;i++)x.lineTo(b[i][0],b[i][1]);
+ x.strokeStyle=PAP;x.globalAlpha=.6*a;x.lineWidth=w+2.2;x.stroke();x.strokeStyle=TUZ;x.globalAlpha=a;x.lineWidth=w;x.stroke()}
+function kruh(R,r,cx,cy,jit,od,delka){var S=sum(R),n=Math.max(14,Math.ceil(PI2*r/3.5)),b=[];
+ for(var i=0;i<=n*delka;i++){var a=od+i/n*PI2,q=r*(1+S(i*.16)*jit)+i/n*jit*r*.5;b.push([cx+Math.cos(a)*q,cy+Math.sin(a)*q])}return b}
+function usecka(a,b,prohnuti){var p=[],mx=(a[0]+b[0])/2-(b[1]-a[1])*prohnuti,my=(a[1]+b[1])/2+(b[0]-a[0])*prohnuti;
+ for(var i=0;i<=8;i++){var t=i/8,u=1-t;p.push([u*u*a[0]+2*u*t*mx+t*t*b[0],u*u*a[1]+2*u*t*my+t*t*b[1]])}return p}
+function pol(r,a){return [Math.cos(a)*r,Math.sin(a)*r]}
+function kvitek(c,R,x,y,s,od){var o=R()*PI2,b=[];for(var i=0;i<=40;i++){var a=i/40*PI2,q=s*(.45+.55*Math.abs(Math.sin(a*2.5)));b.push([x+Math.cos(a+o)*q,y+Math.sin(a+o)*q])}
+ c.push([b,od,od+.2,.8,.9]);c.push([kruh(R,Math.max(.6,s*.16),x,y,0,0,1),od+.15,od+.22,.8,.9])}
+var ZNACKY={
+ strom:function(R,r){var c=[],o=kruh(R,r,0,0,.025,R()*PI2,1.06);c.push([o,0,.45,1.15,.92]);c.push([kruh(R,r*.95,r*.02,-r*.02,.04,R()*PI2,.7),.12,.5,.6,.5]);
+  var n=5+Math.floor(R()*3),z=R()*PI2;for(var k=0;k<n;k++){var a=z+k*PI2/n+(R()-.5)*.4,l=r*(.68+R()*.24),kon=pol(l,a),st=pol(l*.5,a+(R()-.5)*.2),od=.34+k*.035;
+   c.push([usecka([0,0],kon,(R()-.5)*.16),od,od+.22,.9,.85]);c.push([usecka(st,pol(l*.8,a+(R()<.5?-.42:.42)),0),od+.16,od+.3,.7,.75])}
+  c.push([[[-5,0],[5,0]],.3,.34,.7,.8]);c.push([[[0,-5],[0,5]],.34,.38,.7,.8]);
+  for(var k=0;k<4;k++){var p=pol(r*(.5+R()*.34),z+k*1.7+R()*.6);kvitek(c,R,p[0],p[1],r*.13,.62+k*.05)}
+  return {c:c,vypln:o}},
+ ker:function(R,r){var c=[],n=Math.max(7,Math.round(PI2*r/9.5)),o=[],z=R()*PI2;
+  for(var i=0;i<=n*10;i++){var a=z+i/(n*10)*PI2,q=r*(.88+.2*Math.sqrt(Math.abs(Math.sin((i%10)/10*Math.PI))));o.push([Math.cos(a)*q,Math.sin(a)*q])}
+  c.push([o,0,.6,1.05,.9]);for(var k=0;k<3;k++){var a=z+k*2.1,p=pol(r*.42,a);c.push([kruh(R,r*.26,p[0],p[1],.05,a-1.2,.45),.4+k*.07,.6+k*.07,.7,.7])}
+  for(var k=0;k<3;k++){var p=pol(r*.45,z+1+k*2.1+R()*.4);kvitek(c,R,p[0],p[1],r*.17,.6+k*.08)}
+  return {c:c,vypln:o}},
+ trvalka:function(R,r){var c=[],z=R()*PI2,n=6;
+  for(var k=0;k<8;k++){var a=z+k*PI2/8;c.push([usecka(pol(r*.18,a),pol(r*(k%2?.62:.95),a),.04),k*.04,.2+k*.04,.8,.85])}
+  for(var k=0;k<n;k++){var p=pol(r*.95,z+.4+k*PI2/n);c.push([kruh(R,r*.3,p[0],p[1],.03,R()*PI2,1.04),.42+k*.07,.62+k*.07,.95,.88])}
+  c.push([kruh(R,r*.16,0,0,0,0,1),.3,.4,1,.9]);return {c:c}}};
+function priprav(){strany=[['kl',1,7919],['kp',-1,104729]].map(function(o){var c=document.getElementById(o[0]),w=c.clientWidth,h=c.clientHeight,R=nahoda(o[2]),S=sum(R),maly=w<90,sv=document.documentElement.clientWidth,lim=maly?w-3:Math.min(w-3,(sv-Math.min(1180,sv-200))/2-5);
  c.width=w*DP;c.height=h*DP;
- var cesta=function(y){return w*(.2+.09*S(y/230)+.045*S(y/83+9))};
- l.push(pramen(r,h,k,cesta,0,0,16*m,0));
- l.push(pramen(r,h,k,cesta,w*.02,w*.14,7*m,.05));
- l.push(pramen(r,h,k,cesta,w*.09,w*.17,5.5*m,.2));
- if(!maly){l.push(pramen(r,h,k,cesta,w*.2,w*.13,4*m,.38))}
- var st={x:c.getContext('2d'),w:w,h:h,z:o[1],l:l,kvety:[],listy:[]};ozdoby(r,st,k);return st});kresli(ted)}
-function cara(x,pts,w,a){x.globalAlpha=a;x.lineWidth=w;x.beginPath();x.moveTo(pts[0][0],pts[0][1]);for(var i=1;i<pts.length;i++)x.lineTo(pts[i][0],pts[i][1]);x.stroke()}
-function vetev(x,V,q){var n=Math.min(V.p.length-1,Math.ceil(q));if(n<1)return;var p=V.p.slice(0,n+1),pul=Math.floor(n*.55)+1;
- x.strokeStyle=PAP;cara(x,p,Math.max(.9,V.w*.8)+2.6,.75);x.strokeStyle=TUZ;
- cara(x,p.slice(0,pul+1),Math.max(.9,V.w*.8),.85);if(n>pul)cara(x,p.slice(pul),.9,.8);
- cara(x,p.map(function(P,i){return [P[0]+V.j[i][0],P[1]+V.j[i][1]]}),.55,.45);
- V.d.forEach(function(D){if(q>D[0])vetev(x,D[1],q-D[0])})}
-function kmen(x,K,i,j,sir){ // usek silneho kmene: dva obrysy a srafa na strane stinu
- var L=[],P=[],q,B,s;for(q=i;q<=j;q+=1){B=K.b[q];s=sir(q)/2;L.push([B[0]+B[3]*(s+B[5]*.6),B[1]+B[4]*(s+B[5]*.6)]);P.push([B[0]-B[3]*(s-B[5]*.6),B[1]-B[4]*(s-B[5]*.6)])}
- x.globalAlpha=.94;x.fillStyle=PAP;x.beginPath();x.moveTo(L[0][0],L[0][1]);for(q=1;q<L.length;q++)x.lineTo(L[q][0],L[q][1]);for(q=P.length-1;q>=0;q--)x.lineTo(P[q][0],P[q][1]);x.closePath();x.fill();
- x.globalAlpha=.42;x.lineWidth=.75;x.beginPath();
- for(q=0;q<L.length-1;q++){var a=K.b[i+q],m=.45+.2*Math.abs(a[5]);x.moveTo(P[q][0],P[q][1]);x.lineTo(P[q][0]+(L[q+1][0]-P[q][0])*m,P[q][1]+(L[q+1][1]-P[q][1])*m);
-  var mx=(P[q][0]+P[q+1][0])/2,my=(P[q][1]+P[q+1][1])/2;x.moveTo(mx,my);x.lineTo(mx+(L[q+1][0]-mx)*m*.7,my+(L[q+1][1]-my)*m*.7)}x.stroke();
- cara(x,L,1.1,.85);cara(x,P,1.35,.92);
- cara(x,L.map(function(p,n){var B=K.b[i+n];return [p[0]+B[6],p[1]+B[6]*.4]}),.55,.4)}
-function list(x,D,b){var s=D.s*b;x.save();x.translate(D.x,D.y);x.rotate(D.a);
- x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(s*.5,-s*.5,s*1.25,0);x.quadraticCurveTo(s*.55,s*.48,0,0);
- x.globalAlpha=.95;x.fillStyle=PAP;x.fill();x.globalAlpha=.82;x.lineWidth=.9;x.stroke();
- x.globalAlpha=.55;x.lineWidth=.6;x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(s*.55,-s*.06,s*1.05,0);for(var t=.3;t<.8;t+=.22){x.moveTo(s*t,-s*.02);x.lineTo(s*(t+.16),-s*.2);x.moveTo(s*t,0);x.lineTo(s*(t+.16),s*.18)}x.stroke();x.restore()}
-function kvet(x,F,b){var s=F.s*(.45+.55*meze(b*1.3));x.save();x.translate(F.x,F.y);x.rotate(F.rot);x.fillStyle=PAP;
- if(b<.34){var v=s*(.55+b);x.beginPath();x.moveTo(0,0);x.bezierCurveTo(-v*.6,-v*.3,-v*.35,-v,0,-v*1.15);x.bezierCurveTo(v*.35,-v,v*.6,-v*.3,0,0);x.globalAlpha=.95;x.fill();x.globalAlpha=.85;x.lineWidth=1;x.stroke();
-  x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(-v*.55,-v*.25,-v*.4,-v*.7);x.moveTo(0,0);x.quadraticCurveTo(v*.55,-v*.25,v*.4,-v*.7);x.moveTo(0,-v*.3);x.lineTo(v*.08,-v*.95);x.lineWidth=.7;x.stroke();x.restore();return}
- var o=meze((b-.34)/.66);o=o*(2-o);
- for(var n=0;n<5;n++){var a=-1.5708+(n-2)*1.2566*(.3+.7*o),len=s*(.8+.2*o)*(.9+F.j[n]*.22),d=.34+.3*o;
-  x.beginPath();x.moveTo(0,0);x.bezierCurveTo(Math.cos(a-d)*len*.8,Math.sin(a-d)*len*.8,Math.cos(a-d*.55)*len*1.15,Math.sin(a-d*.55)*len*1.15,Math.cos(a)*len*.92,Math.sin(a)*len*.92);
-  x.bezierCurveTo(Math.cos(a+d*.55)*len*1.15,Math.sin(a+d*.55)*len*1.15,Math.cos(a+d)*len*.8,Math.sin(a+d)*len*.8,0,0);
-  x.globalAlpha=.96;x.fill();x.globalAlpha=.85;x.lineWidth=1;x.stroke();
-  x.globalAlpha=.42;x.lineWidth=.6;x.beginPath();for(var m=-1;m<=1;m++){x.moveTo(Math.cos(a+m*.22)*len*.18,Math.sin(a+m*.22)*len*.18);x.lineTo(Math.cos(a+m*.2)*len*(m?.45:.62),Math.sin(a+m*.2)*len*(m?.45:.62))}
-  x.moveTo(Math.cos(a-d*.7)*len*.85+.8,Math.sin(a-d*.7)*len*.85+.8);x.quadraticCurveTo(Math.cos(a)*len*1.14,Math.sin(a)*len*1.14,Math.cos(a+d*.5)*len*.9+.8,Math.sin(a+d*.5)*len*.9+.8);x.stroke()}
- x.globalAlpha=.95;x.beginPath();x.arc(0,0,s*.17,0,6.283);x.fill();x.lineWidth=1;x.stroke();
- if(o>.4){x.lineWidth=.6;x.globalAlpha=.8*meze((o-.4)*2);x.fillStyle=TUZ;for(var n=0;n<7;n++){var a=n*.9+F.j[n%5],l=s*(.3+.14*F.j[(n+2)%5]);x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(a)*l,Math.sin(a)*l);x.stroke();x.beginPath();x.arc(Math.cos(a)*l,Math.sin(a)*l,s*.05+.3,0,6.283);x.fill()}}
- x.restore()}
-function kresli(p){strany.forEach(function(S){var x=S.x;x.setTransform(S.z*DP,0,0,DP,S.z<0?S.w*DP:0,0);x.clearRect(0,0,S.w,S.h);var kus=[];x.lineCap='round';x.lineJoin='round';x.strokeStyle=TUZ;
- S.l.forEach(function(K){var g=(p-K.od)/.45;if(g<=0)return;var N=K.b.length,m=Math.min(1.15,g)*N,sil=.6+.4*Math.min(1,g/2);
-  K.v.forEach(function(V){var q=(m-V[0]-4)*1.3;if(q>0)vetev(x,V[1],q)});
-  var sir=function(i){return K.w*sil*Math.min(1,Math.sqrt(Math.max(.02,(m-i)/(N*.5))))*(1-.45*i/N)*(1+.13*Math.sin(i*.37+K.od*40))};
-  var konec=Math.min(N-1,Math.floor(m));for(var i=0;i<konec;i+=4){var j=Math.min(i+4,konec);if(j>i)kus.push([K.b[i][2],K,i,j,sir])}});
- kus.sort(function(a,b){return a[0]-b[0]});kus.forEach(function(q){kmen(x,q[1],q[2],q[3],q[4])});
- S.listy.forEach(function(D){var b=meze((p-D.t0)/.07);if(b>0)list(x,D,b)});
- S.kvety.forEach(function(F){var b=meze((p-F.t0)/.14);if(b>0)kvet(x,F,b)});x.globalAlpha=1})}
+ var kmen=[],druhy=[],T=sum(R),cesta=function(y){return w*(maly?.2:.2)+S(y/190)*w*(maly?.07:.055)+S(y/71+9)*w*.015};
+ for(var y=h+40;y>=-40;y-=6){kmen.push([cesta(y),y]);druhy.push([cesta(y)+(maly?1.6:3)+T(y/120)*(maly?1.4:3.5),y])}
+ var st={x:c.getContext('2d'),w:w,h:h,z:o[1],kmen:kmen,druhy:druhy,vetve:[]},rada=o[1]>0?['strom','trvalka','ker','strom','ker','trvalka']:['ker','strom','trvalka','ker','trvalka','strom'],n=0;
+ for(var y=h-(o[1]>0?40:100);y>30;y-=(maly?92:128)+R()*(maly?30:44),n++){
+  var u=n%3===2?-1:1,druh=rada[n%6],i=Math.round((h+40-y)/6),a=kmen[Math.min(kmen.length-1,i)],
+   r=maly?(druh==='strom'?9+R()*2:7+R()*2):(druh==='strom'?21+R()*7:druh==='ker'?16+R()*5:11+R()*4),
+   l=maly?8+R()*6:(u>0?22+R()*26:14+R()*12),konec=[a[0]+u*l,a[1]-l*(.5+R()*.5)];if(u<0)r*=.7;
+  var dx=konec[0]-a[0],dy=konec[1]-a[1],d=Math.hypot(dx,dy),str=[konec[0]+dx/d*r*(druh==='trvalka'?1.25:.98),konec[1]+dy/d*r*(druh==='trvalka'?1.25:.98)];
+  var f=druh==='trvalka'?1.25:.98;if(str[0]+r*(f>1?1.25:1)>lim){str[0]=Math.max(a[0]+4,lim-r*(f>1?1.25:1));var ex=str[0]-a[0],ey=str[1]-a[1],ed=Math.hypot(ex,ey)||1;konec=[str[0]-ex/ed*r*f,str[1]-ey/ed*r*f]}
+  var vet=usecka(a,konec,-u*.18),list=null;
+  if(!maly){var m=vet[4],ua=Math.atan2(vet[5][1]-vet[3][1],vet[5][0]-vet[3][0])+(R()<.5?-1:1)*.9,ls=9+R()*6,ob=[];
+   for(var k=0;k<=20;k++){var t=k<=10?k/10:(20-k)/10,bok=Math.sin(Math.PI*t)*ls*.3*(k<=10?1:-1);ob.push([m[0]+Math.cos(ua)*ls*t-Math.sin(ua)*bok,m[1]+Math.sin(ua)*ls*t+Math.cos(ua)*bok])}
+   list=ob.concat([[m[0]+Math.cos(ua)*ls*.75,m[1]+Math.sin(ua)*ls*.75]])}
+  var zn=ZNACKY[druh](R,r),kdy=.45*(h+40-y)/(h+80);
+  st.vetve.push({i:i,vet:vet,list:list,x:str[0],y:str[1],zn:zn,t0:Math.max(kdy+.03,.05+R()*.76)})}
+ return st});kresli(ted)}
+function kresli(p){strany.forEach(function(S){var x=S.x;x.setTransform(S.z*DP,0,0,DP,S.z<0?S.w*DP:0,0);x.clearRect(0,0,S.w,S.h);x.lineCap='round';x.lineJoin='round';
+ var N=S.kmen.length,m=meze(p/.45)*N;
+ pero(x,S.kmen,Math.min(N,Math.floor(m)),1.55,.92);pero(x,S.druhy,Math.min(N,Math.floor(m*.93)),.6,.5);
+ S.vetve.forEach(function(V){var q=meze((m-V.i)/9);if(q<=0)return;pero(x,V.vet,Math.ceil(q*V.vet.length),1,.88);
+  if(V.list&&q>.6)pero(x,V.list,Math.ceil((q-.6)/.4*V.list.length),.8,.8);
+  var b=meze((p-V.t0)/.17);if(b<=0)return;x.save();x.translate(V.x,V.y);
+  if(V.zn.vypln){var o=V.zn.vypln;x.beginPath();x.moveTo(o[0][0],o[0][1]);for(var i=1;i<o.length;i++)x.lineTo(o[i][0],o[i][1]);x.globalAlpha=.55*meze(b*2.2);x.fillStyle=PAP;x.fill()}
+  V.zn.c.forEach(function(C){var f=meze((b-C[1])/(C[2]-C[1]));if(f>0)pero(x,C[0],Math.max(2,Math.ceil(f*C[0].length)),C[3],C[4])});x.restore()});x.globalAlpha=1})}
 var film=document.getElementById('film');
 function posun(){var y=scrollY,v=innerHeight,H=document.documentElement.scrollHeight-v,m=meze((y-v*.12)/(v*.6)),ml=document.getElementById('mlha');
  ml.style.opacity=m;ml.style.transform='scale('+(1.02+.12*Math.min(1,y/H))+')';
