@@ -40,7 +40,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
  #galerie > div:last-child{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  #galerie .g-vyska,#galerie .g-sirka{grid-column:span 2!important}
  #galerie .g-vyska{aspect-ratio:4/5!important;object-position:50% 38%}
- #galerie .g-sirka{aspect-ratio:16/9}
+ #galerie .g-sirka,#galerie video{aspect-ratio:16/9!important}
  #rezervace-form{grid-template-columns:1fr!important;padding:24px!important}
  #rezervace-form label{grid-column:auto!important}
  #rezervace h2{font-size:clamp(56px,15vw,104px)!important}
@@ -92,7 +92,7 @@ section[id]{scroll-margin-top:80px}
 
 <!-- HERO: celoplošné video -->
 <section style="position: relative; min-height: 900px; display: flex; flex-direction: column">
-<picture class="uvod-foto"><source media="(max-width:700px)" srcset="media/uvod-mobil.webp?v=20261222b"><img src="media/hero-poster-suv.jpg?v=20261222c" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%"></picture>
+<picture class="uvod-foto"><source media="(max-width:700px)" srcset="media/uvod-mobil.webp?v=20261222b"><img src="media/hero-poster.jpg?v=20261209k" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%"></picture>
 <canvas id="hero-c" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
 <div style="position: absolute; inset: 0; background: rgba(20,20,20,.35)"></div>
 <header id="lista" style="position: absolute; top: 0; left: 0; right: 0; z-index: 90; padding: 28px 5%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
@@ -199,6 +199,7 @@ section[id]{scroll-margin-top:80px}
 <a href="https://www.instagram.com/luckyhogaraz/" class="k" style="text-decoration: none; border-bottom: 3px solid var(--a); padding-bottom: 6px">@luckyhogaraz na Instagramu</a>
 </div>
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<video id="garaz-v" src="media/garaz.mp4" poster="media/garaz-poster.webp" muted loop playsinline preload="none" aria-label="Leštění černého SUV v garáži: celé auto a detail leštičky" style="grid-column: 1 / -1; aspect-ratio: 2 / 1; width: 100%; background: #1F1F1E; object-fit: cover; object-position: 50% 60%; display: block"></video>
 <img src="media/po.webp" alt="Černý sporťák se zrcadlovým leskem" loading="lazy" style="grid-column: span 2; grid-row: span 2; background: #3A3936; width: 100%; height: 100%; object-fit: cover; display: block">
 <img src="media/sedacka.webp" alt="Čištění kožené sedačky" loading="lazy" style="aspect-ratio: 1 / 1; background: #45433F; width: 100%; height: 100%; object-fit: cover; display: block">
 <img src="media/lesteni.webp" alt="Strojní leštění" loading="lazy" style="aspect-ratio: 1 / 1; background: #3A3936; width: 100%; height: 100%; object-fit: cover; display: block">
@@ -252,24 +253,21 @@ section[id]{scroll-margin-top:80px}
  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  // HERO: snímky na canvasu – jednou přehrát, pak ovládat pohybem myši
  var cv=document.getElementById('hero-c'),cx=cv.getContext('2d'),N=73,mob=matchMedia('(max-width:700px)').matches;
- // počítač: SUV + leštička, zrcadlově otočené (kling-hero2); původní GT zůstává v media/snimky/ (OD=0, REZ=-1)
- // OD = první použitý snímek (0–3 jsou přesvícené), REZ = první snímek druhého záběru, přes střih se neprolíná
- var OD=mob?0:4,REZ=mob?-1:39;
- var dir=mob?'media/snimky-m/':'media/snimky-suv/',img=[],loaded=0,cur=0,tgt=0,shown=-1,intro=true;
+ var dir=mob?'media/snimky-m/':'media/snimky/',img=[],loaded=0,cur=0,tgt=0,shown=-1,intro=true;
  function pad(n){return ('00'+n).slice(-3);}
  function size(){var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2),w=Math.round(r.width*d),h=Math.round(r.height*d);if(w===cv.width&&h===cv.height)return;cv.width=w;cv.height=h;var k=shown;shown=-1;if(k>=0)draw(k);}
  function draw(k){var im=img[k];if(!im||!im.complete||!im.naturalWidth){shown=k;return;}var W=cv.width,H=cv.height,s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;
   cx.drawImage(im,(W-w)/2,(H-h)/2,w,h);shown=k;}
  var V='?v=20261222b',started=false;function hotovo(){loaded++;if(loaded===N&&!started){started=true;start();}}
  // mobil: vlastní video na výšku (media/snimky-m/, první snímek = media/uvod-mobil.webp)
- for(var n=0;n<N;n++){if(n<OD){img.push(null);loaded++;continue;}var im=new Image();im.onload=hotovo;im.onerror=hotovo;im.src=dir+pad(n)+'.webp'+V;img.push(im);}
+ for(var n=0;n<N;n++){var im=new Image();im.onload=hotovo;im.onerror=hotovo;im.src=dir+pad(n)+'.webp'+V;img.push(im);}
  setTimeout(function(){if(!started){started=true;start();}},6000);
  size();addEventListener('resize',size);
  // smyčka tam a zpět ve zpomaleném tempu (0,4×), mezi snímky se plynule prolíná
  var RYCHLOST=24;
- function kresli2(f){var a=Math.floor(f),b=Math.min(N-1,a+1),t=f-a;cx.globalAlpha=1;draw(a);if(t>0.02&&b!==REZ&&img[b]&&img[b].naturalWidth){cx.globalAlpha=t;draw(b);cx.globalAlpha=1;}}
+ function kresli2(f){var a=Math.floor(f),b=Math.min(N-1,a+1),t=f-a;cx.globalAlpha=1;draw(a);if(t>0.02&&img[b]&&img[b].naturalWidth){cx.globalAlpha=t;draw(b);cx.globalAlpha=1;}}
  function start(){
-  if(reduce){draw(mob?N-1:OD);return;}
+  if(reduce){draw(mob?N-1:0);return;}
   if(mob){
    // mobil: světla problikávají jako při startu staršího auta (sestříháno ve snímcích), pak se rozsvítí a video stojí na posledním snímku
    // scroll: osa 0 = stojící poslední snímek, 1…N = snímky 0…N-1 (0 → 90 % výšky úvodu = celé video), takže se nic nepřetáčí
@@ -281,8 +279,8 @@ section[id]{scroll-margin-top:80px}
     if(hraje){if(p<0.02)return;hraje=false;cancelAnimationFrame(rid);rid=0;poz=shown<0?0:shown+1;}
     cil=p*N;if(!rid)rid=requestAnimationFrame(plyn);},{passive:true});
    return;}
-  var t0=performance.now(),kus=N-1-OD,per=kus*2;
-  (function hraj(t){var x=((t-t0)/1000*RYCHLOST)%per;kresli2(OD+(x<=kus?x:per-x));requestAnimationFrame(hraj);})(t0);
+  var t0=performance.now(),per=(N-1)*2;
+  (function hraj(t){var x=((t-t0)/1000*RYCHLOST)%per;var f=x<=N-1?x:per-x;kresli2(f);requestAnimationFrame(hraj);})(t0);
  }
  // PĚNA: snímky řízené scrollem přes průjezd sekcí
  var pc=document.getElementById('pena-c'),px=pc.getContext('2d'),pi=[],pk=-1,pcur=0,ptgt=0;
@@ -296,6 +294,11 @@ section[id]{scroll-margin-top:80px}
  var jemysi=matchMedia('(hover: hover) and (pointer: fine)').matches;
  if(jemysi){pc.parentNode.addEventListener('mouseenter',pplay);}
  else if('IntersectionObserver' in window){new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting)pplay();});},{threshold:.5}).observe(pc.parentNode);}
+ // GALERIE: video leštění běží jen když je vidět
+ var gv=document.getElementById('garaz-v');gv.muted=true;
+ if(reduce){gv.controls=true;}
+ else if('IntersectionObserver' in window){new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){var q=gv.play();if(q)q.catch(function(e){if(e.name==='NotAllowedError')gv.controls=true;});}else gv.pause();});},{threshold:.25}).observe(gv);}
+ else gv.controls=true;
  // HOUBA místo kurzoru
  if(jemysi){
   var hb=document.getElementById('houba');document.documentElement.classList.add('s-houbou');
